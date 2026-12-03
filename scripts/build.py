@@ -200,6 +200,34 @@ def make_methodology(cfg, ciks):
                 excluded=[dict(company=e["company"], label=e["filing_label"], value_usd=float(e["value_usd"]), reason=e["reason"]) for e in excl])
 
 
+def make_analysis(summary):
+    """Per-company funding analysis. Prose lives in config/analysis.json; quotes in data/tenk_quotes.json (each was
+    checked to appear word for word in the 10-K text). Percentages are filled in from the snapshot so they cannot drift."""
+    import re
+    cfg = json.loads((ROOT / "config" / "analysis.json").read_text())
+    quotes = json.loads((ROOT / "data" / "tenk_quotes.json").read_text())
+    out = dict(intro=cfg["intro"], lens=cfg["lens"], firms={})
+    for tk, a in cfg["firms"].items():
+        mix = summary[tk]["snapshot"]["chart"]["mix_pct"]
+        g = lambda k: mix.get(k, 0.0)
+        tok = {"eq": g("total_equity"), "deposits": g("deposits"), "secured": g("secured_debt"), "secur": g("securitization"),
+               "conv": g("convertible_notes"), "unsec": g("unsecured_notes_other_debt"),
+               "debt_nondep": g("secured_debt") + g("securitization") + g("convertible_notes") + g("unsecured_notes_other_debt") + g("other_debt")}
+        def fill(t):
+            t = re.sub(r"\{(\w+)\}", lambda m: "%.1f%%" % tok[m.group(1)], t)   # KeyError = unknown token, on purpose
+            assert "{" not in t, t
+            return t
+        snap = summary[tk]["snapshot"]
+        def q(i):
+            r = quotes[tk][i]
+            return dict(topic=r["topic"], section=r["section"], quote=r["quote"], link=snap["source_link"], accession=snap["accession"])
+        out["firms"][tk] = dict(
+            tldr=fill(a["tldr"]), facts=[q(i) for i in a["facts"]], why_filing=[q(i) for i in a["why_filing"]],
+            why_read=[fill(x) for x in a["why_read"]], risk_capacity=fill(a["risk_capacity"]),
+            risks=[dict(h=r["h"], **q(r["q"])) for r in a["risks"]], capital_return=[q(i) for i in a["capital_return"]])
+    return out
+
+
 def main():
     ciks = fetch.fetch_all()
     fetch.fetch_10ks(ciks)
@@ -291,7 +319,7 @@ def main():
 
     add_chart_mix(summary)
     out = dict(generated=datetime.now(timezone.utc).isoformat(timespec="seconds"), companies=summary,
-               takeaways=make_takeaways(summary), methodology=make_methodology(cfg, ciks))
+               takeaways=make_takeaways(summary), methodology=make_methodology(cfg, ciks), analysis=make_analysis(summary))
     text = json.dumps(out, indent=1)
     (ROOT / "data" / "summary.json").write_text(text)
     (ROOT / "site" / "data").mkdir(parents=True, exist_ok=True)

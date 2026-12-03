@@ -1,0 +1,149 @@
+{
+ "intro": "Each firm below mixes two kinds of text. \"From the filing\" quotes the company's own 10-K word for word, with a link. \"My read\" is interpretation: it explains why the structure makes sense, but the company did not necessarily say it. Percentages come from the latest 10-K snapshot above. Nothing here is investment advice.",
+ "lens": [
+  {"h": "How fast can the money leave?", "p": "Deposits, commercial paper and loan-buying partners can all be withdrawn or pulled. Equity and long-dated notes cannot. A firm funded by money that can leave quickly has to hold more cash and follow stricter rules."},
+  {"h": "Is the debt tied to specific assets?", "p": "Warehouse lines and securitizations are secured by pools of loans and pay down as the loans are repaid. Notes and convertibles are tied to the whole company and come due on a fixed date, whatever the loans are doing."},
+  {"h": "Who sets the minimum cash?", "p": "A bank, a broker-dealer or a money-transmitter regulator can require a firm to hold capital or liquid assets. That cash is not free to lend out, which pushes regulated firms toward equity."}
+ ],
+ "firms": {
+  "HOOD": {
+   "tldr": "Robinhood's funding is {eq} equity. Its 10-K debt note shows no borrowings outstanding, but it keeps committed credit lines in place as a backstop.",
+   "facts": [4, 1, 2, 3, 5],
+   "why_filing": [0, 6, 7, 17],
+   "why_read": [
+    "The filing does not say \"we chose all equity because...\". What it does say points one way. Its liquidity needs are mostly regulatory: net capital for its broker-dealers and cash deposits with clearinghouses. Those needs are about holding cash against customer activity, which is naturally met with the firm's own capital rather than with loans.",
+    "It also has no reason to borrow to fund loans. Its main balance-sheet engine is customer activity, and the cash sweep program places customer cash at partner banks, where Robinhood earns a spread by adjusting the rate it pays users. That is a funding source that does not appear as debt or deposits on its own balance sheet. The company has never paid a dividend and keeps its earnings, which is how equity builds up without new raises.",
+    "The credit lines look like insurance rather than a funding plan: capacity exists, but the filing says nothing was drawn on the uncommitted lines at year-end."
+   ],
+   "risk_capacity": "Robinhood can take operating and market risk because it has almost no fixed repayments to meet and nothing to refinance in a bad market. The risk it does carry is different. It is a liquidity crunch at the wrong moment, such as a clearinghouse raising deposit requirements during a volatile trading day, or margin lending outrunning cash. Equity is also the most expensive capital, which is why the firm is returning some of it through buybacks.",
+   "risks": [
+    {"h": "Settlement and margin liquidity", "q": 8},
+    {"h": "Clearinghouse deposit calls", "q": 9},
+    {"h": "Cash trapped in regulated subsidiaries", "q": 13},
+    {"h": "Net capital rules", "q": 12},
+    {"h": "Covenants if it does borrow", "q": 11},
+    {"h": "Dilution if it raises more", "q": 10}
+   ],
+   "capital_return": [15, 16]
+  },
+  "SOFI": {
+   "tldr": "SoFi is a bank: deposits are {deposits} of its funding, equity {eq}, and all debt together about {debt_nondep}.",
+   "facts": [0, 1, 2, 3, 4],
+   "why_filing": [5, 6, 7, 8],
+   "why_read": [
+    "A bank charter lets SoFi fund loans with customer deposits, and the filing says deposits cost less than warehouse financing. That is the whole case for the structure: the same loan earns more when it is funded cheaply.",
+    "The tradeoff is that deposits can leave, while many of the loans last for years. The filing handles this by pairing deposits with access to the Federal Home Loan Bank and the Federal Reserve, and by raising equity in 2025 to pay down higher-cost warehouse debt while leaving the facilities open for later.",
+    "Its securitizations are non-recourse, which means investors can only look to the pool of loans, not to SoFi itself. That caps how much any one funding deal can hurt the company."
+   ],
+   "risk_capacity": "SoFi can take more credit and growth risk than a non-bank lender because its funding is cheaper and more diversified. But it is a regulated bank, so the risk is bounded by capital rules: if its capital falls below the required buffer it must limit dividends, buybacks and bonuses. The filing reports no buybacks in the fourth quarter of 2025.",
+   "risks": [
+    {"h": "Deposits shrink or turn expensive", "q": 11},
+    {"h": "Securitization markets close", "q": 9},
+    {"h": "Covenant breach on facilities", "q": 10},
+    {"h": "Convertible notes settled in cash or shares", "q": 13},
+    {"h": "Needs more capital to grow", "q": 12},
+    {"h": "Capital buffer limits buybacks", "q": 16}
+   ],
+   "capital_return": [17, 18]
+  },
+  "AFRM": {
+   "tldr": "Affirm funds its loans with secured funding debt ({secured}) and securitizations ({secur}), with convertibles at {conv} and equity {eq}.",
+   "facts": [0, 3, 8, 9, 7],
+   "why_filing": [1, 2, 4, 10],
+   "why_read": [
+    "Affirm's loans charge fixed rates. Financing them with warehouse lines and securitization trusts means the debt is secured by the loans themselves and shrinks as customers repay. The filing calls this capital efficient and talks about recycling equity capital: the same equity can back loan after loan because loans are sold or refinanced into trusts.",
+    "Selling loans to partners through forward-flow deals goes further, because those loans need much less of Affirm's own balance sheet. The filing says it allocates loans across channels based on risk limits, market conditions and channel economics, which reads as a deliberate way to avoid depending on any one source.",
+    "The convertible notes sit apart from this. They are company-level debt with fixed maturity dates, so they are the part that has to be repaid regardless of how the loans perform."
+   ],
+   "risk_capacity": "Affirm can run with relatively little equity ({eq}) because most of its debt is secured by loans and falls as the loans are repaid. The weak spot is the match between funding and loans. The loans charge fixed rates, while some funding is variable, so rising market rates squeeze the margin before anything defaults. And a good share of the funding comes from outside partners, who can step back.",
+   "risks": [
+    {"h": "Funding not guaranteed to stay available", "q": 11},
+    {"h": "Some facilities are uncommitted", "q": 12},
+    {"h": "Partners reduce participation", "q": 14},
+    {"h": "Variable-rate funding against fixed-rate loans", "q": 16},
+    {"h": "Repurchasing ineligible loans", "q": 18},
+    {"h": "Repaying the convertible notes", "q": 19}
+   ],
+   "capital_return": [21]
+  },
+  "COIN": {
+   "tldr": "Coinbase is {eq} equity, with convertible notes at {conv} and senior notes at {unsec}. It also holds more cash and investments than its debt.",
+   "facts": [5, 2, 3, 4, 0],
+   "why_filing": [9, 10, 11, 8],
+   "why_read": [
+    "Coinbase's debt looks like a choice, not a need. The filing reports cash, cash equivalents and marketable investments larger than the principal on its debt. So the notes are better read as cheap, flexible capital than as a lifeline. Convertibles in particular carry a low interest cost in exchange for possible future dilution.",
+    "The board has also widened its buyback authorization to include buying back its own convertible and senior notes, which tells you the company manages debt and equity together as one pool of capital.",
+    "Customer funds are a separate matter. The filing says customer assets are not used as collateral without consent and that the model does not expose it to liquidity risk from withdrawals. Those assets are excluded from the funding mix above for that reason."
+   ],
+   "risk_capacity": "Coinbase can take more risk than most because its cash cushion is large and its debt is mostly notes rather than borrowing against specific loan pools. The risk is on the revenue side: much of its income comes from interest on customer cash and stablecoin balances, which falls when rates fall. Debt is fixed, while that income is not. Coinbase also has to hold corporate liquid assets to meet regulators' capital requirements.",
+   "risks": [
+    {"h": "Refinancing at higher rates", "q": 13},
+    {"h": "Cash flow short of debt service", "q": 14},
+    {"h": "Credit rating downgrade", "q": 15},
+    {"h": "Falling rates cut stablecoin revenue", "q": 16},
+    {"h": "Regulatory capital requirements", "q": 12},
+    {"h": "Dilution and covenants on new financing", "q": 17}
+   ],
+   "capital_return": [19, 20, 21]
+  },
+  "UPST": {
+   "tldr": "Upstart's funding is mostly convertible notes ({conv}) and equity ({eq}). Its filing says more than 50% of the loan funding on its platform comes from committed capital and co-investment partners.",
+   "facts": [0, 1, 2, 4, 3],
+   "why_filing": [6, 7, 8, 9],
+   "why_read": [
+    "Upstart is a marketplace: institutions and bank partners buy most of the loans, so the balance sheet only has to fund what it keeps. That is the retained slice, the warehouse lines for loans in transit, and the risk-retention piece that securitization rules require it to hold.",
+    "With that small slice to fund, the biggest item left is unsecured convertible notes. The filing's own wording about co-investment is revealing: Upstart shares some of the risk, including the upside, with investors, so its capital sits next to theirs in the loans.",
+    "A capped-call arrangement, described in the filing, is designed to limit the dilution if the notes convert."
+   ],
+   "risk_capacity": "Upstart has less room for risk than the larger firms here. Its total funding is small, its cash is the main cushion, and the filing says it is obligated to put its own assets at risk in the committed-capital arrangements. Its business also depends on investors' required returns: when rates rise, investors want more, and borrower demand drops.",
+   "risks": [
+    {"h": "Securitization or warehouse funding unavailable", "q": 12},
+    {"h": "Retained interests fall in value", "q": 11},
+    {"h": "Lenders can reduce availability", "q": 13},
+    {"h": "Repaying the notes in cash at maturity", "q": 14},
+    {"h": "Higher rates reduce borrower demand", "q": 15},
+    {"h": "Capped call only partly offsets dilution", "q": 16}
+   ],
+   "capital_return": [17, 18]
+  },
+  "XYZ": {
+   "tldr": "Block is {eq} equity, with notes at {unsec}, warehouse debt at {secured} and convertibles at {conv}. It has two funding layers: company-wide notes, and ring-fenced loan funding.",
+   "facts": [0, 1, 2, 3, 5],
+   "why_filing": [4, 6, 7, 16],
+   "why_read": [
+    "Block splits its funding by purpose. General corporate needs are met by notes and an undrawn revolving credit facility. Consumer receivables, such as buy-now-pay-later, are funded in special-purpose entities set up for that sole purpose, which keeps that debt away from the rest of the company.",
+    "Square loans lean on outside investors who buy loans on a forward-flow basis, and the filing says this mitigates Block's balance sheet and liquidity risk. The filing also says none of the warehouse facilities contain financial covenants, though other triggers apply.",
+    "Square Financial Services is an FDIC-insured bank, which brings its own capital rules, and customer funds are kept out of corporate liquidity."
+   ],
+   "risk_capacity": "Block can take more risk than most here. The filing reports roughly $9.2 billion of available liquidity against $7.4 billion of debt principal, plus an undrawn $775.0 million revolver. The pressure points are the leverage ratio on that revolver and the performance triggers in the warehouse lines, which can cut off new funding when loans sour.",
+   "risks": [
+    {"h": "Warehouse triggers cut off funding", "q": 8},
+    {"h": "Maximum net leverage ratio", "q": 9},
+    {"h": "Cash to settle converts and repay notes", "q": 10},
+    {"h": "Dilution from more equity-linked debt", "q": 11},
+    {"h": "Rating changes raise borrowing costs", "q": 12},
+    {"h": "Bank subsidiary obligations", "q": 13}
+   ],
+   "capital_return": [14, 15]
+  },
+  "PYPL": {
+   "tldr": "PayPal is {eq} equity and {unsec} notes, with a $5.0 billion revolver that was undrawn at year-end and a commercial paper program.",
+   "facts": [7, 2, 3, 5, 6],
+   "why_filing": [12, 11, 10, 13],
+   "why_read": [
+    "PayPal's stated goal is an investment-grade rating. That matters because it lets the firm borrow in large, unsecured amounts at low cost. Its funding is built around that: senior notes, an undrawn revolver, and commercial paper backed by the revolver.",
+    "The filing lists share repurchases and reducing the cost of capital among possible uses of debt proceeds. Borrowing at investment-grade rates to buy back stock is a way to lower the overall cost of capital, though the filing says \"may\", not that it did.",
+    "Customer balances are a separate pool. PayPal must hold liquid assets equal to at least all customer balances, so that cash is not available as funding. For its European credit, a regulator has allowed management to use up to half of customer balances held in its Luxembourg bank."
+   ],
+   "risk_capacity": "PayPal has the most room to take risk in this group because it is large, rated, and has {unsec} of its funding in notes that are not tied to specific loans. A $5.0 billion undrawn revolver backs everything. The risk is that this model depends on staying investment grade: a downgrade raises borrowing costs and could close the market it relies on. Growth in its loan portfolio also raises the amount of liquidity it needs.",
+   "risks": [
+    {"h": "Loan growth raises liquidity needs", "q": 14},
+    {"h": "Capital markets closed or customer balances fall", "q": 15},
+    {"h": "Covenant breach lets lenders demand repayment", "q": 16},
+    {"h": "Credit rating downgrade", "q": 17},
+    {"h": "Customer balance coverage requirement", "q": 18}
+   ],
+   "capital_return": [19, 20, 21]
+  }
+ }
+}
