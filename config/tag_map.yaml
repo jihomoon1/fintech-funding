@@ -1,0 +1,91 @@
+# Tag map used by scripts/build.py  (approved by Jiho; the earlier review draft is
+# config/tag_map.draft_2026-12-02.yaml).
+#
+# For each company and standard category, a PRIORITY-ORDERED list of SEC XBRL tags.
+# build.py uses the first tag that has a value for a given quarter-end. Empty list = nothing
+# reported -> left blank (reason in notes and in data/gaps.md).
+#
+# "required" decides when a quarter's funding mix is trustworthy. Each inner list means
+# "at least one of these must be reported". If a required group is missing, the quarter is
+# marked incomplete and NO total debt / mix is computed for it (we never guess).
+#
+# Categories: deposits, secured_debt, securitization, convertible_notes,
+#   unsecured_notes_other_debt, debt_unsplit (company reports one total-debt number only),
+#   total_equity, cash, buybacks (cash paid; derived to single quarters from YTD figures).
+
+HOOD:
+  required: [[total_equity], [convertible_notes, debt_unsplit]]
+  caveat: "Quarterly debt is reported for only 4 of 23 quarters, and missing is not treated as zero. The 2025 10-K says no borrowings were outstanding. Sweep deposits sit at partner banks, off the balance sheet."
+  split_status: "total debt only"
+  deposits: []   # sweep deposits sit at partner banks, off Robinhood's balance sheet
+  convertible_notes: [ConvertibleDebtNoncurrent]
+  debt_unsplit: [LongTermDebtNoncurrent]   # only 2 quarters reported; instrument unclear
+  total_equity: [StockholdersEquity, StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest]
+  cash: [CashAndCashEquivalentsAtCarryingValue]
+  buybacks: [PaymentsForRepurchaseOfCommonStock]
+
+SOFI:
+  required: [[deposits], [debt_unsplit], [total_equity]]
+  caveat: "Deposits are not reported before Dec 2021, so those quarters are left out. Quarterly debt is one total, with no warehouse, securitization or convertible split."
+  split_status: "total debt only"
+  deposits: [Deposits]
+  debt_unsplit: [DebtLongtermAndShorttermCombinedAmount]   # warehouse + securitization + converts + other, not separable here
+  total_equity: [StockholdersEquity]
+  cash: [CashAndCashEquivalentsAtCarryingValue]
+  buybacks: [PaymentsForRepurchaseOfCommonStock]
+
+AFRM:
+  required: [[secured_debt], [securitization], [convertible_notes], [total_equity]]
+  caveat: "Securitization notes drop out of the SEC data after Mar 2025 (the filings tag them with a custom sub-label), so quarters after that are incomplete. See the 10-K snapshot for the split. Fiscal year ends in June."
+  split_status: "split to Mar 2025 only"
+  deposits: []
+  secured_debt: [LineOfCredit]        # = balance-sheet "Funding debt" (verified)
+  securitization: [SecuredDebt]       # = "Notes issued by securitization trusts"; API drops it after 2025-03-31 (custom dimension)
+  convertible_notes: [ConvertibleDebt]  # = "Convertible senior notes, net" (verified)
+  total_equity: [StockholdersEquity]
+  cash: [CashAndCashEquivalentsAtCarryingValue]
+  buybacks: [PaymentsForRepurchaseOfCommonStock]
+
+COIN:
+  required: [[debt_unsplit], [total_equity]]
+  caveat: "Customer custodial funds are excluded. Quarterly debt is converts and senior notes combined, and excludes short-term borrowings, which are reported in only 14 of 23 quarters."
+  split_status: "total debt only"
+  deposits: []   # customer custodial funds deliberately excluded
+  debt_unsplit: [LongTermDebt]   # converts + senior notes combined; ShortTermBorrowings left out (only 14 of 23 quarters reported)
+  total_equity: [StockholdersEquity]
+  cash: [CashAndCashEquivalentsAtCarryingValue]
+  buybacks: [PaymentsForRepurchaseOfCommonStock]
+
+UPST:
+  required: [[debt_unsplit], [total_equity]]
+  caveat: "Quarterly debt is the balance-sheet 'Borrowings' total, with no split. The 10-K snapshot adds the securitization payable."
+  split_status: "total debt only"
+  deposits: []
+  debt_unsplit: [DebtLongtermAndShorttermCombinedAmount]   # = balance-sheet "Borrowings"
+  total_equity: [StockholdersEquity]
+  cash: [CashAndCashEquivalentsAtCarryingValue, Cash]
+  buybacks: [PaymentsForRepurchaseOfCommonStock]
+
+XYZ:   # Block, Inc.
+  required: [[debt_unsplit], [total_equity]]
+  caveat: "Quarterly debt is notes only. Warehouse facilities are shown in the 10-K snapshot, and debt is not reported in the SEC data before Dec 2023. Customer funds are excluded."
+  split_status: "total debt only"
+  deposits: []   # customer funds excluded; no deposit balance on the balance sheet
+  # Warehouse tags (SecuredDebtCurrent, LongTermLineOfCredit) are verified but intentionally NOT used (Jiho's call);
+  # quarterly debt is notes only and warehouse debt appears in the 10-K snapshot.
+  debt_unsplit: [LongTermDebt]   # senior + convertible notes (excludes warehouse facilities)
+  total_equity: [StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest]
+  cash: [CashAndCashEquivalentsAtCarryingValue]
+  buybacks: [PaymentsForRepurchaseOfCommonStock]
+
+PYPL:
+  required: [[debt_unsplit], [total_equity]]
+  caveat: "Debt is understated: long-term portion only. The current portion (about $1.4B at Dec 2025) and the Paidy facility are missing from the quarterly tags. Customer balances are excluded."
+  split_status: "total debt only"
+  deposits: []   # customer balances excluded
+  # UNDERSTATED: long-term portion only. The current portion (about $1.4B at Dec 2025) is tagged for just 2-3 quarters,
+  # and the Paidy facility is not separated. Flagged on the site.
+  debt_unsplit: [LongTermDebtNoncurrent]
+  total_equity: [StockholdersEquity]
+  cash: [CashAndCashEquivalentsAtCarryingValue]
+  buybacks: [PaymentsForRepurchaseOfCommonStock]

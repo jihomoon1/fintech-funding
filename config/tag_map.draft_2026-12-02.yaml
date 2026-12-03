@@ -1,0 +1,100 @@
+# DRAFT tag map - for Checkpoint 1 review. Nothing is built from this until you approve it.
+#
+# Each company lists, per standard category, the SEC XBRL tag(s) we would read.
+# "coverage" = how many of the 23 quarter-ends (2021-03-31 .. 2026-09-30) have a value.
+# status:  ok         = tag clearly means this category
+#          partial    = right tag, but missing for some quarters (see data/gaps.md)
+#          ambiguous  = tag might fit, but I can't confirm it from the data alone -> YOUR decision
+#          none       = no tag reported -> left blank, logged in gaps.md
+#
+# Categories: deposits, secured_debt, convertible_notes, unsecured_notes_other_debt,
+#             total_equity, cash, buybacks
+# Extra proposed bucket (needs your OK): debt_unsplit = company reports ONE total-debt number
+#             with no breakdown available in this SEC API.
+# Buybacks use cash paid (PaymentsForRepurchaseOfCommonStock), a year-to-date figure in 10-Qs.
+
+HOOD:
+  deposits:        {status: none, note: "Sweep-program deposits sit at partner banks, not on Robinhood's balance sheet"}
+  secured_debt:    {status: none}
+  convertible_notes:
+    - {tag: ConvertibleDebtNoncurrent, coverage: "3/23", status: partial}
+  unsecured_notes_other_debt:
+    - {tag: LongTermDebtNoncurrent, coverage: "2/23", status: ambiguous, note: "Only 2025-12-31 and 2026-09-30; unclear what instrument"}
+  total_equity:
+    - {tag: StockholdersEquity, coverage: "19/23 (through 2025-09-30)", status: partial}
+    - {tag: StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest, coverage: "10/23 (covers 2025-12 onward)", status: ambiguous, note: "Fallback for latest quarters; includes non-controlling interest, so not identical"}
+  cash:    [{tag: CashAndCashEquivalentsAtCarryingValue, coverage: "23/23", status: ok}]
+  buybacks: [{tag: PaymentsForRepurchaseOfCommonStock, coverage: "28 duration facts", status: ok}]
+
+SOFI:
+  deposits:        [{tag: Deposits, coverage: "20/23 (from 2021-12-31)", status: ok}]
+  secured_debt:    {status: none, note: "Warehouse/securitization split not in standard tags"}
+  convertible_notes: {status: none, note: "Convertible split not in standard tags"}
+  unsecured_notes_other_debt: {status: none}
+  debt_unsplit:
+    - {tag: DebtLongtermAndShorttermCombinedAmount, coverage: "22/23", status: ambiguous, note: "Total debt only, no breakdown"}
+  total_equity: [{tag: StockholdersEquity, coverage: "23/23", status: ok}]
+  cash:         [{tag: CashAndCashEquivalentsAtCarryingValue, coverage: "23/23", status: ok}]
+  buybacks:     [{tag: PaymentsForRepurchaseOfCommonStock, coverage: "14 duration facts, none after 2023-12", status: partial}]
+
+AFRM:
+  deposits:        {status: none}
+  secured_debt:
+    - {tag: LineOfCredit, coverage: "23/23", status: ok, note: "VERIFIED = balance-sheet line 'Funding debt' (FY2026 10-K). Mapped to secured_debt because 10-K text says secured by loan collateral"}
+  securitization:
+    - {tag: SecuredDebt, coverage: "17/23 (ends 2025-03-31)", status: partial, note: "VERIFIED = line 'Notes issued by securitization trusts'. Series ends because later filings tag it with a custom member (dimension); use 10-K snapshot after that"}
+  convertible_notes: [{tag: ConvertibleDebt, coverage: "22/23", status: ok}]
+  unsecured_notes_other_debt: {status: none}
+  total_equity: [{tag: StockholdersEquity, coverage: "23/23", status: ok}]
+  cash:         [{tag: CashAndCashEquivalentsAtCarryingValue, coverage: "23/23", status: ok}]
+  buybacks:     [{tag: PaymentsForRepurchaseOfCommonStock, coverage: "40 duration facts", status: ok}]
+
+COIN:
+  deposits:        {status: none, note: "Customer custodial funds deliberately excluded (not Coinbase's own funding)"}
+  secured_debt:    {status: none}
+  convertible_notes: {status: none, note: "ConvertibleDebtNoncurrent has 1 value only (2021-06-30)"}
+  unsecured_notes_other_debt: {status: none}
+  debt_unsplit:
+    - {tag: LongTermDebt, coverage: "19/23 (from 2022-06-30)", status: ambiguous, note: "Converts + senior notes combined"}
+  total_equity: [{tag: StockholdersEquity, coverage: "23/23", status: ok}]
+  cash:         [{tag: CashAndCashEquivalentsAtCarryingValue, coverage: "23/23", status: ok}]
+  buybacks:     [{tag: PaymentsForRepurchaseOfCommonStock, coverage: "9 duration facts (from 2023-12)", status: ok}]
+  other_unmapped: [{tag: ShortTermBorrowings, coverage: "14/23", note: "Unclear what it is; not mapped until you decide"}]
+
+UPST:
+  deposits:        {status: none}
+  secured_debt:    {status: none}
+  convertible_notes: {status: none}
+  unsecured_notes_other_debt: {status: none}
+  debt_unsplit:
+    - {tag: DebtLongtermAndShorttermCombinedAmount, coverage: "23/23", status: ambiguous, note: "Total debt only"}
+  total_equity: [{tag: StockholdersEquity, coverage: "23/23", status: ok}]
+  cash:
+    - {tag: Cash, coverage: "through 2024-09-30", status: ok}
+    - {tag: CashAndCashEquivalentsAtCarryingValue, coverage: "from 2023-12-31", status: ok}
+  buybacks:     [{tag: PaymentsForRepurchaseOfCommonStock, coverage: "22 duration facts", status: ok}]
+
+XYZ:   # Block, Inc.
+  deposits:        {status: none, note: "Customer funds excluded"}
+  secured_debt:
+    - {tag: SecuredDebtCurrent, coverage: "17/23", status: verified_not_used, note: "= 'Warehouse funding facilities, current'. Left blank in time series per Jiho"}
+    - {tag: LongTermLineOfCredit, coverage: "20/23", status: verified_not_used, note: "= 'Warehouse funding facilities, non-current'. Left blank in time series per Jiho"}
+  convertible_notes: {status: none}
+  unsecured_notes_other_debt:
+    - {tag: OtherLongTermDebtNoncurrent, coverage: "20/23", status: ambiguous}
+  debt_total_check:
+    - {tag: LongTermDebt, coverage: "12/23 (from 2023-12-31)", note: "Parts do NOT clearly sum to this total at 2024-12-31 (6,587.6 vs 6,105.4, $M) - needs review"}
+  total_equity:
+    - {tag: StockholdersEquity, coverage: "23/23", status: ok}
+  cash:         [{tag: CashAndCashEquivalentsAtCarryingValue, coverage: "23/23", status: ok}]
+  buybacks:     [{tag: PaymentsForRepurchaseOfCommonStock, coverage: "27 duration facts", status: ok}]
+
+PYPL:
+  deposits:        {status: none, note: "Customer balances excluded; time deposits tag (TimeDepositsAtCarryingValue) is an asset, not funding"}
+  secured_debt:    {status: none}
+  convertible_notes: {status: none}
+  unsecured_notes_other_debt:
+    - {tag: LongTermDebtNoncurrent, coverage: "23/23", status: partial, note: "Long-term portion only; current portion is missing for most quarters"}
+  total_equity: [{tag: StockholdersEquity, coverage: "23/23", status: ok}]
+  cash:         [{tag: CashAndCashEquivalentsAtCarryingValue, coverage: "23/23", status: ok}]
+  buybacks:     [{tag: PaymentsForRepurchaseOfCommonStock, coverage: "45 duration facts", status: ok}]

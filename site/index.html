@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Fintech Funding Tracker: how fintechs fund growth</title>
+<meta name="description" content="How seven public fintech companies fund themselves (deposits, secured and securitization debt, convertible notes, senior notes, equity) and how much they return through buybacks. Built from SEC EDGAR filings.">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f6f8fa; --surface:#ffffff; --ink:#14202e; --muted:#566272; --rule:#dce2e9; --link:#1757ac; --focus:#1757ac;
+  --c-deposits:#257de0; --c-secured_debt:#f47230; --c-securitization:#00b894; --c-convertible_notes:#f2a600;
+  --c-unsecured_notes_other_debt:#ee7fac; --c-other_debt:#008a17; --c-debt_unsplit:#008a17; --c-total_equity:#6a4ce2;
+  --bar-ink:#1757ac;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#0e1319; --surface:#161c24; --ink:#e8edf2; --muted:#9aa6b4; --rule:#2a333e; --link:#6aabf1; --focus:#6aabf1;
+    --c-deposits:#338ced; --c-secured_debt:#e76624; --c-securitization:#00a888; --c-convertible_notes:#d28e05;
+    --c-unsecured_notes_other_debt:#e24d8b; --c-other_debt:#0aac23; --c-debt_unsplit:#0aac23; --c-total_equity:#9887ef;
+    --bar-ink:#6aabf1;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(1.9rem,4.5vw,2.7rem);letter-spacing:-.01em}
+h2{font-size:1.5rem;margin-bottom:.4rem}
+h3{font-size:1.1rem;margin:1.6rem 0 .3rem}
+p{margin:.4rem 0 .8rem;max-width:72ch}
+a{color:var(--link)}
+a:focus-visible,select:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
+header.top{padding:34px 0 10px}
+header.top p{color:var(--muted);font-size:1.05rem}
+section{padding:28px 0;border-top:1px solid var(--rule)}
+header.top + section{border-top:0}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:18px 18px 14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;padding:0;list-style:none;font-size:.9rem}
+.legend li{display:flex;align-items:center;gap:7px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.chartbox{position:relative;width:100%}
+.note{color:var(--muted);font-size:.88rem;margin:.6rem 0 0}
+.notice{border-left:4px solid var(--link);background:var(--surface);padding:10px 14px;margin:12px 0;border-radius:0 6px 6px 0;font-size:.95rem}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
+label.sel{font-weight:600}
+select{font:inherit;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink);min-width:240px}
+.pill{display:inline-block;font-size:.85rem;padding:2px 10px;border:1px solid var(--rule);border-radius:999px;color:var(--muted);background:var(--surface)}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:860px){.grid.two{grid-template-columns:1fr 1fr}}
+.panel h3{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,td.l,th.l{text-align:left}
+td.wrapt{white-space:normal;min-width:200px}
+thead th{position:sticky;top:0;background:var(--surface);font-weight:600}
+.scroll{overflow-x:auto;max-height:420px;border:1px solid var(--rule);border-radius:6px;background:var(--surface)}
+.scroll.tall{max-height:none}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:600;padding:4px 0}
+ol.take{list-style:none;margin:10px 0 0;padding:0}
+ol.take li{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:16px 0;border-bottom:1px solid var(--rule)}
+ol.take li:first-child{border-top:1px solid var(--rule)}
+ol.take .h{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1.2rem;font-weight:600}
+ol.take .n{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.25rem;text-align:right}
+ol.take .m,ol.take .b{grid-column:1 / -1;color:var(--muted);font-size:.88rem}
+ol.take .m{color:var(--ink)}
+@media (max-width:560px){ol.take li{grid-template-columns:1fr}ol.take .n{text-align:left}}
+ul.plain{margin:.3rem 0 1rem;padding-left:1.2rem;max-width:80ch}
+footer{padding:26px 0 50px;border-top:1px solid var(--rule);color:var(--muted);font-size:.88rem}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Fintech Funding Tracker</h1>
+  <p>How do fintechs fund growth? This page compares seven public companies: how much of their balance sheet comes from deposits, secured and securitization debt, convertible notes, senior notes and equity, and how much cash they hand back through buybacks. Every number comes from the company's SEC filings and links back to them.</p>
+</header>
+
+<section id="headline" aria-labelledby="h-headline">
+  <h2 id="h-headline">Funding mix at the latest fiscal year-end</h2>
+  <p>Share of each company's total funding (deposits + debt + equity), read from the debt footnote and balance sheet of its most recent 10-K. Customer-held funds are excluded.</p>
+  <div class="panel">
+    <ul class="legend" id="legend-headline" aria-label="Legend"></ul>
+    <div class="chartbox" id="box-headline" style="height:420px"><canvas id="chart-headline" role="img" aria-label="Stacked bar chart of funding mix by company, latest fiscal year. A data table follows."></canvas></div>
+    <p class="note" id="note-headline"></p>
+  </div>
+  <details>
+    <summary>Show the data table ($M, with filing links)</summary>
+    <div class="scroll tall"><table id="table-headline"></table></div>
+  </details>
+</section>
+
+<section id="company" aria-labelledby="h-company">
+  <h2 id="h-company">One company over time</h2>
+  <p>Quarterly figures from the SEC's structured data. These cover total debt only for most companies, so the split into secured, convertible and other debt is in the snapshot above.</p>
+  <div class="controls">
+    <label class="sel" for="pick">Company</label>
+    <select id="pick"></select>
+    <span class="pill" id="split-pill"></span>
+  </div>
+  <div class="notice" id="caveat" role="note"></div>
+  <div class="grid">
+    <div class="panel">
+      <h3>Funding mix over time</h3>
+      <ul class="legend" id="legend-mix" aria-label="Legend"></ul>
+      <div class="chartbox" style="height:320px"><canvas id="chart-mix" role="img" aria-label="Stacked area chart of funding mix over time for the selected company"></canvas></div>
+      <p class="note" id="note-mix"></p>
+    </div>
+    <div class="grid two">
+      <div class="panel">
+        <h3>Total debt vs. cash ($B)</h3>
+        <ul class="legend" id="legend-debt" aria-label="Legend"></ul>
+        <div class="chartbox" style="height:280px"><canvas id="chart-debt" role="img" aria-label="Line chart of total debt and cash over time for the selected company"></canvas></div>
+        <p class="note" id="note-debt"></p>
+      </div>
+      <div class="panel">
+        <h3>Quarterly buybacks ($M)</h3>
+        <div class="chartbox" style="height:280px"><canvas id="chart-buy" role="img" aria-label="Bar chart of cash spent on share buybacks per quarter for the selected company"></canvas></div>
+        <p class="note" id="note-buy"></p>
+      </div>
+    </div>
+  </div>
+  <details>
+    <summary>Show this company's quarterly data table, with filing links</summary>
+    <div class="scroll"><table id="table-company"></table></div>
+  </details>
+</section>
+
+<section id="says" aria-labelledby="h-says">
+  <h2 id="h-says">What the data says</h2>
+  <p>Each line below is generated by code from the numbers, and the figure behind it is shown with its arithmetic.</p>
+  <ol class="take" id="takeaways"></ol>
+</section>
+
+<section id="method" aria-labelledby="h-method">
+  <h2 id="h-method">Methodology and sources</h2>
+
+  <h3>Where the numbers come from</h3>
+  <p>All data comes from SEC EDGAR, the SEC's free public database. Each company's ID number (CIK) was looked up in the SEC's own ticker list. There are two data layers:</p>
+  <ul class="plain">
+    <li><strong>Quarterly series (2021 on).</strong> The SEC's structured "company facts" data. Each company labels its numbers with standard XBRL tags (for example <code>Deposits</code> or <code>ConvertibleDebt</code>). The tag map below shows which tags were read for which funding category. The same figure shows up in many filings, so we keep the earliest filing that reports each period, and the source link points to it.</li>
+    <li><strong>Latest fiscal-year snapshot.</strong> The structured data omits detail that companies tag with their own sub-labels, such as the warehouse versus securitization split. So the headline chart is read line by line from the debt footnote and balance sheet in each company's latest 10-K. Each line keeps the exact label printed in the filing, and every group of lines is checked against the totals the filing itself prints. A line whose label doesn't say what kind of debt it is goes in "other debt" and is not guessed.</li>
+  </ul>
+  <p>Buybacks are the cash paid to repurchase stock. Quarterly reports show this year to date, so single quarters are derived as Q2 = six months minus three months, Q3 = nine months minus six, and Q4 = full year (10-K) minus nine months. If a needed figure is missing, the quarter is left blank.</p>
+  <p>Debt is reported by these companies at carrying value (net of unamortized discounts and issuance costs). The headline chart draws gross amounts and leaves out the small discount adjustment, shown under the chart.</p>
+
+  <h3>Which companies' debt is split</h3>
+  <div class="scroll tall"><table id="table-split"></table></div>
+
+  <h3>Tag map: which SEC tag fills which category</h3>
+  <p>Where a category lists more than one tag, the first one with a value for that quarter is used. An empty cell means nothing was reported and the category is left blank.</p>
+  <div class="scroll"><table id="table-tags"></table></div>
+
+  <h3>Gaps: what is blank, and why</h3>
+  <p>Anything not reported, or unclear, is left blank rather than guessed.</p>
+  <details open><summary>Quarterly series gaps</summary><div class="scroll tall"><table id="table-gaps-q"></table></div></details>
+  <details><summary>10-K snapshot decisions and gaps</summary><div class="scroll tall"><table id="table-gaps-s"></table></div></details>
+  <details><summary>Customer-held and other items left out of funding</summary><div class="scroll tall"><table id="table-excl"></table></div></details>
+
+  <h3>Filings used for the snapshot</h3>
+  <div class="scroll tall"><table id="table-filings"></table></div>
+
+  <h3>Limitations</h3>
+  <ul class="plain">
+    <li>Seven companies, mostly one fiscal year-end. Affirm's fiscal year ends in June, six months after the others.</li>
+    <li>Quarterly debt is one total for most companies, and some totals are incomplete (see caveats). Missing is never treated as zero.</li>
+    <li>"Senior notes" are grouped under unsecured notes. The labels say "senior" but don't always state whether the notes are unsecured.</li>
+    <li>Buybacks as a share of market cap are not shown. That needs share prices, and free historical prices aren't reliable enough to cite.</li>
+    <li>Descriptive, not investment advice.</li>
+  </ul>
+</section>
+
+<footer>
+  <div id="generated"></div>
+  <div>Source: SEC EDGAR (sec.gov). Charts by Chart.js.</div>
+</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+"use strict";
+
+// ---- category definitions: fixed color per funding type (color follows the entity) ----
+var CAT = {
+  deposits:                   {label:"Deposits"},
+  secured_debt:               {label:"Secured / warehouse debt"},
+  securitization:             {label:"Securitization debt"},
+  convertible_notes:          {label:"Convertible notes"},
+  unsecured_notes_other_debt: {label:"Senior notes (unsecured)"},
+  other_debt:                 {label:"Other debt, kind not stated"},
+  debt_unsplit:               {label:"Debt, total only (not split)"},
+  total_equity:               {label:"Equity"}
+};
+var HEAD_ORDER = ["deposits","secured_debt","securitization","convertible_notes","unsecured_notes_other_debt","other_debt","total_equity"];
+var MIX_ORDER  = ["deposits","secured_debt","securitization","convertible_notes","unsecured_notes_other_debt","debt_unsplit","total_equity"];
+
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var DATA = null, charts = {};
+
+function css(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmt(n, d){ d = d == null ? 2 : d; var a = Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}); return n < 0 ? "("+a+")" : a; }
+function fmtM(usd){ return fmt(usd/1e6); }
+function pct(x){ return x.toFixed(1)+"%"; }
+function shortName(n){ return n.replace(/,? Inc\.?$/,"").replace(/ (Holdings|Technologies|Markets|Global)$/,"").replace(/ (Holdings|Technologies|Markets|Global)$/,""); }
+function monthYear(iso){ var d = new Date(iso+"T00:00:00Z"); return d.toLocaleString("en-US",{month:"short",year:"numeric",timeZone:"UTC"}); }
+function qLabel(iso){ var d = new Date(iso+"T00:00:00Z"); return d.toLocaleString("en-US",{month:"short",timeZone:"UTC"})+" '"+String(d.getUTCFullYear()).slice(2); }
+function textOn(hex){ // readable label color on a colored segment
+  var c = hex.replace("#",""); var r=parseInt(c.substr(0,2),16), g=parseInt(c.substr(2,2),16), b=parseInt(c.substr(4,2),16);
+  return (0.299*r+0.587*g+0.114*b) > 150 ? "#14202e" : "#ffffff";
+}
+function catColor(k){ return css("--c-"+k); }
+function legend(el, keys){
+  el.innerHTML = keys.map(function(k){ return '<li><span class="sw" style="background:'+catColor(k)+'"></span>'+esc(CAT[k].label)+'</li>'; }).join("");
+}
+function kill(id){ if(charts[id]){ charts[id].destroy(); delete charts[id]; } }
+function baseOpts(){
+  Chart.defaults.font.family = 'system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  Chart.defaults.color = css("--muted");
+  Chart.defaults.animation = reduce ? false : {duration:350};
+}
+
+// ---- 1. headline chart ----
+function headline(){
+  var cos = Object.keys(DATA.companies).map(function(t){ var s = DATA.companies[t]; return {t:t, name:shortName(s.name), snap:s.snapshot}; });
+  cos.sort(function(a,b){ return a.snap.chart.mix_pct.total_equity - b.snap.chart.mix_pct.total_equity; });
+  var labels = cos.map(function(c){ return [c.name, "FY "+monthYear(c.snap.fiscal_year_end)]; });
+  var surface = css("--surface");
+  var ds = HEAD_ORDER.map(function(k){
+    return { label:CAT[k].label, key:k, data:cos.map(function(c){ return c.snap.chart.mix_pct[k]; }),
+             usd:cos.map(function(c){ return c.snap.chart.values_usd[k]; }),
+             backgroundColor:catColor(k), borderColor:surface, borderWidth:2, borderRadius:3, borderSkipped:false };
+  });
+  var labelPlugin = { id:"segLabels", afterDatasetsDraw:function(ch){
+    var ctx = ch.ctx; ctx.save(); ctx.font = "600 12px system-ui,sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ch.data.datasets.forEach(function(d,i){
+      ch.getDatasetMeta(i).data.forEach(function(bar,j){
+        var v = d.data[j]; if(!(v > 0) || Math.abs(bar.x - bar.base) < 38) return;   // skip segments too narrow to hold a label
+        ctx.fillStyle = textOn(css("--c-"+d.key)); ctx.fillText(Math.round(v)+"%", (bar.x + bar.base) / 2, bar.y);
+      });
+    });
+    ctx.restore();
+  }};
+  kill("headline");
+  charts.headline = new Chart(document.getElementById("chart-headline"), {
+    type:"bar", data:{labels:labels, datasets:ds}, plugins:[labelPlugin],
+    options:{ indexAxis:"y", responsive:true, maintainAspectRatio:false,
+      scales:{ x:{stacked:true, min:0, max:100, ticks:{callback:function(v){return v+"%";}}, grid:{color:css("--rule")}, border:{display:false}},
+               y:{stacked:true, grid:{display:false}, ticks:{color:css("--ink"), font:{size:13}}} },
+      plugins:{ legend:{display:false},
+        tooltip:{ callbacks:{
+          title:function(it){ var c = cos[it[0].dataIndex]; return c.name+" (FY ended "+c.snap.fiscal_year_end+")"; },
+          label:function(it){ var d = it.dataset; var usd = d.usd[it.dataIndex]; return d.label+": "+pct(it.parsed.x)+" ($"+fmtM(usd)+"M)"; },
+          footer:function(it){ var c = cos[it[0].dataIndex]; return "Total funding $"+fmtM(c.snap.chart.total_funding_usd)+"M"; } } } } }
+  });
+  legend(document.getElementById("legend-headline"), HEAD_ORDER);
+
+  // note: discounts and which fiscal years
+  var adj = cos.filter(function(c){ return c.snap.chart.adjustment_usd !== 0; })
+               .map(function(c){ return c.name+" "+fmtM(c.snap.chart.adjustment_usd); }).join(", ");
+  document.getElementById("note-headline").textContent =
+    "Sorted by equity share. Gross amounts are drawn; unamortized discounts and issuance costs are left out ("+adj+", $M). Segments too narrow for a label show their value on hover. Affirm's fiscal year ends in June 2026; the others end December 2025. Robinhood has no borrowings and its deposits sit off its balance sheet, so it is all equity.";
+
+  // table
+  var h = '<thead><tr><th>Company</th><th>Fiscal year end</th>'+HEAD_ORDER.map(function(k){return '<th>'+esc(CAT[k].label)+'</th>';}).join("")+'<th>Total funding</th><th class="l">10-K</th></tr></thead><tbody>';
+  cos.forEach(function(c){
+    h += '<tr><td>'+esc(c.name)+' ('+c.t+')</td><td>'+c.snap.fiscal_year_end+'</td>'+HEAD_ORDER.map(function(k){ return '<td>'+fmtM(c.snap.chart.values_usd[k])+'</td>'; }).join("")+
+         '<td>'+fmtM(c.snap.chart.total_funding_usd)+'</td><td class="l"><a href="'+esc(c.snap.source_link)+'" rel="noopener">'+esc(c.snap.accession)+'</a></td></tr>';
+  });
+  document.getElementById("table-headline").innerHTML = h+'</tbody>';
+}
+
+// ---- 2. per-company charts ----
+function company(t){
+  var s = DATA.companies[t], q = s.quarters, labels = q.map(function(x){ return qLabel(x.period_end); });
+  document.getElementById("split-pill").textContent = "Quarterly debt: "+s.split_status;
+  document.getElementById("caveat").textContent = s.caveat;
+
+  // mix (stacked area)
+  var keys = MIX_ORDER.filter(function(k){ return q.some(function(x){ return x.complete && x.values[k] !== undefined; }); });
+  var surface = css("--surface");
+  var ds = keys.map(function(k){
+    return { label:CAT[k].label, key:k, fill:true, stack:"mix", borderColor:catColor(k), backgroundColor:catColor(k), borderWidth:1.5, pointRadius:2, pointHoverRadius:5, spanGaps:false, tension:0,
+             data:q.map(function(x){ return x.complete ? (x.mix_pct[k] || 0) : null; }) };
+  });
+  kill("mix");
+  charts.mix = new Chart(document.getElementById("chart-mix"), { type:"line", data:{labels:labels, datasets:ds},
+    options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
+      scales:{ x:{grid:{display:false}, ticks:{maxTicksLimit:12, autoSkip:true}}, y:{stacked:true, min:0, max:100, ticks:{callback:function(v){return v+"%";}}, grid:{color:css("--rule")}, border:{display:false}} },
+      plugins:{ legend:{display:false}, tooltip:{ callbacks:{
+        title:function(it){ return "Quarter ended "+q[it[0].dataIndex].period_end; },
+        label:function(it){ if(it.raw===null) return null; var x = q[it.dataIndex]; return it.dataset.label+": "+pct(it.raw)+" ($"+fmtM(x.values[it.dataset.key] || 0)+"M)"; },
+        footer:function(it){ var x = q[it[0].dataIndex]; return x.complete ? "Total funding $"+fmtM(x.total_funding)+"M" : "Not reported / incomplete"; } } } } } });
+  legend(document.getElementById("legend-mix"), keys);
+  var inc = q.filter(function(x){ return !x.complete; }).map(function(x){ return qLabel(x.period_end); });
+  document.getElementById("note-mix").textContent = inc.length
+    ? "Blank = not enough reported to compute a mix ("+inc.length+" of "+q.length+" quarters: "+inc.join(", ")+"). Blank does not mean zero."
+    : "All quarters in range have the required figures.";
+
+  // debt vs cash
+  var ink = css("--ink"), muted = css("--muted");
+  kill("debt");
+  charts.debt = new Chart(document.getElementById("chart-debt"), { type:"line",
+    data:{labels:labels, datasets:[
+      {label:"Total debt", data:q.map(function(x){ return x.complete ? x.total_debt/1e9 : null; }), borderColor:ink, backgroundColor:ink, borderWidth:2.5, pointRadius:2.5, pointHoverRadius:5, spanGaps:false, tension:0},
+      {label:"Cash", data:q.map(function(x){ return x.values.cash !== undefined ? x.values.cash/1e9 : null; }), borderColor:muted, backgroundColor:muted, borderWidth:2.5, borderDash:[7,5], pointRadius:2.5, pointHoverRadius:5, spanGaps:false, tension:0} ]},
+    options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
+      scales:{ x:{grid:{display:false}, ticks:{maxTicksLimit:8, autoSkip:true}}, y:{beginAtZero:true, ticks:{callback:function(v){return fmt(v,1);}}, grid:{color:css("--rule")}, border:{display:false}} },
+      plugins:{ legend:{display:false}, tooltip:{ callbacks:{
+        title:function(it){ return "Quarter ended "+q[it[0].dataIndex].period_end; },
+        label:function(it){ return it.raw===null ? null : it.dataset.label+": $"+fmt(it.raw)+"B"; },
+        footer:function(it){ var x = q[it[0].dataIndex]; return x.net_debt !== undefined ? "Net debt $"+fmtM(x.net_debt)+"M" : ""; } } } } } });
+  document.getElementById("legend-debt").innerHTML =
+    '<li><span class="sw" style="background:'+ink+'"></span>Total debt (solid)</li><li><span class="sw" style="background:repeating-linear-gradient(90deg,'+muted+' 0 5px,transparent 5px 8px)"></span>Cash (dashed)</li>';
+  document.getElementById("note-debt").textContent = "Net debt = total debt minus cash; negative means more cash than debt. Debt is blank where the quarter is incomplete.";
+
+  // buybacks
+  var bb = q.map(function(x){ return x.values.buybacks !== undefined ? x.values.buybacks/1e6 : null; });
+  var bbMax = Math.max.apply(null, bb.filter(function(v){ return v !== null; }).concat([0]));
+  kill("buy");
+  charts.buy = new Chart(document.getElementById("chart-buy"), { type:"bar",
+    data:{labels:labels, datasets:[{label:"Buybacks", data:bb, backgroundColor:css("--bar-ink"), borderRadius:3, maxBarThickness:22}]},
+    options:{ responsive:true, maintainAspectRatio:false,
+      scales:{ x:{grid:{display:false}, ticks:{maxTicksLimit:8, autoSkip:true}}, y:{beginAtZero:true, ticks:{callback:function(v){ return fmt(v, bbMax < 10 ? 2 : 0); }}, grid:{color:css("--rule")}, border:{display:false}} },
+      plugins:{ legend:{display:false}, tooltip:{ callbacks:{
+        title:function(it){ return "Quarter ended "+q[it[0].dataIndex].period_end; },
+        label:function(it){ return "Cash paid for buybacks: $"+fmt(it.raw)+"M"; },
+        footer:function(it){ var d = q[it[0].dataIndex].sources.buybacks; return d ? d.derivation : ""; } } } } } });
+  var miss = q.filter(function(x){ return x.values.buybacks === undefined; }).length;
+  var haveAny = bb.some(function(v){ return v !== null; });
+  document.getElementById("note-buy").textContent = haveAny
+    ? "Cash paid to repurchase stock, converted from year-to-date figures to single quarters. "+miss+" of "+q.length+" quarters are not reported (blank, not zero)."
+    : "No buyback figures reported for this company.";
+
+  // table
+  var h = '<thead><tr><th>Quarter end</th><th>Deposits</th><th>Total debt</th><th>Cash</th><th>Net debt</th><th>Equity</th><th>Buybacks</th><th class="l">Filing</th></tr></thead><tbody>';
+  q.slice().reverse().forEach(function(x){
+    var src = (x.sources.total_equity) || (x.sources.debt_unsplit) || null;
+    ["debt_unsplit","convertible_notes","secured_debt","securitization"].forEach(function(k){ if(x.sources[k]) src = x.sources[k]; });
+    var v = x.values;
+    h += '<tr><td>'+x.period_end+'</td><td>'+(v.deposits!==undefined?fmtM(v.deposits):"")+'</td><td>'+(x.complete?fmtM(x.total_debt):"")+'</td><td>'+(v.cash!==undefined?fmtM(v.cash):"")+
+         '</td><td>'+(x.net_debt!==undefined?fmtM(x.net_debt):"")+'</td><td>'+(v.total_equity!==undefined?fmtM(v.total_equity):"")+'</td><td>'+(v.buybacks!==undefined?fmtM(v.buybacks):"")+
+         '</td><td class="l">'+(src?'<a href="'+esc(src.link)+'" rel="noopener">'+esc(src.form)+' '+esc(src.accession)+'</a>':"")+'</td></tr>';
+  });
+  document.getElementById("table-company").innerHTML = h+'</tbody>';
+}
+
+// ---- 3. takeaways ----
+function takeaways(){
+  document.getElementById("takeaways").innerHTML = DATA.takeaways.map(function(t){
+    return '<li><div class="h">'+esc(t.headline)+'</div><div class="n">'+esc(t.number)+'</div><div class="m">'+esc(t.math)+'</div><div class="b">'+esc(t.basis)+'</div></li>';
+  }).join("");
+}
+
+// ---- 4. methodology tables ----
+function methodology(){
+  var M = DATA.methodology, names = {};
+  Object.keys(DATA.companies).forEach(function(t){ names[t] = shortName(DATA.companies[t].name)+" ("+t+")"; });
+
+  document.getElementById("table-split").innerHTML = '<thead><tr><th>Company</th><th class="l">Quarterly series</th><th class="l">10-K snapshot</th></tr></thead><tbody>'+
+    Object.keys(DATA.companies).map(function(t){ var s = DATA.companies[t];
+      return '<tr><td class="l">'+esc(names[t])+'</td><td class="l">'+esc(s.split_status)+'</td><td class="l">split by funding type (FY '+s.snapshot.fiscal_year_end+')</td></tr>'; }).join("")+'</tbody>';
+
+  var cats = ["deposits","secured_debt","securitization","convertible_notes","unsecured_notes_other_debt","debt_unsplit","total_equity","cash","buybacks"];
+  document.getElementById("table-tags").innerHTML = '<thead><tr><th>Company</th>'+cats.map(function(k){ return '<th class="l">'+esc(CAT[k] ? CAT[k].label : k==="cash"?"Cash":"Buybacks")+'</th>'; }).join("")+'</tr></thead><tbody>'+
+    Object.keys(M.tag_map).map(function(t){ return '<tr><td class="l">'+esc(names[t])+'</td>'+cats.map(function(k){ var v = M.tag_map[t][k]; return '<td class="l wrapt">'+(v && v.length ? v.map(function(x){return '<code>'+esc(x)+'</code>';}).join("<br>") : "")+'</td>'; }).join("")+'</tr>'; }).join("")+'</tbody>';
+
+  document.getElementById("table-gaps-q").innerHTML = '<thead><tr><th>Company</th><th class="l">Category</th><th class="l">Gap</th><th class="l">Reason</th></tr></thead><tbody>'+
+    M.gaps_quarterly.map(function(g){ return '<tr><td class="l">'+esc(g.company)+'</td><td class="l wrapt">'+esc(g.category)+'</td><td class="l wrapt">'+esc(g.gap)+'</td><td class="l wrapt">'+esc(g.reason)+'</td></tr>'; }).join("")+'</tbody>';
+  document.getElementById("table-gaps-s").innerHTML = '<thead><tr><th>Company</th><th class="l">Item</th><th class="l">Treatment</th></tr></thead><tbody>'+
+    M.gaps_snapshot.map(function(g){ return '<tr><td class="l">'+esc(g.company)+'</td><td class="l wrapt">'+esc(g.item)+'</td><td class="l wrapt">'+esc(g.treatment)+'</td></tr>'; }).join("")+'</tbody>';
+  document.getElementById("table-excl").innerHTML = '<thead><tr><th>Company</th><th class="l">Line as written in the 10-K</th><th>$M</th><th class="l">Why left out</th></tr></thead><tbody>'+
+    M.excluded.map(function(g){ return '<tr><td class="l">'+esc(g.company)+'</td><td class="l wrapt">'+esc(g.label)+'</td><td>'+fmtM(g.value_usd)+'</td><td class="l wrapt">'+esc(g.reason)+'</td></tr>'; }).join("")+'</tbody>';
+
+  document.getElementById("table-filings").innerHTML = '<thead><tr><th>Company</th><th>Fiscal year end</th><th class="l">10-K accession (opens on sec.gov)</th></tr></thead><tbody>'+
+    Object.keys(DATA.companies).map(function(t){ var s = DATA.companies[t].snapshot; return '<tr><td class="l">'+esc(names[t])+'</td><td>'+s.fiscal_year_end+'</td><td class="l"><a href="'+esc(s.source_link)+'" rel="noopener">'+esc(s.accession)+'</a></td></tr>'; }).join("")+'</tbody>';
+}
+
+function renderAll(){
+  baseOpts();
+  headline();
+  company(document.getElementById("pick").value);
+}
+
+fetch("data/summary.json").then(function(r){ if(!r.ok) throw new Error("summary.json not found"); return r.json(); }).then(function(d){
+  DATA = d;
+  var sel = document.getElementById("pick");
+  sel.innerHTML = Object.keys(d.companies).map(function(t){ return '<option value="'+t+'">'+esc(shortName(d.companies[t].name))+' ('+t+')</option>'; }).join("");
+  sel.addEventListener("change", function(){ company(sel.value); });
+  takeaways(); methodology(); renderAll();
+  document.getElementById("generated").textContent = "Data built "+d.generated.replace("T"," ").replace("+00:00"," UTC")+".";
+  if(window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAll);
+}).catch(function(e){
+  document.getElementById("headline").insertAdjacentHTML("beforeend", '<div class="notice">Could not load the data ('+esc(e.message)+'). Serve this folder over http, e.g. run <code>python -m http.server</code> inside the site folder.</div>');
+});
+})();
+</script>
+</body>
+</html>

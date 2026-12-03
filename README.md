@@ -1,0 +1,75 @@
+# Fintech Funding Tracker
+
+**The question:** how do fintech companies fund their growth, and how much cash do they hand back to shareholders?
+
+This project compares seven public companies: Robinhood (HOOD), SoFi (SOFI), Affirm (AFRM), Coinbase (COIN), Upstart (UPST), Block (XYZ) and PayPal (PYPL). For each one it shows how much of the balance sheet comes from deposits, secured (warehouse) debt, securitization debt, convertible notes, senior notes and equity, plus quarterly buybacks. Everything comes from free SEC EDGAR filings, and every number links back to the filing it came from.
+
+The output is a static website in `site/`.
+
+## Data source
+
+- **SEC EDGAR**, the SEC's free public database. Company ID numbers (CIKs) are looked up from `https://www.sec.gov/files/company_tickers.json`, never typed by hand.
+- **Quarterly series (2021 on):** the SEC's XBRL "company facts" API (`data.sec.gov/api/xbrl/companyfacts`).
+- **Latest fiscal-year snapshot:** each company's most recent 10-K, read line by line from the debt footnote and balance sheet.
+- The SEC requires every request to identify the sender with a User-Agent header (your name and email), and asks for fewer than 10 requests per second. `scripts/fetch.py` sends the header from `config/user_agent.txt` (git-ignored) and waits between requests. Downloads are cached in `data/raw/`, which is not committed.
+
+## Method
+
+1. **Tag mapping.** Companies label the same thing with different XBRL tags. `config/tag_map.yaml` maps each company's tags to standard categories: deposits, secured debt, securitization, convertible notes, unsecured/senior notes, debt not split, equity, cash and buybacks. Nothing is guessed. If a category isn't reported or the mapping is unclear, it stays blank and is logged in `data/gaps.md` and `data/gaps_auto.md`.
+2. **De-duplication.** The same period appears in many filings. The earliest filing that reports it is kept, so each source link points to the original report.
+3. **Buybacks.** Quarterly reports show cash paid for buybacks year to date. Single quarters are derived: Q2 = six months minus three, Q3 = nine months minus six, Q4 = full year (10-K) minus nine months. If a needed figure is missing, the quarter is left blank.
+4. **Completeness.** A quarter only gets total debt, net debt and a funding mix when every required category is reported. Missing is never treated as zero.
+5. **10-K snapshot.** Each line is mapped by its exact label, and the sums are checked against the totals the filing prints. A line whose label doesn't say what kind of debt it is goes in "other debt". Customer-held funds (for example Coinbase custodial funds and PayPal customer balances) are excluded and listed in `data/snapshot_excluded.csv`.
+6. **Why a snapshot at all.** The SEC's structured data leaves out values that companies tag with their own sub-labels (for example Affirm's securitization notes after March 2025), so the quarterly series mostly has one total-debt number. The 10-K snapshot recovers the split for the latest year.
+7. **Traceability.** `data/funding.csv` stores, for every value, the accession number, form type, period end and a link to the filing on sec.gov.
+
+## Limitations
+
+- Seven companies, and most snapshots are for fiscal years ending December 2025. Affirm's fiscal year ends in June.
+- Quarterly debt is one total for most companies, and some totals are incomplete (PayPal's is long-term debt only; Block's is notes only; Robinhood reports debt tags in only a few quarters).
+- "Senior notes" are grouped under unsecured notes, but filing labels say "senior" without always saying "unsecured".
+- Buybacks as a share of market cap are not shown. That needs share prices from a source that is free and reliable.
+- This describes funding structure only. It is not investment advice.
+
+## How to run
+
+You need Python 3.10 or newer.
+
+```bash
+python3 -m venv .venv                      # a private toolbox for this project
+source .venv/bin/activate
+pip install -r requirements.txt
+echo "Your Name your.email@example.com" > config/user_agent.txt   # the SEC asks who is calling; this file is git-ignored
+python scripts/build.py                    # downloads (or reads cache), builds everything
+```
+
+`build.py` writes `data/funding.csv`, `data/summary.json`, `data/snapshot_10k.csv`, the gaps logs, and copies `summary.json` into `site/data/`.
+
+To view the site:
+
+```bash
+cd site
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. The page must be served over http, because browsers block a page from reading local data files when it is opened by double-click.
+
+The `site/` folder is self-contained and can be deployed as-is (for example on Vercel, with `site` as the root directory).
+
+## Project layout
+
+```
+config/tag_map.yaml     which SEC tag fills which category, per company
+scripts/fetch.py        download and cache SEC data
+scripts/build.py        build funding.csv and summary.json (one command)
+scripts/snapshot_10k.py latest 10-K funding split with reconciliation checks
+scripts/ixbrl_tables.py reads 10-K tables using the filing's own XBRL dates
+data/                   outputs, gaps logs (data/raw/ is not committed)
+site/                   the website (index.html + data/summary.json)
+```
+
+## Next
+
+- **8-K deal log:** new credit facilities, convertible note issues and securitizations, with date, size and banks involved.
+- **Add LendingClub (LC) and Dave (DAVE).**
+- **Rate sensitivity:** overlay the Fed funds rate on each company's funding cost.

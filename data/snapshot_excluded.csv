@@ -1,0 +1,9 @@
+company,fiscal_year_end,filing_label,value_usd,reason,source_link
+AFRM,2026-06-30,Payable to third-party loan owners,199557000.00,"Owed to loan buyers (operating), not funding",https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm
+HOOD,2025-12-31,Payables to users,11986000000.00,Customer-held funds,https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/hood-20251231.htm
+HOOD,2025-12-31,Securities loaned,11626000000.00,"Customer-securities activity, not funding",https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/hood-20251231.htm
+COIN,2025-12-31,Customer custodial fund liabilities,5347428000.00,Customer-held funds,https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm
+COIN,2025-12-31,Obligation to return collateral,826883000.00,"Collateral held for others, not funding",https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm
+UPST,2025-12-31,Payable to investors,107659000.00,"Owed to loan investors (operating), not funding",https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/upst-20251231.htm
+XYZ,2025-12-31,Customers payable,6805366000.00,Customer-held funds,https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm
+PYPL,2025-12-31,Funds payable and amounts due to customers,40198000000.00,Customer-held funds,https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm

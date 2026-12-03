@@ -1,0 +1,15 @@
+# Raw SEC downloads (large, re-creatable with scripts/fetch.py)
+data/raw/
+
+# Personal SEC User-Agent (your name + email)
+config/user_agent.txt
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Local tooling / screenshots
+.playwright-mcp/
+.DS_Store
+.vercel/

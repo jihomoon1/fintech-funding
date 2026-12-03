@@ -1,0 +1,64 @@
+# Data gaps (DRAFT for Checkpoint 1)
+
+Rule: if a category isn't reported or the mapping is unclear, it stays blank and is logged here.
+
+## Applies to every company (structural)
+- **Sub-category detail is not available.** The SEC `companyfacts` API contains only top-level, standard US-GAAP tags. Splits such as "warehouse facility vs. securitization notes vs. senior notes" are usually reported as sub-labels inside the filing and are NOT in this API. Most companies therefore only have a total-debt number.
+- **Customer-held funds are excluded from funding** (decision from Jiho): e.g. Coinbase customer custodial funds, PayPal and Block customer balances.
+- **Buybacks are year-to-date in 10-Qs.** Q4 will be derived as full-year (10-K) minus nine-month YTD (Q3 10-Q).
+
+## By company
+| Company | Category | Gap | Reason |
+|---|---|---|---|
+| HOOD | deposits | blank, all quarters | Bank-sweep deposits sit at partner banks, off Robinhood's balance sheet (explain in methodology) |
+| HOOD | secured_debt | blank | No tag reported |
+| HOOD | convertible_notes | 3 of 23 quarters | Tag `ConvertibleDebtNoncurrent` has values for only 3 quarter-ends |
+| HOOD | other debt | 2 of 23 quarters | `LongTermDebtNoncurrent` has only 2025-12-31 and 2026-09-30; instrument unclear |
+| HOOD | total_equity | latest 4 quarters need a different tag | `StockholdersEquity` stops after 2025-09-30; fallback tag includes non-controlling interest |
+| SOFI | secured / convertible / unsecured split | blank | Only a total-debt tag exists |
+| SOFI | deposits | 2021-03 to 2021-09 | Tag `Deposits` has no values before 2021-12-31 (reason not verified) |
+| SOFI | buybacks | after 2023-12 | Tag has no values after the FY2023 10-K; can't tell zero from not-reported |
+| AFRM | secured_debt (securitization) | 2025-06 to 2026-09 (6 quarters) | `SecuredDebt` stops after 2025-03-31 |
+| AFRM | convertible_notes | 2021-09 | No value |
+| AFRM | total debt | inconsistent definition | `LongTermDebt` equals the sum of parts at 2024-12 and 2025-03, but at 2024-06-30 it equals the line of credit alone. Use sum of parts, not `LongTermDebt` |
+| COIN | convertible / senior notes split | blank | Only combined `LongTermDebt`; convertible tag has one value (2021-06-30) |
+| COIN | total debt | 2021-03 to 2022-03 | `LongTermDebt` has no values |
+| COIN | ShortTermBorrowings | not mapped | Unclear what it represents |
+| UPST | all splits | blank | Only a total-debt tag exists |
+| UPST | cash | two tags | `Cash` ends 2024-09; `CashAndCashEquivalentsAtCarryingValue` starts 2023-12 |
+| XYZ | secured / other debt | blank in quarterly series | Jiho's decision. The warehouse tags were later verified against the 10-K balance sheet; the split is in the 10-K snapshot |
+| XYZ | total debt | 2021-03 to 2023-09 | `LongTermDebt` has no values |
+| PYPL | debt, current portion | most quarters | Current portion tags exist for only 2 to 3 quarters, so total debt is understated for most quarters |
+| PYPL | deposits | blank | PayPal's funding isn't deposits; customer balances excluded |
+
+## Still to decide when building
+- **Duplicates:** the same period appears in several filings (original 10-K/10-Q plus later comparatives). Proposed rule: use the filing for that period itself (so the source link is the right filing), not later comparatives.
+
+---
+# Updates after Jiho's decisions (10-K snapshot work)
+
+## Verified findings
+- **Affirm tags vs. balance-sheet labels (checked against the FY2026 10-K, exact value matches):**
+  `ConvertibleDebt` = "Convertible senior notes, net" (1,129,581 / 1,153,000 in $K, June 2026 / June 2025);
+  `LineOfCredit` = "Funding debt" (3,333,248 / 1,622,808);
+  `SecuredDebt` = "Notes issued by securitization trusts" (5,331,229 / 4,833,855).
+- **Why Affirm's `SecuredDebt` stops after 2025-03-31 in the SEC API:** from the FY2025 10-K onward Affirm tags that line with a company-specific *member* (`afrm:NotesIssuedBySecuritizationTrustsMember` on `DebtInstrumentAxis`). It is a standard tag plus a custom dimension, and the `companyfacts` API leaves out dimensioned values. The securitization split for Jun 2025 to Sep 2026 therefore comes from the 10-K snapshot only.
+- **Block warehouse tags verified (time series left blank per Jiho):** `SecuredDebtCurrent` = "Warehouse funding facilities, current"; `LongTermLineOfCredit` = "Warehouse funding facilities, non-current". Values match the FY2025 10-K balance sheet exactly (466,942 and 897,941 in $K). Available to map if Jiho wants it.
+
+## Snapshot-specific gaps and calls
+| Company | Item | Treatment |
+|---|---|---|
+| All | Customer-held funds | Excluded and listed in `data/snapshot_excluded.csv` (HOOD payables to users and securities loaned; COIN customer custodial fund liabilities and obligation to return collateral; PYPL funds payable to customers; XYZ customers payable; UPST payable to investors; AFRM payable to third-party loan owners) |
+| HOOD | Debt | No debt line on the balance sheet. 10-K text says no borrowings outstanding under revolving credit facilities at 2025-12-31, recorded as a documented 0 |
+| HOOD | Deposits | Blank. Sweep deposits sit at partner banks, off the balance sheet |
+| HOOD | Equity | Total stockholders' equity of 9,151M includes 11M non-controlling interest |
+| XYZ | Deposits | Blank. Cash flow statement shows "interest-bearing deposits" (net increase 55.5M) but no deposit balance appears as a balance-sheet line |
+| XYZ | Equity | Total stockholders' equity includes noncontrolling interests of (34.4)M |
+| AFRM | Funding debt | Mapped to secured_debt because the 10-K text describes it as SPV borrowings "secured by loan collateral", although the line label alone is vague. Easy to move to other_debt |
+| AFRM | Fiscal year | FY ends June 30, 2026, six months later than the other six (Dec 31, 2025). Not like-for-like in the headline chart |
+| SOFI | Revolving credit facility, Other financing, Residual interests classified as debt | other_debt (labels don't say secured or unsecured) |
+| UPST | Risk retention financing facility | other_debt (label doesn't say secured or unsecured) |
+| COIN | Short-term borrowings (452.1M) | other_debt. Text: borrowings in crypto assets and stablecoins for institutional financing; secured status not stated |
+| COIN, XYZ, PYPL | "Senior Notes" / "notes" | Put in unsecured_notes_other_debt. The label says "senior notes", not "unsecured"; flagged for Jiho's review |
+| PYPL | Paidy Credit Agreement (575M) | Figure comes from 10-K text ("approximately $575 million"), not a table. Included so debt ties to the balance sheet (9,412 + 575 = 9,987) |
+| PYPL | Current portion of term debt (1,396M) | Sits inside "accrued expenses and other current liabilities". Included via the term-debt table total |
