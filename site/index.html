@@ -7,84 +7,124 @@
 <title>Fintech Funding Tracker: how fintechs fund growth</title>
 <meta name="description" content="How seven public fintech companies fund themselves (deposits, secured and securitization debt, convertible notes, senior notes, equity) and how much they return through buybacks. Built from SEC EDGAR filings.">
 <style>
+@font-face{font-family:"DM Sans";font-weight:300;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/dm-sans@latest/latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/dm-sans@latest/latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:500;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/dm-sans@latest/latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/source-serif-4@latest/latin-400-normal.woff2) format("woff2")}
 :root{
   color-scheme: light;
-  --bg:#f6f8fa; --surface:#ffffff; --ink:#14202e; --muted:#566272; --rule:#dce2e9; --link:#1757ac; --focus:#1757ac;
+  --sans:"DM Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --bg:#f1fbfb; --surface:#ffffff; --card:#e4f5f5; --ink:#0d1b1d; --muted:#4a6264;
+  --rule:#c3e6e5; --line:#7dcdcc; --head:#2a8786; --link:#1d6f6e; --focus:#1d6f6e; --bar-ink:#2a8786;
+  --foot:#1b3033; --foot-ink:#e9f6f6; --foot-muted:#9fc3c3; --mark:rgba(125,205,204,.30);
   --c-deposits:#257de0; --c-secured_debt:#f47230; --c-securitization:#00b894; --c-convertible_notes:#f2a600;
   --c-unsecured_notes_other_debt:#ee7fac; --c-other_debt:#008a17; --c-debt_unsplit:#008a17; --c-total_equity:#6a4ce2;
-  --bar-ink:#1757ac;
 }
 @media (prefers-color-scheme: dark){
   :root{
     color-scheme: dark;
-    --bg:#0e1319; --surface:#161c24; --ink:#e8edf2; --muted:#9aa6b4; --rule:#2a333e; --link:#6aabf1; --focus:#6aabf1;
+    --bg:#2f2d28; --surface:#262520; --card:#2a2924; --ink:#fcfaf3; --muted:#b3af9d;
+    --rule:#4a4840; --line:#6f6c5d; --head:#d0cec8; --link:#d0cec8; --focus:#fcfaf3; --bar-ink:#d0cec8;
+    --foot:#232220; --foot-ink:#fcfaf3; --foot-muted:#a9a590; --mark:rgba(152,148,134,.22);
     --c-deposits:#338ced; --c-secured_debt:#e76624; --c-securitization:#00a888; --c-convertible_notes:#d28e05;
     --c-unsecured_notes_other_debt:#e24d8b; --c-other_debt:#0aac23; --c-debt_unsplit:#0aac23; --c-total_equity:#9887ef;
-    --bar-ink:#6aabf1;
   }
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:600;line-height:1.2;margin:0}
-h1{font-size:clamp(1.9rem,4.5vw,2.7rem);letter-spacing:-.01em}
-h2{font-size:1.5rem;margin-bottom:.4rem}
-h3{font-size:1.1rem;margin:1.6rem 0 .3rem}
-p{margin:.4rem 0 .8rem;max-width:72ch}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--sans);font-weight:300;line-height:1.12;margin:0}
+h1{font-size:clamp(2.5rem,7.4vw,5.6rem);letter-spacing:-.025em}
+h1 .soft{color:var(--head)}
+h2{font-size:clamp(1.7rem,3.2vw,2.35rem);letter-spacing:-.015em;color:var(--head)}
+h3{font-size:1.2rem;font-weight:400;letter-spacing:-.01em;margin:2rem 0 .4rem}
+p{margin:.5rem 0 .9rem;max-width:68ch;font-family:var(--serif);font-size:1.02rem;line-height:1.62}
 a{color:var(--link)}
-a:focus-visible,select:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
-header.top{padding:34px 0 10px}
-header.top p{color:var(--muted);font-size:1.05rem}
-section{padding:28px 0;border-top:1px solid var(--rule)}
-header.top + section{border-top:0}
-.panel{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:18px 18px 14px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;padding:0;list-style:none;font-size:.9rem}
+a:focus-visible,select:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+code{font-size:.86em}
+
+nav.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+.brand{font-weight:500;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.links{display:flex;align-items:center;gap:26px;font-size:.92rem}
+.links a{color:var(--ink);text-decoration:none}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{border:1px solid var(--line);border-radius:12px;padding:8px 16px}
+@media (max-width:720px){.links a:not(.btn){display:none}}
+
+.hero{text-align:center;padding:72px 0 56px}
+.hero p{margin:22px auto 0;color:var(--muted);font-size:1.15rem;max-width:46ch}
+
+section{padding:64px 0;border-top:1px solid var(--rule)}
+.hero + section{border-top:0;padding-top:24px}
+.head{display:grid;gap:10px 56px;grid-template-columns:1fr;margin-bottom:30px;align-items:start}
+@media (min-width:880px){.head{grid-template-columns:5fr 6fr}}
+.head p{margin:0;color:var(--muted)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 22px 16px}
+.panel h3{margin-top:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px;padding:0;list-style:none;font-size:.88rem;font-family:var(--sans)}
 .legend li{display:flex;align-items:center;gap:7px}
 .sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
 .chartbox{position:relative;width:100%}
-.note{color:var(--muted);font-size:.88rem;margin:.6rem 0 0}
-.notice{border-left:4px solid var(--link);background:var(--surface);padding:10px 14px;margin:12px 0;border-radius:0 6px 6px 0;font-size:.95rem}
-.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
-label.sel{font-weight:600}
-select{font:inherit;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink);min-width:240px}
-.pill{display:inline-block;font-size:.85rem;padding:2px 10px;border:1px solid var(--rule);border-radius:999px;color:var(--muted);background:var(--surface)}
-.grid{display:grid;gap:16px;grid-template-columns:1fr}
-@media (min-width:860px){.grid.two{grid-template-columns:1fr 1fr}}
-.panel h3{margin-top:0}
-table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
-th,td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.note{color:var(--muted);font-size:.86rem;margin:.7rem 0 0;font-family:var(--sans);line-height:1.5}
+.notice{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0;font-family:var(--serif);font-size:1rem}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
+label.sel{font-weight:500}
+select{font:inherit;font-family:var(--sans);padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-width:250px}
+.pill{display:inline-block;font-size:.85rem;padding:3px 12px;border:1px solid var(--line);border-radius:12px;color:var(--muted)}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.grid > *,.panel,.chartbox{min-width:0}
+@media (min-width:860px){.grid.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums;font-family:var(--sans)}
+th,td{padding:7px 11px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
 th:first-child,td:first-child,td.l,th.l{text-align:left}
 td.wrapt{white-space:normal;min-width:200px}
-thead th{position:sticky;top:0;background:var(--surface);font-weight:600}
-.scroll{overflow-x:auto;max-height:420px;border:1px solid var(--rule);border-radius:6px;background:var(--surface)}
+thead th{position:sticky;top:0;background:var(--surface);font-weight:500}
+.scroll{overflow-x:auto;max-height:420px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .scroll.tall{max-height:none}
-details{margin:10px 0}
-summary{cursor:pointer;font-weight:600;padding:4px 0}
-ol.take{list-style:none;margin:10px 0 0;padding:0}
-ol.take li{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:16px 0;border-bottom:1px solid var(--rule)}
-ol.take li:first-child{border-top:1px solid var(--rule)}
-ol.take .h{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1.2rem;font-weight:600}
-ol.take .n{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.25rem;text-align:right}
-ol.take .m,ol.take .b{grid-column:1 / -1;color:var(--muted);font-size:.88rem}
-ol.take .m{color:var(--ink)}
-@media (max-width:560px){ol.take li{grid-template-columns:1fr}ol.take .n{text-align:left}}
-ul.plain{margin:.3rem 0 1rem;padding-left:1.2rem;max-width:80ch}
-footer{padding:26px 0 50px;border-top:1px solid var(--rule);color:var(--muted);font-size:.88rem}
-.sr{position:absolute;left:-9999px}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:500;padding:4px 0;font-family:var(--sans)}
+
+ol.take{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px 36px}
+ol.take li{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:16px;font-family:var(--sans)}
+ol.take .n{order:-1;font-weight:300;font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.02em;color:var(--head);line-height:1.1;font-variant-numeric:tabular-nums}
+ol.take .h{font-size:1.1rem;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+ol.take .m{font-size:.86rem;line-height:1.45;font-variant-numeric:tabular-nums}
+ol.take .b{font-size:.8rem;color:var(--muted);line-height:1.45}
+ul.plain{margin:.3rem 0 1rem;padding-left:1.2rem;max-width:74ch;font-family:var(--serif);font-size:1.02rem;line-height:1.62}
+ul.plain li{margin-bottom:.35rem}
+
+footer.dark{background:var(--foot);color:var(--foot-ink);padding:72px 0 0;overflow:hidden}
+footer.dark a{color:var(--foot-ink)}
+.foot-grid{display:grid;gap:18px 56px;grid-template-columns:1fr}
+@media (min-width:880px){.foot-grid{grid-template-columns:5fr 6fr}}
+footer.dark h2{color:var(--foot-ink)}
+footer.dark p{color:var(--foot-muted);margin:0 0 .9rem}
+footer.dark p.small{font-family:var(--sans);font-size:.82rem}
+.ulink{font-size:1.15rem;text-underline-offset:6px;text-decoration-thickness:1px}
+.wordmark{font:300 min(10.4vw,8.4rem)/1 var(--sans);letter-spacing:-.04em;color:var(--mark);white-space:nowrap;margin-top:56px;padding-bottom:10px;user-select:none}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="top">
+<nav class="bar" aria-label="Page">
+  <a class="brand" href="#top">Fintech Funding Tracker</a>
+  <div class="links">
+    <a href="#headline">Funding mix</a><a href="#company">By company</a><a href="#says">Takeaways</a><a href="#method">Method</a>
+    <a class="btn" href="https://github.com/jihomoon1/fintech-funding" rel="noopener">View code</a>
+  </div>
+</nav>
 
-<header class="top">
-  <h1>Fintech Funding Tracker</h1>
-  <p>How do fintechs fund growth? This page compares seven public companies: how much of their balance sheet comes from deposits, secured and securitization debt, convertible notes, senior notes and equity, and how much cash they hand back through buybacks. Every number comes from the company's SEC filings and links back to them.</p>
+<header class="hero">
+  <h1><span class="soft">How do fintechs</span><br>fund their growth?</h1>
+  <p>Seven public companies compared by deposits, debt and equity, and by the cash they return through buybacks. Every number links to the SEC filing it came from.</p>
 </header>
-
 <section id="headline" aria-labelledby="h-headline">
-  <h2 id="h-headline">Funding mix at the latest fiscal year-end</h2>
-  <p>Share of each company's total funding (deposits + debt + equity), read from the debt footnote and balance sheet of its most recent 10-K. Customer-held funds are excluded.</p>
+  <div class="head"><h2 id="h-headline">Funding mix at the latest fiscal year-end</h2><p>Share of each company's total funding (deposits + debt + equity), read from the debt footnote and balance sheet of its most recent 10-K. Customer-held funds are excluded.</p></div>
   <div class="panel">
     <ul class="legend" id="legend-headline" aria-label="Legend"></ul>
     <div class="chartbox" id="box-headline" style="height:420px"><canvas id="chart-headline" role="img" aria-label="Stacked bar chart of funding mix by company, latest fiscal year. A data table follows."></canvas></div>
@@ -97,8 +137,7 @@ footer{padding:26px 0 50px;border-top:1px solid var(--rule);color:var(--muted);f
 </section>
 
 <section id="company" aria-labelledby="h-company">
-  <h2 id="h-company">One company over time</h2>
-  <p>Quarterly figures from the SEC's structured data. These cover total debt only for most companies, so the split into secured, convertible and other debt is in the snapshot above.</p>
+  <div class="head"><h2 id="h-company">One company over time</h2><p>Quarterly figures from the SEC's structured data. These cover total debt only for most companies, so the split into secured, convertible and other debt is in the snapshot above.</p></div>
   <div class="controls">
     <label class="sel" for="pick">Company</label>
     <select id="pick"></select>
@@ -133,13 +172,12 @@ footer{padding:26px 0 50px;border-top:1px solid var(--rule);color:var(--muted);f
 </section>
 
 <section id="says" aria-labelledby="h-says">
-  <h2 id="h-says">What the data says</h2>
-  <p>Each line below is generated by code from the numbers, and the figure behind it is shown with its arithmetic.</p>
+  <div class="head"><h2 id="h-says">What the data says</h2><p>Each line below is generated by code from the numbers, and the figure behind it is shown with its arithmetic.</p></div>
   <ol class="take" id="takeaways"></ol>
 </section>
 
 <section id="method" aria-labelledby="h-method">
-  <h2 id="h-method">Methodology and sources</h2>
+  <div class="head"><h2 id="h-method">Methodology and sources</h2><p>How the numbers were built, what is missing and why, and where every figure comes from.</p></div>
 
   <h3>Where the numbers come from</h3>
   <p>All data comes from SEC EDGAR, the SEC's free public database. Each company's ID number (CIK) was looked up in the SEC's own ticker list. There are two data layers:</p>
@@ -176,11 +214,22 @@ footer{padding:26px 0 50px;border-top:1px solid var(--rule);color:var(--muted);f
   </ul>
 </section>
 
-<footer>
-  <div id="generated"></div>
-  <div>Source: SEC EDGAR (sec.gov). Charts by Chart.js.</div>
-</footer>
 </div>
+
+<footer class="dark">
+  <div class="wrap">
+    <div class="foot-grid">
+      <h2>Check the numbers yourself.</h2>
+      <div>
+        <p>Every figure links to the SEC filing it came from. The code, the tag map and the list of gaps are open.</p>
+        <p><a class="ulink" href="https://github.com/jihomoon1/fintech-funding" rel="noopener">View the code on GitHub</a></p>
+        <p class="small" id="generated"></p>
+        <p class="small">Source: SEC EDGAR (sec.gov). Charts by Chart.js. Descriptive, not investment advice.</p>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">Fintech Funding</div>
+  </div>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script>
@@ -222,7 +271,7 @@ function legend(el, keys){
 }
 function kill(id){ if(charts[id]){ charts[id].destroy(); delete charts[id]; } }
 function baseOpts(){
-  Chart.defaults.font.family = 'system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  Chart.defaults.font.family = '"DM Sans","Helvetica Neue",Helvetica,Arial,sans-serif';
   Chart.defaults.color = css("--muted");
   Chart.defaults.animation = reduce ? false : {duration:350};
 }

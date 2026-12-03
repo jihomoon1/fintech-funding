@@ -4,7 +4,7 @@
 
 This project compares seven public companies: Robinhood (HOOD), SoFi (SOFI), Affirm (AFRM), Coinbase (COIN), Upstart (UPST), Block (XYZ) and PayPal (PYPL). For each one it shows how much of the balance sheet comes from deposits, secured (warehouse) debt, securitization debt, convertible notes, senior notes and equity, plus quarterly buybacks. Everything comes from free SEC EDGAR filings, and every number links back to the filing it came from.
 
-The output is a static website in `site/`.
+The output is a static website in `site/`. **Live site:** https://fintech-funding-tracker.vercel.app
 
 ## Data source
 

@@ -180,7 +180,7 @@ def make_takeaways(summary):
     if netcash:
         netcash.sort(key=lambda x: x[1])
         out.append(dict(headline=f"{len(netcash)} of 7 hold more cash than debt: " + ", ".join(names[t] for t, *_ in netcash) + ".",
-            number=" / ".join(m(n) for _, n, *_ in netcash) + " $M",
+            number=f"{len(netcash)} of 7",
             math="; ".join(f"{names[t]}: {m(d)} debt - {m(c)} cash = {m(n)}" for t, n, d, c in netcash),
             basis=f"Quarterly series at {latest} (net debt = total debt - cash; negative means net cash). Debt coverage differs by company, see caveats."))
     return out

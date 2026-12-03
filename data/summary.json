@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T14:48:44+00:00",
+ "generated": "2026-12-03T15:52:56+00:00",
  "companies": {
   "HOOD": {
    "name": "Robinhood Markets, Inc.",
@@ -7680,7 +7680,7 @@
   },
   {
    "headline": "3 of 7 hold more cash than debt: Robinhood, Coinbase, Block.",
-   "number": "(3,169.00) / (2,703.79) / (2,136.29) $M",
+   "number": "3 of 7",
    "math": "Robinhood: 2,660.00 debt - 5,829.00 cash = (3,169.00); Coinbase: 5,900.00 debt - 8,603.79 cash = (2,703.79); Block: 5,723.03 debt - 7,859.31 cash = (2,136.29)",
    "basis": "Quarterly series at 2026-09-30 (net debt = total debt - cash; negative means net cash). Debt coverage differs by company, see caveats."
   }
