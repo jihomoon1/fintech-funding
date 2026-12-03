@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T19:54:46+00:00",
+ "generated": "2026-12-03T20:08:05+00:00",
  "companies": {
   "HOOD": {
    "name": "Robinhood Markets, Inc.",
@@ -9062,5 +9062,1950 @@
     ]
    }
   }
+ },
+ "kpis": {
+  "HOOD": [
+   {
+    "fiscal_year_end": "2021-12-31",
+    "fy": 2021,
+    "net_income": -3686432000,
+    "revenue": 1815143000,
+    "equity": 7293092000,
+    "operating_cash_flow": -884773000,
+    "buybacks": 0,
+    "shares_basic": 492381190,
+    "net_margin_pct": -203.09319981951836,
+    "roe_pct": -50.54690109489912,
+    "buyback_pct_cfo": null,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001783879-22-000044",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387922000044/0001783879-22-000044-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001783879-22-000044",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387922000044/0001783879-22-000044-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001783879-22-000044",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387922000044/0001783879-22-000044-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001783879-22-000044",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387922000044/0001783879-22-000044-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001783879-22-000044",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387922000044/0001783879-22-000044-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001783879-24-000054",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387924000054/0001783879-24-000054-index.htm"
+     }
+    },
+    "share_index": 56.039649972170764
+   },
+   {
+    "fiscal_year_end": "2022-12-31",
+    "fy": 2022,
+    "net_income": -1028000000,
+    "revenue": 1358000000,
+    "equity": 6956000000,
+    "operating_cash_flow": -852000000,
+    "buybacks": 0,
+    "shares_basic": 878630024,
+    "net_margin_pct": -75.69955817378498,
+    "roe_pct": -14.778608395629671,
+    "buyback_pct_cfo": null,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001783879-23-000045",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387923000045/0001783879-23-000045-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001783879-23-000045",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387923000045/0001783879-23-000045-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001783879-23-000045",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387923000045/0001783879-23-000045-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001783879-23-000045",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387923000045/0001783879-23-000045-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001783879-23-000045",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387923000045/0001783879-23-000045-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001783879-24-000054",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387924000054/0001783879-24-000054-index.htm"
+     }
+    },
+    "share_index": 100.0
+   },
+   {
+    "fiscal_year_end": "2023-12-31",
+    "fy": 2023,
+    "net_income": -541000000,
+    "revenue": 1865000000,
+    "equity": 6696000000,
+    "operating_cash_flow": 1181000000,
+    "buybacks": 608000000,
+    "shares_basic": 890857659,
+    "net_margin_pct": -29.008042895442358,
+    "roe_pct": -8.079450418160096,
+    "buyback_pct_cfo": 51.4817950889077,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001783879-24-000054",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387924000054/0001783879-24-000054-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001783879-24-000054",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387924000054/0001783879-24-000054-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001783879-24-000054",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387924000054/0001783879-24-000054-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001783879-24-000054",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387924000054/0001783879-24-000054-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001783879-24-000054",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387924000054/0001783879-24-000054-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001783879-24-000054",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387924000054/0001783879-24-000054-index.htm"
+     }
+    },
+    "share_index": 101.39167051728248
+   },
+   {
+    "fiscal_year_end": "2024-12-31",
+    "fy": 2024,
+    "net_income": 1411000000,
+    "revenue": 2951000000,
+    "equity": 7972000000,
+    "operating_cash_flow": -157000000,
+    "buybacks": 257000000,
+    "shares_basic": 881113156,
+    "net_margin_pct": 47.814300237207725,
+    "roe_pct": 17.699448068238837,
+    "buyback_pct_cfo": null,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001783879-25-000049",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387925000049/0001783879-25-000049-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001783879-25-000049",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387925000049/0001783879-25-000049-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001783879-25-000049",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387925000049/0001783879-25-000049-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001783879-25-000049",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387925000049/0001783879-25-000049-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001783879-25-000049",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387925000049/0001783879-25-000049-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001783879-25-000049",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387925000049/0001783879-25-000049-index.htm"
+     }
+    },
+    "share_index": 100.28261406191146
+   },
+   {
+    "fiscal_year_end": "2025-12-31",
+    "fy": 2025,
+    "net_income": 1883000000,
+    "revenue": 4473000000,
+    "equity": 9151000000,
+    "operating_cash_flow": 1638000000,
+    "buybacks": 653000000,
+    "shares_basic": 888504958,
+    "net_margin_pct": 42.09702660406886,
+    "roe_pct": 20.57698612173533,
+    "buyback_pct_cfo": 39.865689865689866,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001783879-26-000023",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/0001783879-26-000023-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001783879-26-000023",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/0001783879-26-000023-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001783879-26-000023",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/0001783879-26-000023-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+      "accession": "0001783879-26-000023",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/0001783879-26-000023-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001783879-26-000023",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/0001783879-26-000023-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001783879-26-000023",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/0001783879-26-000023-index.htm"
+     }
+    },
+    "share_index": 101.12390127018924
+   }
+  ],
+  "SOFI": [
+   {
+    "fiscal_year_end": "2021-12-31",
+    "fy": 2021,
+    "net_income": -483937000,
+    "revenue": 984872000,
+    "equity": 4377329000,
+    "operating_cash_flow": -1350217000,
+    "buybacks": 526000,
+    "shares_basic": 526730261,
+    "net_margin_pct": -49.13704522008951,
+    "roe_pct": -11.055531809466459,
+    "buyback_pct_cfo": null,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001818874-22-000031",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/0001818874-22-000031-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001818874-22-000031",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/0001818874-22-000031-index.htm"
+     },
+     "revenue": {
+      "tag": "RevenuesNetOfInterestExpense",
+      "accession": "0001818874-22-000031",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/0001818874-22-000031-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001818874-22-000031",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/0001818874-22-000031-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001818874-22-000031",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/0001818874-22-000031-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001818874-22-000031",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/0001818874-22-000031-index.htm"
+     }
+    },
+    "share_index": 58.468018698385684
+   },
+   {
+    "fiscal_year_end": "2022-12-31",
+    "fy": 2022,
+    "net_income": -320407000,
+    "revenue": 1573535000,
+    "equity": 5208102000,
+    "operating_cash_flow": -7255858000,
+    "buybacks": 0,
+    "shares_basic": 900886113,
+    "net_margin_pct": -20.36224170418834,
+    "roe_pct": -6.152087651125113,
+    "buyback_pct_cfo": null,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001818874-23-000018",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/0001818874-23-000018-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001818874-23-000018",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/0001818874-23-000018-index.htm"
+     },
+     "revenue": {
+      "tag": "RevenuesNetOfInterestExpense",
+      "accession": "0001818874-23-000018",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/0001818874-23-000018-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001818874-23-000018",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/0001818874-23-000018-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001818874-23-000018",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/0001818874-23-000018-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001818874-23-000018",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/0001818874-23-000018-index.htm"
+     }
+    },
+    "share_index": 100.0
+   },
+   {
+    "fiscal_year_end": "2023-12-31",
+    "fy": 2023,
+    "net_income": -300742000,
+    "revenue": 2122789000,
+    "equity": 5234612000,
+    "operating_cash_flow": -7227139000,
+    "buybacks": 0,
+    "shares_basic": 945024160,
+    "net_margin_pct": -14.167305370434839,
+    "roe_pct": -5.745258674377395,
+    "buyback_pct_cfo": null,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001818874-24-000026",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/0001818874-24-000026-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001818874-24-000026",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/0001818874-24-000026-index.htm"
+     },
+     "revenue": {
+      "tag": "RevenuesNetOfInterestExpense",
+      "accession": "0001818874-24-000026",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/0001818874-24-000026-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001818874-24-000026",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/0001818874-24-000026-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001818874-24-000026",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/0001818874-24-000026-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001818874-24-000026",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/0001818874-24-000026-index.htm"
+     }
+    },
+    "share_index": 104.89940363860399
+   },
+   {
+    "fiscal_year_end": "2024-12-31",
+    "fy": 2024,
+    "net_income": 498665000,
+    "revenue": 2674859000,
+    "equity": 6525134000,
+    "operating_cash_flow": -1119807000,
+    "buybacks": null,
+    "shares_basic": 1050219000,
+    "net_margin_pct": 18.64266490308461,
+    "roe_pct": 7.642218535282187,
+    "buyback_pct_cfo": null,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001818874-25-000016",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/0001818874-25-000016-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001818874-25-000016",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/0001818874-25-000016-index.htm"
+     },
+     "revenue": {
+      "tag": "RevenuesNetOfInterestExpense",
+      "accession": "0001818874-25-000016",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/0001818874-25-000016-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001818874-25-000016",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/0001818874-25-000016-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001818874-25-000016",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/0001818874-25-000016-index.htm"
+     }
+    },
+    "share_index": 116.57622254856535
+   },
+   {
+    "fiscal_year_end": "2025-12-31",
+    "fy": 2025,
+    "net_income": 481320000,
+    "revenue": 3613354000,
+    "equity": 10489495000,
+    "operating_cash_flow": -3742458000,
+    "buybacks": null,
+    "shares_basic": 1150140000,
+    "net_margin_pct": 13.320588018777014,
+    "roe_pct": 4.588590775819045,
+    "buyback_pct_cfo": null,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001818874-26-000013",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/0001818874-26-000013-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001818874-26-000013",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/0001818874-26-000013-index.htm"
+     },
+     "revenue": {
+      "tag": "RevenuesNetOfInterestExpense",
+      "accession": "0001818874-26-000013",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/0001818874-26-000013-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001818874-26-000013",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/0001818874-26-000013-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001818874-26-000013",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/0001818874-26-000013-index.htm"
+     }
+    },
+    "share_index": 127.66763560934145
+   }
+  ],
+  "AFRM": [
+   {
+    "fiscal_year_end": "2021-06-30",
+    "fy": 2021,
+    "net_income": -430923000,
+    "revenue": 870464000,
+    "equity": 2581153000,
+    "operating_cash_flow": -193130000,
+    "buybacks": 800000,
+    "shares_basic": 158367923,
+    "net_margin_pct": -49.50497665612823,
+    "roe_pct": -16.694980886448807,
+    "buyback_pct_cfo": null,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001820953-21-000102",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095321000102/0001820953-21-000102-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001820953-21-000102",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095321000102/0001820953-21-000102-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001820953-21-000102",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095321000102/0001820953-21-000102-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001820953-21-000102",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095321000102/0001820953-21-000102-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001820953-21-000102",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095321000102/0001820953-21-000102-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001820953-21-000102",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095321000102/0001820953-21-000102-index.htm"
+     }
+    },
+    "share_index": 56.21783856483621
+   },
+   {
+    "fiscal_year_end": "2022-06-30",
+    "fy": 2022,
+    "net_income": -707417000,
+    "revenue": 1349292000,
+    "equity": 2618255000,
+    "operating_cash_flow": -162194000,
+    "buybacks": 86000,
+    "shares_basic": 281704041,
+    "net_margin_pct": -52.428755228668074,
+    "roe_pct": -27.01864409692715,
+    "buyback_pct_cfo": null,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001628280-22-023828",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828022023828/0001628280-22-023828-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001628280-22-023828",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828022023828/0001628280-22-023828-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001628280-22-023828",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828022023828/0001628280-22-023828-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001628280-22-023828",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828022023828/0001628280-22-023828-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001628280-22-023828",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828022023828/0001628280-22-023828-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001628280-22-023828",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828022023828/0001628280-22-023828-index.htm"
+     }
+    },
+    "share_index": 100.0
+   },
+   {
+    "fiscal_year_end": "2023-06-30",
+    "fy": 2023,
+    "net_income": -985345000,
+    "revenue": 1587985000,
+    "equity": 2534183000,
+    "operating_cash_flow": 12181000,
+    "buybacks": 109000,
+    "shares_basic": 295343466,
+    "net_margin_pct": -62.05001936416276,
+    "roe_pct": -38.88215649777463,
+    "buyback_pct_cfo": 0.8948362203431574,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001820953-23-000016",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095323000016/0001820953-23-000016-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001820953-23-000016",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095323000016/0001820953-23-000016-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001820953-23-000016",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095323000016/0001820953-23-000016-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001820953-23-000016",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095323000016/0001820953-23-000016-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001820953-23-000016",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095323000016/0001820953-23-000016-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001820953-23-000016",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095323000016/0001820953-23-000016-index.htm"
+     }
+    },
+    "share_index": 104.84175695584005
+   },
+   {
+    "fiscal_year_end": "2024-06-30",
+    "fy": 2024,
+    "net_income": -517757000,
+    "revenue": 2322999000,
+    "equity": 2731989000,
+    "operating_cash_flow": 450138000,
+    "buybacks": 0,
+    "shares_basic": 309857129,
+    "net_margin_pct": -22.28830059763263,
+    "roe_pct": -18.951650244565407,
+    "buyback_pct_cfo": 0.0,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001820953-24-000035",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095324000035/0001820953-24-000035-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001820953-24-000035",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095324000035/0001820953-24-000035-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001820953-24-000035",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095324000035/0001820953-24-000035-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001820953-24-000035",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095324000035/0001820953-24-000035-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001820953-24-000035",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095324000035/0001820953-24-000035-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001820953-24-000035",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095324000035/0001820953-24-000035-index.htm"
+     }
+    },
+    "share_index": 109.99385308782276
+   },
+   {
+    "fiscal_year_end": "2025-06-30",
+    "fy": 2025,
+    "net_income": 52186000,
+    "revenue": 3224412000,
+    "equity": 3069009000,
+    "operating_cash_flow": 793909000,
+    "buybacks": 250000000,
+    "shares_basic": 322851873,
+    "net_margin_pct": 1.6184656303226759,
+    "roe_pct": 1.7004186041813498,
+    "buyback_pct_cfo": 31.48975512306826,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001820953-25-000080",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095325000080/0001820953-25-000080-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001820953-25-000080",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095325000080/0001820953-25-000080-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001820953-25-000080",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095325000080/0001820953-25-000080-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001820953-25-000080",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095325000080/0001820953-25-000080-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001820953-25-000080",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095325000080/0001820953-25-000080-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001820953-25-000080",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095325000080/0001820953-25-000080-index.htm"
+     }
+    },
+    "share_index": 114.60675958141474
+   },
+   {
+    "fiscal_year_end": "2026-06-30",
+    "fy": 2026,
+    "net_income": 1929793000,
+    "revenue": 4261082000,
+    "equity": 5483824000,
+    "operating_cash_flow": 1230974000,
+    "buybacks": 0,
+    "shares_basic": 335155421,
+    "net_margin_pct": 45.28880223379883,
+    "roe_pct": 35.190644338695044,
+    "buyback_pct_cfo": 0.0,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001628280-26-059279",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/0001628280-26-059279-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001628280-26-059279",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/0001628280-26-059279-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001628280-26-059279",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/0001628280-26-059279-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001628280-26-059279",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/0001628280-26-059279-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001628280-26-059279",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/0001628280-26-059279-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001628280-26-059279",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/0001628280-26-059279-index.htm"
+     }
+    },
+    "share_index": 118.97430360255287
+   }
+  ],
+  "COIN": [
+   {
+    "fiscal_year_end": "2021-12-31",
+    "fy": 2021,
+    "net_income": 3624120000,
+    "revenue": 7839444000,
+    "equity": 6381689000,
+    "operating_cash_flow": 10730031000,
+    "buybacks": null,
+    "shares_basic": 177319000,
+    "net_margin_pct": 46.22929891456588,
+    "roe_pct": 56.789354667706306,
+    "buyback_pct_cfo": null,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001679788-22-000031",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978822000031/0001679788-22-000031-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001679788-22-000031",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978822000031/0001679788-22-000031-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001679788-22-000031",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978822000031/0001679788-22-000031-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001679788-22-000031",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978822000031/0001679788-22-000031-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001679788-22-000031",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978822000031/0001679788-22-000031-index.htm"
+     }
+    },
+    "share_index": 79.76060886853729
+   },
+   {
+    "fiscal_year_end": "2022-12-31",
+    "fy": 2022,
+    "net_income": -2624949000,
+    "revenue": 3194208000,
+    "equity": 5454557000,
+    "operating_cash_flow": -1585419000,
+    "buybacks": null,
+    "shares_basic": 222314000,
+    "net_margin_pct": -82.17839915246596,
+    "roe_pct": -48.12396313761136,
+    "buyback_pct_cfo": null,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001679788-23-000031",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978823000031/0001679788-23-000031-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001679788-23-000031",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978823000031/0001679788-23-000031-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001679788-23-000031",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978823000031/0001679788-23-000031-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001679788-23-000031",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978823000031/0001679788-23-000031-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001679788-23-000031",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978823000031/0001679788-23-000031-index.htm"
+     }
+    },
+    "share_index": 100.0
+   },
+   {
+    "fiscal_year_end": "2023-12-31",
+    "fy": 2023,
+    "net_income": 94871000,
+    "revenue": 3108383000,
+    "equity": 6281649000,
+    "operating_cash_flow": 922951000,
+    "buybacks": 0,
+    "shares_basic": 235796000,
+    "net_margin_pct": 3.0521013658870224,
+    "roe_pct": 1.5102881424925207,
+    "buyback_pct_cfo": 0.0,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001679788-24-000022",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978824000022/0001679788-24-000022-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001679788-24-000022",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978824000022/0001679788-24-000022-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001679788-24-000022",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978824000022/0001679788-24-000022-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001679788-24-000022",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978824000022/0001679788-24-000022-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001679788-24-000022",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978824000022/0001679788-24-000022-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001679788-26-000015",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/0001679788-26-000015-index.htm"
+     }
+    },
+    "share_index": 106.06439540469786
+   },
+   {
+    "fiscal_year_end": "2024-12-31",
+    "fy": 2024,
+    "net_income": 2579066000,
+    "revenue": 6564028000,
+    "equity": 10276842000,
+    "operating_cash_flow": 2556844000,
+    "buybacks": 0,
+    "shares_basic": 247374000,
+    "net_margin_pct": 39.29090491387301,
+    "roe_pct": 25.095900082924306,
+    "buyback_pct_cfo": 0.0,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001679788-25-000022",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000022/0001679788-25-000022-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001679788-25-000022",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000022/0001679788-25-000022-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001679788-25-000022",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000022/0001679788-25-000022-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001679788-25-000022",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000022/0001679788-25-000022-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001679788-25-000022",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000022/0001679788-25-000022-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001679788-26-000015",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/0001679788-26-000015-index.htm"
+     }
+    },
+    "share_index": 111.27234452171253
+   },
+   {
+    "fiscal_year_end": "2025-12-31",
+    "fy": 2025,
+    "net_income": 1260327000,
+    "revenue": 7181325000,
+    "equity": 14793058000,
+    "operating_cash_flow": 2426383000,
+    "buybacks": 790195000,
+    "shares_basic": 260088000,
+    "net_margin_pct": 17.550062140343183,
+    "roe_pct": 8.519719181794596,
+    "buyback_pct_cfo": 32.566787683560264,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001679788-26-000015",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/0001679788-26-000015-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001679788-26-000015",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/0001679788-26-000015-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001679788-26-000015",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/0001679788-26-000015-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001679788-26-000015",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/0001679788-26-000015-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001679788-26-000015",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/0001679788-26-000015-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001679788-26-000015",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/0001679788-26-000015-index.htm"
+     }
+    },
+    "share_index": 116.99128260028608
+   }
+  ],
+  "UPST": [
+   {
+    "fiscal_year_end": "2021-12-31",
+    "fy": 2021,
+    "net_income": 135443000,
+    "revenue": 848589000,
+    "equity": 807078000,
+    "operating_cash_flow": 168353000,
+    "buybacks": 0,
+    "shares_basic": 78106359,
+    "net_margin_pct": 15.9609657914491,
+    "roe_pct": 16.78189716483413,
+    "buyback_pct_cfo": 0.0,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001647639-22-000009",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763922000009/0001647639-22-000009-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001647639-22-000009",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763922000009/0001647639-22-000009-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001647639-22-000009",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763922000009/0001647639-22-000009-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001647639-22-000009",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763922000009/0001647639-22-000009-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001647639-22-000009",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763922000009/0001647639-22-000009-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001647639-23-000021",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763923000021/0001647639-23-000021-index.htm"
+     }
+    },
+    "share_index": 94.36409624653811
+   },
+   {
+    "fiscal_year_end": "2022-12-31",
+    "fy": 2022,
+    "net_income": -108665000,
+    "revenue": 842444000,
+    "equity": 672435000,
+    "operating_cash_flow": -674681000,
+    "buybacks": 177883000,
+    "shares_basic": 82771268,
+    "net_margin_pct": -12.89878021565825,
+    "roe_pct": -16.15992623822377,
+    "buyback_pct_cfo": null,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001647639-23-000021",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763923000021/0001647639-23-000021-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001647639-23-000021",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763923000021/0001647639-23-000021-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001647639-23-000021",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763923000021/0001647639-23-000021-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001647639-23-000021",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763923000021/0001647639-23-000021-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001647639-23-000021",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763923000021/0001647639-23-000021-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001647639-23-000021",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763923000021/0001647639-23-000021-index.htm"
+     }
+    },
+    "share_index": 100.0
+   },
+   {
+    "fiscal_year_end": "2023-12-31",
+    "fy": 2023,
+    "net_income": -240132000,
+    "revenue": 513562000,
+    "equity": 635305000,
+    "operating_cash_flow": -160493000,
+    "buybacks": 0,
+    "shares_basic": 83765896,
+    "net_margin_pct": -46.758132416339215,
+    "roe_pct": -37.797908091389175,
+    "buyback_pct_cfo": null,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001647639-24-000009",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763924000009/0001647639-24-000009-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001647639-24-000009",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763924000009/0001647639-24-000009-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001647639-24-000009",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763924000009/0001647639-24-000009-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001647639-24-000009",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763924000009/0001647639-24-000009-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001647639-24-000009",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763924000009/0001647639-24-000009-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001647639-24-000009",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763924000009/0001647639-24-000009-index.htm"
+     }
+    },
+    "share_index": 101.20165852720777
+   },
+   {
+    "fiscal_year_end": "2024-12-31",
+    "fy": 2024,
+    "net_income": -128581000,
+    "revenue": 636528000,
+    "equity": 633218000,
+    "operating_cash_flow": 186331000,
+    "buybacks": 0,
+    "shares_basic": 89450038,
+    "net_margin_pct": -20.200368247744013,
+    "roe_pct": -20.30596098026272,
+    "buyback_pct_cfo": 0.0,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001647639-25-000018",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763925000018/0001647639-25-000018-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001647639-25-000018",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763925000018/0001647639-25-000018-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001647639-25-000018",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763925000018/0001647639-25-000018-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001647639-25-000018",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763925000018/0001647639-25-000018-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001647639-25-000018",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763925000018/0001647639-25-000018-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001647639-25-000018",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763925000018/0001647639-25-000018-index.htm"
+     }
+    },
+    "share_index": 108.06894730669102
+   },
+   {
+    "fiscal_year_end": "2025-12-31",
+    "fy": 2025,
+    "net_income": 53601000,
+    "revenue": 1043857000,
+    "equity": 798815000,
+    "operating_cash_flow": -147725000,
+    "buybacks": null,
+    "shares_basic": 96030558,
+    "net_margin_pct": 5.134898745709422,
+    "roe_pct": 6.710064282718777,
+    "buyback_pct_cfo": null,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001647639-26-000027",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/0001647639-26-000027-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001647639-26-000027",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/0001647639-26-000027-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001647639-26-000027",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/0001647639-26-000027-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001647639-26-000027",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/0001647639-26-000027-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001647639-26-000027",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/0001647639-26-000027-index.htm"
+     }
+    },
+    "share_index": 116.01919400340708
+   }
+  ],
+  "XYZ": [
+   {
+    "fiscal_year_end": "2021-12-31",
+    "fy": 2021,
+    "net_income": 166284000,
+    "revenue": 17661203000,
+    "equity": 3272855000,
+    "operating_cash_flow": 847830000,
+    "buybacks": 0,
+    "shares_basic": 458432000,
+    "net_margin_pct": 0.9415213674855558,
+    "roe_pct": 5.080701711502648,
+    "buyback_pct_cfo": 0.0,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001628280-22-003825",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828022003825/0001628280-22-003825-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001628280-22-003825",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828022003825/0001628280-22-003825-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001628280-22-003825",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828022003825/0001628280-22-003825-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001628280-22-003825",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828022003825/0001628280-22-003825-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001628280-22-003825",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828022003825/0001628280-22-003825-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001628280-24-006354",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828024006354/0001628280-24-006354-index.htm"
+     }
+    },
+    "share_index": 79.18348593744872
+   },
+   {
+    "fiscal_year_end": "2022-12-31",
+    "fy": 2022,
+    "net_income": -540747000,
+    "revenue": 17531587000,
+    "equity": 17222879000,
+    "operating_cash_flow": 175903000,
+    "buybacks": 0,
+    "shares_basic": 578949000,
+    "net_margin_pct": -3.08441557515586,
+    "roe_pct": -3.139701556284521,
+    "buyback_pct_cfo": 0.0,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001628280-23-004840",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828023004840/0001628280-23-004840-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001628280-23-004840",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828023004840/0001628280-23-004840-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001628280-23-004840",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828023004840/0001628280-23-004840-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001628280-23-004840",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828023004840/0001628280-23-004840-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001628280-23-004840",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828023004840/0001628280-23-004840-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001628280-24-006354",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828024006354/0001628280-24-006354-index.htm"
+     }
+    },
+    "share_index": 100.0
+   },
+   {
+    "fiscal_year_end": "2023-12-31",
+    "fy": 2023,
+    "net_income": 9772000,
+    "revenue": 21915623000,
+    "equity": 18695256000,
+    "operating_cash_flow": 100961000,
+    "buybacks": 156812000,
+    "shares_basic": 608856000,
+    "net_margin_pct": 0.044589195570666644,
+    "roe_pct": 0.052269944845901015,
+    "buyback_pct_cfo": 155.31938075098304,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001628280-24-006354",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828024006354/0001628280-24-006354-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001628280-24-006354",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828024006354/0001628280-24-006354-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001628280-24-006354",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828024006354/0001628280-24-006354-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001628280-24-006354",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828024006354/0001628280-24-006354-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001628280-24-006354",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828024006354/0001628280-24-006354-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001628280-24-006354",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828024006354/0001628280-24-006354-index.htm"
+     }
+    },
+    "share_index": 105.16573998746003
+   },
+   {
+    "fiscal_year_end": "2024-12-31",
+    "fy": 2024,
+    "net_income": 2897047000,
+    "revenue": 24121053000,
+    "equity": 21267932000,
+    "operating_cash_flow": 1707350000,
+    "buybacks": 1170339000,
+    "shares_basic": 616993000,
+    "net_margin_pct": 12.010449958382829,
+    "roe_pct": 13.62166758855539,
+    "buyback_pct_cfo": 68.54710516297186,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001628280-25-007376",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828025007376/0001628280-25-007376-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001628280-25-007376",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828025007376/0001628280-25-007376-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001628280-25-007376",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828025007376/0001628280-25-007376-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001628280-25-007376",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828025007376/0001628280-25-007376-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001628280-25-007376",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828025007376/0001628280-25-007376-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001628280-25-007376",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828025007376/0001628280-25-007376-index.htm"
+     }
+    },
+    "share_index": 106.57121784474971
+   },
+   {
+    "fiscal_year_end": "2025-12-31",
+    "fy": 2025,
+    "net_income": 1305636000,
+    "revenue": 24193683000,
+    "equity": 22204278000,
+    "operating_cash_flow": 2579714000,
+    "buybacks": 2330661000,
+    "shares_basic": 612243000,
+    "net_margin_pct": 5.396598773324425,
+    "roe_pct": 5.880110130128978,
+    "buyback_pct_cfo": 90.34571274180006,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001628280-26-012254",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/0001628280-26-012254-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001628280-26-012254",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/0001628280-26-012254-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001628280-26-012254",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/0001628280-26-012254-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001628280-26-012254",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/0001628280-26-012254-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001628280-26-012254",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/0001628280-26-012254-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001628280-26-012254",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/0001628280-26-012254-index.htm"
+     }
+    },
+    "share_index": 105.75076561147873
+   }
+  ],
+  "PYPL": [
+   {
+    "fiscal_year_end": "2021-12-31",
+    "fy": 2021,
+    "net_income": 4169000000,
+    "revenue": 25371000000,
+    "equity": 21727000000,
+    "operating_cash_flow": 6340000000,
+    "buybacks": 3373000000,
+    "shares_basic": 1174000000,
+    "net_margin_pct": 16.43214693941902,
+    "roe_pct": 19.188106963685737,
+    "buyback_pct_cfo": 53.201892744479494,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001633917-22-000027",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391722000027/0001633917-22-000027-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001633917-22-000027",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391722000027/0001633917-22-000027-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001633917-22-000027",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391722000027/0001633917-22-000027-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001633917-22-000027",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391722000027/0001633917-22-000027-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001633917-22-000027",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391722000027/0001633917-22-000027-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001633917-22-000027",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391722000027/0001633917-22-000027-index.htm"
+     }
+    },
+    "share_index": 101.73310225303292
+   },
+   {
+    "fiscal_year_end": "2022-12-31",
+    "fy": 2022,
+    "net_income": 2419000000,
+    "revenue": 27518000000,
+    "equity": 20274000000,
+    "operating_cash_flow": 5813000000,
+    "buybacks": 4199000000,
+    "shares_basic": 1154000000,
+    "net_margin_pct": 8.790609782687696,
+    "roe_pct": 11.931537930354148,
+    "buyback_pct_cfo": 72.23464648202305,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001633917-23-000033",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391723000033/0001633917-23-000033-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001633917-23-000033",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391723000033/0001633917-23-000033-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001633917-23-000033",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391723000033/0001633917-23-000033-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001633917-23-000033",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391723000033/0001633917-23-000033-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001633917-23-000033",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391723000033/0001633917-23-000033-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001633917-23-000033",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391723000033/0001633917-23-000033-index.htm"
+     }
+    },
+    "share_index": 100.0
+   },
+   {
+    "fiscal_year_end": "2023-12-31",
+    "fy": 2023,
+    "net_income": 4246000000,
+    "revenue": 29771000000,
+    "equity": 21051000000,
+    "operating_cash_flow": 4843000000,
+    "buybacks": 5002000000,
+    "shares_basic": 1103000000,
+    "net_margin_pct": 14.262201471230393,
+    "roe_pct": 20.17006317989644,
+    "buyback_pct_cfo": 103.28308899442494,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001633917-24-000024",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391724000024/0001633917-24-000024-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001633917-24-000024",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391724000024/0001633917-24-000024-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001633917-24-000024",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391724000024/0001633917-24-000024-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001633917-24-000024",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391724000024/0001633917-24-000024-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001633917-24-000024",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391724000024/0001633917-24-000024-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001633917-24-000024",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391724000024/0001633917-24-000024-index.htm"
+     }
+    },
+    "share_index": 95.58058925476602
+   },
+   {
+    "fiscal_year_end": "2024-12-31",
+    "fy": 2024,
+    "net_income": 4147000000,
+    "revenue": 31797000000,
+    "equity": 20417000000,
+    "operating_cash_flow": 7450000000,
+    "buybacks": 6047000000,
+    "shares_basic": 1029000000,
+    "net_margin_pct": 13.042110890964556,
+    "roe_pct": 20.311505118283783,
+    "buyback_pct_cfo": 81.16778523489933,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001633917-25-000019",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391725000019/0001633917-25-000019-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001633917-25-000019",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391725000019/0001633917-25-000019-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001633917-25-000019",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391725000019/0001633917-25-000019-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001633917-25-000019",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391725000019/0001633917-25-000019-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001633917-25-000019",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391725000019/0001633917-25-000019-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001633917-25-000019",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391725000019/0001633917-25-000019-index.htm"
+     }
+    },
+    "share_index": 89.1681109185442
+   },
+   {
+    "fiscal_year_end": "2025-12-31",
+    "fy": 2025,
+    "net_income": 5233000000,
+    "revenue": 33172000000,
+    "equity": 20256000000,
+    "operating_cash_flow": 6416000000,
+    "buybacks": 6052000000,
+    "shares_basic": 959000000,
+    "net_margin_pct": 15.775352707102375,
+    "roe_pct": 25.834320695102686,
+    "buyback_pct_cfo": 94.32668329177058,
+    "sources": {
+     "net_income": {
+      "tag": "NetIncomeLoss",
+      "accession": "0001633917-26-000024",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/0001633917-26-000024-index.htm"
+     },
+     "shares_basic": {
+      "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+      "accession": "0001633917-26-000024",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/0001633917-26-000024-index.htm"
+     },
+     "revenue": {
+      "tag": "Revenues",
+      "accession": "0001633917-26-000024",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/0001633917-26-000024-index.htm"
+     },
+     "equity": {
+      "tag": "StockholdersEquity",
+      "accession": "0001633917-26-000024",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/0001633917-26-000024-index.htm"
+     },
+     "operating_cash_flow": {
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accession": "0001633917-26-000024",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/0001633917-26-000024-index.htm"
+     },
+     "buybacks": {
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accession": "0001633917-26-000024",
+      "form": "10-K",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/0001633917-26-000024-index.htm"
+     }
+    },
+    "share_index": 83.10225303292894
+   }
+  ]
+ },
+ "plain": {
+  "cards": [
+   {
+    "h": "Most of these companies run mainly on their owners\u2019 money.",
+    "big": "4 of 7",
+    "text": [
+     "Think of buying a house. Equity is your down payment, and everything else (loans, or in a bank\u2019s case customers\u2019 deposits) is the mortgage. 4 of the 7 put in more than half themselves: Robinhood, Block, Coinbase and PayPal.",
+     "The other 3 lean on other people\u2019s money. Affirm, Upstart and SoFi each have less than half in equity. SoFi is a bank, so 75.3% of its funding is customer deposits. Upstart\u2019s largest piece is convertible notes (62.4%)."
+    ],
+    "math": "Equity share = equity \u00f7 (deposits + debt + equity), latest 10-K. Robinhood: 9,151.00 \u00f7 9,151.00 = 100.0%. Upstart: 798.82 \u00f7 2,706.13 = 29.5%. ($M)"
+   },
+   {
+    "h": "Profits are new for most of them, and that is what makes low debt possible.",
+    "big": "7 of 7 vs 1 of 7",
+    "text": [
+     "In their latest full year, 7 of 7 made a profit. In fiscal 2022 only 1 did (PayPal). A company that loses money has to raise cash from somewhere: selling shares, borrowing, or taking deposits. A company that earns more than it spends can fund growth itself.",
+     "Return on equity (ROE) says how much profit each $100 of owners\u2019 money produced in a year. Affirm 35.2%, PayPal 25.8%, Robinhood 20.6%, Coinbase 8.5%, Upstart 6.7%, Block 5.9%, and SoFi 4.6%. Affirm\u2019s 35.2% for the year ended June 30, 2026 is unusually high (net income 1,929.79 on revenue 4,261.08); check its 10-K for one-time items before reading much into it, because I have not verified what drove it."
+    ],
+    "math": "ROE = net income \u00f7 year-end equity. PayPal 2025: 5,233.00 \u00f7 20,256.00 = 25.8%. ($M)"
+   },
+   {
+    "h": "Only PayPal is shrinking the share count. The rest are issuing more.",
+    "big": "\u221216.9% vs +27.7%",
+    "text": [
+     "Every share is a slice of the company. When a company creates new shares, to raise money or to pay employees, each existing slice gets smaller. That is dilution. Buybacks do the opposite: they retire shares.",
+     "Change in average share count since fiscal 2022: PayPal \u221216.9%, Robinhood +1.1%, Block +5.8%, Upstart +16.0%, Coinbase +17.0%, Affirm +19.0%, SoFi +27.7%.",
+     "These counts also move when a company buys another company with stock (Block\u2019s Afterpay deal closed in early 2022), so the number is a signal, not a precise measure of fundraising."
+    ],
+    "math": "Index = average basic shares \u00f7 fiscal 2022 average basic shares \u00d7 100. SoFi 2025: 1,150.1M \u00f7 900.9M \u00d7 100 = 127.7, so +27.7%."
+   },
+   {
+    "h": "Mature, steady earners send most of their cash back. Growth-stage firms keep it.",
+    "big": "94.3%",
+    "text": [
+     "A buyback is a company using its cash to buy its own shares from investors. Comparing it to the cash the business generates from operations shows how much of that cash goes back out. PayPal 94.3% (FY2025), Block 90.3% (FY2025), Robinhood 39.9% (FY2025), Coinbase 32.6% (FY2025), Affirm 0.0% (FY2026), Upstart 0.0% (FY2024).",
+     "SoFi has no usable figure. For lenders, operating cash flow includes the loans they make, so it is often negative, and a ratio would mean nothing. A figure of 0.0% means the filing reported zero buybacks that year. At payments and crypto firms, operating cash flow can also swing with customer funds, so treat these ratios as rough."
+    ],
+    "math": "Buybacks \u00f7 operating cash flow. PayPal FY2025: 6,052.00 \u00f7 6,416.00 = 94.3%. ($M)"
+   }
+  ],
+  "synthesis": [
+   "Put the three views together and the companies fall into rough groups. This is my interpretation of the pattern, not something the filings say.",
+   "A bank (SoFi) funds loans with deposits, which are cheap but regulated, and has been growing its share count while it scales. Lenders that borrow against their loans (Affirm, Upstart) use debt that is tied to loan pools, and they also issue shares. The cash-generating platforms (PayPal, Block, Coinbase, Robinhood) rely mostly on equity, and the ones with the steadiest profits (PayPal first) are the ones sending cash back. In every group, the funding mix follows what the business does and how reliably it earns."
+  ],
+  "glossary": [
+   {
+    "term": "Equity",
+    "text": "The owners\u2019 stake: money shareholders put in plus profits the company kept. It never has to be paid back."
+   },
+   {
+    "term": "Debt",
+    "text": "Borrowed money that must be repaid with interest by a set date."
+   },
+   {
+    "term": "Deposits",
+    "text": "Money customers keep at a bank. The bank can lend it out but customers can withdraw it, so it is regulated."
+   },
+   {
+    "term": "Warehouse line / securitization",
+    "text": "Borrowing backed by a pool of loans. The debt shrinks as the loans are repaid."
+   },
+   {
+    "term": "Convertible note",
+    "text": "A loan that can later turn into shares. It usually carries a low interest rate in exchange for that possibility."
+   },
+   {
+    "term": "Buyback",
+    "text": "A company buying its own shares from investors, which shrinks the share count."
+   },
+   {
+    "term": "Dilution",
+    "text": "Each share becoming a smaller slice of the company because more shares were created."
+   },
+   {
+    "term": "Return on equity (ROE)",
+    "text": "Yearly profit divided by owners\u2019 money. Higher means more profit per dollar invested."
+   },
+   {
+    "term": "Net margin",
+    "text": "Profit as a share of revenue: the cents kept from each dollar of sales."
+   },
+   {
+    "term": "Operating cash flow",
+    "text": "Cash the business generates from its day-to-day operations, before investing and financing."
+   }
+  ]
  }
 }

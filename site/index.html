@@ -98,6 +98,19 @@ ol.take .b{font-size:.8rem;color:var(--muted);line-height:1.45}
 ul.plain{margin:.3rem 0 1rem;padding-left:1.2rem;max-width:74ch;font-family:var(--serif);font-size:1.02rem;line-height:1.62}
 ul.plain li{margin-bottom:.35rem}
 
+.tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.tabs button{font:inherit;font-family:var(--sans);font-size:.95rem;padding:9px 18px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer}
+.tabs button:hover{background:var(--card)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lead{font-family:var(--sans);font-size:1.1rem;font-weight:300;max-width:62ch;margin:0 0 16px}
+[role="tabpanel"][hidden]{display:none}
+ol.take .t{margin:0;font-family:var(--sans);font-size:.93rem;line-height:1.5;max-width:none}
+.synth{margin:34px 0 10px;border-top:1px solid var(--line);padding-top:16px}
+.synth p{max-width:74ch}
+.synth p:first-child{color:var(--muted)}
+dl.gloss{display:grid;gap:10px 28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:14px 0 0;font-family:var(--sans);font-size:.92rem}
+dl.gloss dt{font-weight:500}
+dl.gloss dd{margin:0;color:var(--muted);line-height:1.45}
 .lens{display:grid;gap:22px 36px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:0 0 26px}
 .lens div{border-top:1px solid var(--line);padding-top:14px}
 .lens h3{margin:0 0 6px;font-size:1.05rem;font-weight:500}
@@ -138,7 +151,7 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
 <nav class="bar" aria-label="Page">
   <a class="brand" href="#top">Fintech Funding Tracker</a>
   <div class="links">
-    <a href="#headline">Funding mix</a><a href="#company">By company</a><a href="#says">Takeaways</a><a href="#why">Why each firm</a><a href="#method">Method</a>
+    <a href="#plain">Plain English</a><a href="#headline">Funding mix</a><a href="#compare">Compare</a><a href="#company">By company</a><a href="#says">Takeaways</a><a href="#why">Why each firm</a><a href="#method">Method</a>
     <a class="btn" href="https://github.com/jihomoon1/fintech-funding" rel="noopener">View code</a>
   </div>
 </nav>
@@ -147,6 +160,13 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
   <h1><span class="soft">How do fintechs</span><br>fund their growth?</h1>
   <p>Seven public companies compared by deposits, debt and equity, and by the cash they return through buybacks. Every number links to the SEC filing it came from.</p>
 </header>
+<section id="plain" aria-labelledby="h-plain">
+  <div class="head"><h2 id="h-plain">In plain English</h2><p>What the numbers on this page mean, without the jargon. The wording is my interpretation. The arithmetic is shown under each point so you can check it.</p></div>
+  <ol class="take" id="plain-cards"></ol>
+  <div class="synth" id="plain-synth"></div>
+  <details><summary>Plain-English glossary</summary><dl class="gloss" id="gloss"></dl></details>
+</section>
+
 <section id="headline" aria-labelledby="h-headline">
   <div class="head"><h2 id="h-headline">Funding mix at the latest fiscal year-end</h2><p>Share of each company's total funding (deposits + debt + equity), read from the debt footnote and balance sheet of its most recent 10-K. Customer-held funds are excluded.</p></div>
   <div class="panel">
@@ -158,6 +178,36 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
     <summary>Show the data table ($M, with filing links)</summary>
     <div class="scroll tall"><table id="table-headline"></table></div>
   </details>
+</section>
+
+<section id="compare" aria-labelledby="h-compare">
+  <div class="head"><h2 id="h-compare">Compare the companies three ways</h2><p>Yearly figures from each company’s 10-Ks, 2021 on. Yearly data is much more complete than the quarterly series, so these views have few gaps. Pick a view.</p></div>
+  <div class="tabs" role="tablist" aria-label="Choose a comparison">
+    <button type="button" role="tab" id="tab-a" aria-selected="true" aria-controls="panel-a" data-v="a">Share count</button>
+    <button type="button" role="tab" id="tab-b" aria-selected="false" aria-controls="panel-b" data-v="b" tabindex="-1">Profit</button>
+    <button type="button" role="tab" id="tab-c" aria-selected="false" aria-controls="panel-c" data-v="c" tabindex="-1">Cash returned</button>
+  </div>
+
+  <div role="tabpanel" id="panel-a" aria-labelledby="tab-a">
+    <p class="lead">Are shareholders’ slices getting bigger or smaller? New shares make each slice smaller. Buybacks make them bigger.</p>
+    <div class="panel"><h3>Change in average share count since fiscal 2022</h3><div class="chartbox" style="height:350px"><canvas id="chart-ka" role="img" aria-label="Bar chart of the change in share count since fiscal 2022 for each company"></canvas></div><p class="note" id="note-ka"></p></div>
+    <details><summary>Show the data table, with filing links</summary><div class="scroll"><table id="table-ka"></table></div></details>
+  </div>
+
+  <div role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden>
+    <p class="lead">Can the business fund itself? A company that keeps earning more than it spends needs less outside money.</p>
+    <div class="grid two">
+      <div class="panel"><h3>Return on equity</h3><div class="chartbox" style="height:350px"><canvas id="chart-kb1" role="img" aria-label="Bar chart of return on equity for each company"></canvas></div><p class="note" id="note-kb1"></p></div>
+      <div class="panel"><h3>Net margin</h3><div class="chartbox" style="height:350px"><canvas id="chart-kb2" role="img" aria-label="Bar chart of net margin for each company"></canvas></div><p class="note" id="note-kb2"></p></div>
+    </div>
+    <details><summary>Show the data table, with filing links</summary><div class="scroll"><table id="table-kb"></table></div></details>
+  </div>
+
+  <div role="tabpanel" id="panel-c" aria-labelledby="tab-c" hidden>
+    <p class="lead">How much of the cash a business generates goes back to shareholders through buybacks?</p>
+    <div class="panel"><h3>Buybacks as a share of operating cash flow</h3><div class="chartbox" style="height:300px"><canvas id="chart-kc" role="img" aria-label="Bar chart of buybacks as a percent of operating cash flow for each company"></canvas></div><p class="note" id="note-kc"></p></div>
+    <details><summary>Show the data table, with filing links</summary><div class="scroll"><table id="table-kc"></table></div></details>
+  </div>
 </section>
 
 <section id="company" aria-labelledby="h-company">
@@ -504,6 +554,98 @@ function analysis(){
   }).join("");
 }
 
+// ---- 3c. plain English ----
+function plainEnglish(){
+  var P = DATA.plain; if(!P) return;
+  document.getElementById("plain-cards").innerHTML = P.cards.map(function(c){
+    return '<li><div class="h">'+esc(c.h)+'</div><div class="n">'+esc(c.big)+'</div>'+c.text.map(function(t){ return '<p class="t">'+esc(t)+'</p>'; }).join("")+'<div class="m">'+esc(c.math)+'</div></li>';
+  }).join("");
+  document.getElementById("plain-synth").innerHTML = P.synthesis.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join("");
+  document.getElementById("gloss").innerHTML = P.glossary.map(function(g){ return '<div><dt>'+esc(g.term)+'</dt><dd>'+esc(g.text)+'</dd></div>'; }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("#plain-cards .n"), function(el){ whenVisible(el, function(){ countUp(el); }, .6); });
+}
+
+// ---- 3d. compare three ways (yearly KPIs) ----
+var curView = "a";
+var endLabels = { id:"endLabels", afterDatasetsDraw:function(ch){
+  if(ch.$grown === false || !ch.$fmt) return;
+  var ctx = ch.ctx; ctx.save(); ctx.fillStyle = css("--ink"); ctx.font = "600 12px "+Chart.defaults.font.family; ctx.textBaseline = "middle";
+  ch.getDatasetMeta(0).data.forEach(function(bar, i){ var v = ch.data.datasets[0].data[i]; if(v === null || v === undefined) return;
+    var neg = v < 0; ctx.textAlign = neg ? "right" : "left"; ctx.fillText(ch.$fmt(v), bar.x + (neg ? -6 : 6), bar.y); });
+  ctx.restore(); } };
+function fyLabel(end){ return "FY "+monthYear(end); }
+function kLatest(t, key){ var rows = DATA.kpis[t]; for(var i = rows.length-1; i >= 0; i--){ if(rows[i][key] !== null && rows[i][key] !== undefined) return rows[i]; } return null; }
+function kRows(key, fn){   // one bar per company: its latest year that has this figure
+  var out = [];
+  Object.keys(DATA.kpis).forEach(function(t){ var r = kLatest(t, key); if(r) out.push({t:t, name:shortName(DATA.companies[t].name), end:r.fiscal_year_end, v:fn(r)}); });
+  return out.sort(function(a,b){ return b.v - a.v; });
+}
+function hbar(id, rows, f, axisFmt){
+  kill(id);
+  var cv = document.getElementById("chart-"+id.replace("k-","k"));
+  var ch = charts[id] = new Chart(cv, { type:"bar", plugins:[endLabels],
+    data:{ labels:rows.map(function(r){ return [r.name, fyLabel(r.end)]; }), datasets:[{ data:rows.map(function(r){ return r.v; }), backgroundColor:css("--bar-ink"), borderRadius:3, maxBarThickness:26 }] },
+    options:{ animation:false, indexAxis:"y", responsive:true, maintainAspectRatio:false,
+      scales:{ x:{ grace:"22%", grid:{color:css("--rule")}, border:{display:false}, ticks:{callback:function(v){ return axisFmt(v); }} }, y:{ grid:{display:false}, ticks:{color:css("--ink"), font:{size:13}} } },
+      plugins:{ legend:{display:false}, tooltip:{ callbacks:{ title:function(it){ var r = rows[it[0].dataIndex]; return r.name+" ("+fyLabel(r.end)+")"; }, label:function(it){ return f(it.raw); } } } } } });
+  ch.$fmt = f; return ch;
+}
+function growOnView(ch){
+  if(reduce) return;
+  var cv = ch.canvas; ch.$grown = false; cv.style.opacity = 0; cv.style.transition = "opacity .25s";
+  whenVisible(cv, function(){ cv.style.opacity = 1;
+    ch.options.animation = { duration:900, easing:"easeOutCubic", delay:function(c){ return c.type === "data" ? c.dataIndex*90 : 0; }, onComplete:function(){ ch.$grown = true; ch.options.animation = false; ch.draw(); } };
+    ch.reset(); ch.update(); }, .25);
+}
+var pctF = function(v){ return v < 0 ? "("+Math.abs(v).toFixed(1)+"%)" : v.toFixed(1)+"%"; };
+var chgF = function(v){ return (v >= 0 ? "+" : "\u2212")+Math.abs(v).toFixed(1)+"%"; };
+function compareRender(view, animate){
+  var made = [];
+  if(view === "a"){
+    var ra = kRows("share_index", function(r){ return r.share_index - 100; });
+    made.push(hbar("k-a", ra, chgF, function(v){ return (v > 0 ? "+" : v < 0 ? "\u2212" : "")+Math.abs(v)+"%"; }));
+    document.getElementById("note-ka").textContent = "Average basic shares in each company's latest fiscal year, compared with its fiscal 2022 (index 100). Fiscal 2022 is the base because Robinhood (IPO) and SoFi (merger) had partial years in 2021. Basic shares are used because diluted shares change meaning between loss years and profit years. Share counts also rise when a company buys another with stock (Block's Afterpay deal, early 2022), so read this as a signal, not a precise measure of fundraising. Affirm's year ends in June.";
+  } else if(view === "b"){
+    made.push(hbar("k-b1", kRows("roe_pct", function(r){ return r.roe_pct; }), pctF, function(v){ return v+"%"; }));
+    made.push(hbar("k-b2", kRows("net_margin_pct", function(r){ return r.net_margin_pct; }), pctF, function(v){ return v+"%"; }));
+    document.getElementById("note-kb1").textContent = "Return on equity = net income \u00f7 year-end equity: profit per dollar of owners' money. Uses year-end equity, not the average over the year. Blank when equity is zero or negative.";
+    document.getElementById("note-kb2").textContent = "Net margin = net income \u00f7 revenue. Revenue is defined differently by company: Block's includes bitcoin sales, which pulls its margin down, and SoFi's is net of interest expense. Compare margins loosely, ROE more closely.";
+  } else {
+    var rc = kRows("buyback_pct_cfo", function(r){ return r.buyback_pct_cfo; });
+    made.push(hbar("k-c", rc, pctF, function(v){ return v+"%"; }));
+    var have = rc.map(function(r){ return r.t; });
+    var miss = Object.keys(DATA.kpis).filter(function(t){ return have.indexOf(t) < 0; }).map(function(t){ return shortName(DATA.companies[t].name); });
+    document.getElementById("note-kc").textContent = "Buybacks \u00f7 operating cash flow, each company's latest year with both figures and positive operating cash flow. "+(miss.length ? "Left out: "+miss.join(", ")+" (no usable year: buybacks not reported and/or operating cash flow negative). " : "")+"A bar at 0.0% means the filing reported no buybacks that year. Lenders' operating cash flow includes the loans they make, and payments and crypto firms' can swing with customer funds, so treat this view as rough.";
+  }
+  made.forEach(function(ch){ if(animate) growOnView(ch); });
+}
+function kTable(id, head, rowFn, srcKey){
+  var h = '<thead><tr><th class="l">Company</th><th>Fiscal year end</th>'+head.map(function(x){ return '<th>'+esc(x)+'</th>'; }).join("")+'<th class="l">Filing</th></tr></thead><tbody>';
+  Object.keys(DATA.kpis).forEach(function(t){
+    DATA.kpis[t].slice().reverse().forEach(function(r){ var s = r.sources[srcKey];
+      h += '<tr><td class="l">'+esc(shortName(DATA.companies[t].name))+' ('+t+')</td><td>'+r.fiscal_year_end+'</td>'+rowFn(r).map(function(c){ return '<td>'+c+'</td>'; }).join("")+
+           '<td class="l">'+(s ? '<a href="'+esc(s.link)+'" rel="noopener">'+esc(s.form)+' '+esc(s.accession)+'</a>' : "")+'</td></tr>'; });
+  });
+  document.getElementById(id).innerHTML = h+'</tbody>';
+}
+function compare(){
+  if(!DATA.kpis) return;
+  var m = function(x){ return x === null || x === undefined ? "" : fmtM(x); }, p = function(x){ return x === null || x === undefined ? "" : pctF(x); };
+  kTable("table-ka", ["Basic shares (M)","Index (FY2022 = 100)"], function(r){ return [r.shares_basic === null ? "" : fmt(r.shares_basic/1e6, 1), r.share_index === null ? "" : fmt(r.share_index, 1)]; }, "shares_basic");
+  kTable("table-kb", ["Net income ($M)","Revenue ($M)","Equity ($M)","Net margin","ROE"], function(r){ return [m(r.net_income), m(r.revenue), m(r.equity), p(r.net_margin_pct), p(r.roe_pct)]; }, "net_income");
+  kTable("table-kc", ["Buybacks ($M)","Operating cash flow ($M)","Buybacks \u00f7 cash flow"], function(r){ return [m(r.buybacks), m(r.operating_cash_flow), r.buyback_pct_cfo !== null ? pctF(r.buyback_pct_cfo) : (r.buybacks !== null && r.operating_cash_flow !== null ? "n/m" : "")]; }, "buybacks");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabs button"));
+  tabs.forEach(function(b){ b.addEventListener("click", function(){ show(b.getAttribute("data-v")); });
+    b.addEventListener("keydown", function(e){ var i = tabs.indexOf(b), j = e.key === "ArrowRight" ? i+1 : e.key === "ArrowLeft" ? i-1 : -1; if(j < 0 || j >= tabs.length) return; e.preventDefault(); tabs[j].focus(); show(tabs[j].getAttribute("data-v")); }); });
+  function show(v){
+    curView = v;
+    tabs.forEach(function(b){ var on = b.getAttribute("data-v") === v; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; document.getElementById("panel-"+b.getAttribute("data-v")).hidden = !on; });
+    ["k-a","k-b1","k-b2","k-c"].forEach(kill);
+    compareRender(v, true);
+  }
+  whenVisible(document.getElementById("chart-ka"), function(){ compareRender("a", true); }, .25);
+}
+
 // ---- 4. methodology tables ----
 function methodology(){
   var M = DATA.methodology, names = {};
@@ -532,6 +674,7 @@ function renderAll(){
   baseOpts();
   headline();
   company.play = false; company(document.getElementById("pick").value); company.play = true;
+  if(DATA.kpis && Object.keys(charts).some(function(k){ return k.indexOf("k-") === 0; })){ ["k-a","k-b1","k-b2","k-c"].forEach(kill); compareRender(curView, false); }
 }
 
 fetch("data/summary.json", {cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("summary.json not found"); return r.json(); }).then(function(d){
@@ -540,7 +683,7 @@ fetch("data/summary.json", {cache:"no-cache"}).then(function(r){ if(!r.ok) throw
   sel.innerHTML = Object.keys(d.companies).map(function(t){ return '<option value="'+t+'">'+esc(shortName(d.companies[t].name))+' ('+t+')</option>'; }).join("");
   sel.addEventListener("change", function(){ company(sel.value); });
   document.getElementById("replay").addEventListener("click", function(){ playCompany(); });
-  takeaways(); analysis(); methodology(); renderAll();
+  takeaways(); plainEnglish(); compare(); analysis(); methodology(); renderAll();
   whenVisible(document.getElementById("chart-mix"), function(){ revealed.company = true; playCompany(); }, .35);
   document.getElementById("generated").textContent = "Data built "+d.generated.replace("T"," ").replace("+00:00"," UTC")+".";
   if(window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAll);
