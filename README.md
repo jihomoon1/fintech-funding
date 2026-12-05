@@ -2,7 +2,7 @@
 
 **The question:** how do fintech companies fund their growth, and how much cash do they hand back to shareholders?
 
-This project compares seven public companies: Robinhood (HOOD), SoFi (SOFI), Affirm (AFRM), Coinbase (COIN), Upstart (UPST), Block (XYZ) and PayPal (PYPL). For each one it shows how much of the balance sheet comes from deposits, secured (warehouse) debt, securitization debt, convertible notes, senior notes and equity, plus quarterly buybacks. Everything comes from free SEC EDGAR filings, and every number links back to the filing it came from.
+This project compares seven public companies: Robinhood (HOOD), SoFi (SOFI), Affirm (AFRM), Coinbase (COIN), Upstart (UPST), Block (XYZ) and PayPal (PYPL). The site is organised in tabs: **Scorecard** (all seven on one screen), **Funding** (deposits, debt and equity mix), **Risk** (debt coming due, liquidity, cost of funds, loan quality, capital), **Performance** (share count, profit, cash returned), **Companies** (analysis of each firm with filing quotes), **Deals** (financing since 2025) and **Method**. Everything comes from free SEC EDGAR filings, and every number links back to the filing it came from.
 
 The output is a static website in `site/`. **Live site:** https://fintech-funding-tracker.vercel.app
 
@@ -21,12 +21,13 @@ The output is a static website in `site/`. **Live site:** https://fintech-fundin
 4. **Completeness.** A quarter only gets total debt, net debt and a funding mix when every required category is reported. Missing is never treated as zero.
 5. **10-K snapshot.** Each line is mapped by its exact label, and the sums are checked against the totals the filing prints. A line whose label doesn't say what kind of debt it is goes in "other debt". Customer-held funds (for example Coinbase custodial funds and PayPal customer balances) are excluded and listed in `data/snapshot_excluded.csv`.
 6. **Why a snapshot at all.** The SEC's structured data leaves out values that companies tag with their own sub-labels (for example Affirm's securitization notes after March 2025), so the quarterly series mostly has one total-debt number. The 10-K snapshot recovers the split for the latest year.
-7. **Traceability.** `data/funding.csv` stores, for every value, the accession number, form type, period end and a link to the filing on sec.gov.
+7. **Risk and deal figures.** Taken from the latest 10-Ks and recent 8-Ks into `data/risk_extract.json`. `scripts/verify_extract.py` checks each figure appears word for word in the filing text. That does not prove a label is right; the liquidity picks in `scripts/risk.py` were chosen by hand.
+8. **Traceability.** `data/funding.csv` stores, for every value, the accession number, form type, period end and a link to the filing on sec.gov.
 
 ## Limitations
 
 - Seven companies, and most snapshots are for fiscal years ending December 2025. Affirm's fiscal year ends in June.
-- Quarterly debt is one total for most companies, and some totals are incomplete (PayPal's is long-term debt only; Block's is notes only; Robinhood reports debt tags in only a few quarters).
+- Quarterly debt is one total for most companies, and some totals are incomplete (PayPal's may miss small short-term borrowings; Block's is notes only; Robinhood reports debt tags in only a few quarters).
 - "Senior notes" are grouped under unsecured notes, but filing labels say "senior" without always saying "unsecured".
 - Buybacks as a share of market cap are not shown. That needs share prices from a source that is free and reliable.
 - This describes funding structure only. It is not investment advice.
@@ -64,12 +65,19 @@ scripts/fetch.py        download and cache SEC data
 scripts/build.py        build funding.csv and summary.json (one command)
 scripts/snapshot_10k.py latest 10-K funding split with reconciliation checks
 scripts/ixbrl_tables.py reads 10-K tables using the filing's own XBRL dates
+scripts/kpis.py         yearly profit, share count and buyback measures
+scripts/plain.py        plain-English cards
+scripts/risk.py         risk views, scorecard and deal log
+scripts/fetch_extra.py  download 8-Ks and 10-K text (needed only to re-verify)
+scripts/verify_extract.py  check every risk figure against filing text
+scripts/paypal_debt.py  read PayPal's current debt from each report
+config/analysis.json    per-company analysis text
 data/                   outputs, gaps logs (data/raw/ is not committed)
 site/                   the website (index.html + data/summary.json)
 ```
 
 ## Next
 
-- **8-K deal log:** new credit facilities, convertible note issues and securitizations, with date, size and banks involved.
 - **Add LendingClub (LC) and Dave (DAVE).**
 - **Rate sensitivity:** overlay the Fed funds rate on each company's funding cost.
+- **Check 2026 repayments** for debt that has passed its due date.

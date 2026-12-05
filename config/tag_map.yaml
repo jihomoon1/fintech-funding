@@ -15,7 +15,7 @@
 
 HOOD:
   required: [[total_equity], [convertible_notes, debt_unsplit]]
-  caveat: "Quarterly debt is reported for only 4 of 23 quarters, and missing is not treated as zero. The 2025 10-K says no borrowings were outstanding. Sweep deposits sit at partner banks, off the balance sheet."
+  caveat: "Quarterly debt is reported for only 4 of 23 quarters, and missing is not treated as zero. The 2025 10-K shows nothing drawn on the revolving credit lines but $602 million owed by its Credit Card Funding Trust, which the quarterly tags miss. Sweep deposits sit at partner banks, off the balance sheet."
   split_status: "total debt only"
   deposits: []   # sweep deposits sit at partner banks, off Robinhood's balance sheet
   convertible_notes: [ConvertibleDebtNoncurrent]
@@ -80,11 +80,10 @@ XYZ:   # Block, Inc.
 
 PYPL:
   required: [[debt_unsplit], [total_equity]]
-  caveat: "Debt is understated: long-term portion only. The current portion (about $1.4B at Dec 2025) and the Paidy facility are missing from the quarterly tags. Customer balances are excluded."
+  caveat: "Quarterly debt is long-term debt plus current debt read from each PayPal report, because the SEC data feed omits the current part. Where the balance sheet had no short-term debt line (March 2026 and September 2025 and earlier), only the current part of term debt is counted, so small other short-term borrowings may be missing. Customer balances are excluded."
   split_status: "total debt only"
   deposits: []   # customer balances excluded
-  # UNDERSTATED: long-term portion only. The current portion (about $1.4B at Dec 2025) is tagged for just 2-3 quarters,
-  # and the Paidy facility is not separated. Flagged on the site.
+  # build.py adds current debt from data/paypal_current_debt.json (made by scripts/paypal_debt.py).
   debt_unsplit: [LongTermDebtNoncurrent]
   total_equity: [StockholdersEquity]
   cash: [CashAndCashEquivalentsAtCarryingValue]

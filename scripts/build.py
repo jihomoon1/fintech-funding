@@ -25,6 +25,7 @@ import fetch  # noqa: E402
 import snapshot_10k  # noqa: E402
 import kpis  # noqa: E402
 import plain  # noqa: E402
+import risk  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
@@ -249,6 +250,15 @@ def main():
                 restatements += restated
                 for end, e in got.items():
                     series[cat].setdefault(end, (e["val"], e, tag, ""))   # first tag in priority wins
+        if tk == "PYPL":   # add current debt, which the SEC data feed omits (scripts/paypal_debt.py)
+            cur = json.loads((ROOT / "data" / "paypal_current_debt.json").read_text())
+            for end, (val, e, tag, _) in list(series["debt_unsplit"].items()):
+                extra = cur.get(end)
+                if extra is None:
+                    del series["debt_unsplit"][end]          # missing is never treated as zero
+                    continue
+                why = f"long-term {val:,.0f} (accession {e['accn']}) + current {extra['value']:,.0f} ({extra['tag']}, accession {extra['accession']})"
+                series["debt_unsplit"][end] = (val + extra["value"], e, f"{tag} + {extra['tag']}", why)
         series["buybacks"] = {}
         for tag in c.get("buybacks", []) or []:
             got, conflicts = quarterly_from_ytd(facts, tag)
@@ -322,7 +332,8 @@ def main():
     add_chart_mix(summary)
     kpi_rows = kpis.build()   # yearly KPIs from 10-K annual figures -> data/kpi_annual.csv
     out = dict(generated=datetime.now(timezone.utc).isoformat(timespec="seconds"), companies=summary,
-               takeaways=make_takeaways(summary), methodology=make_methodology(cfg, ciks), analysis=make_analysis(summary), kpis=kpi_rows, plain=plain.make_plain(summary, kpi_rows))
+               takeaways=make_takeaways(summary), methodology=make_methodology(cfg, ciks), analysis=make_analysis(summary), kpis=kpi_rows, plain=plain.make_plain(summary, kpi_rows),
+               risk=risk.build(summary, kpi_rows))
     text = json.dumps(out, indent=1)
     (ROOT / "data" / "summary.json").write_text(text)
     (ROOT / "site" / "data").mkdir(parents=True, exist_ok=True)

@@ -61,8 +61,8 @@ RULES = {
         dict(cat="total_equity", table=140, label=r"^Total permanent equity$", tag="StockholdersEquity"),
     ], excluded=[]),
     "HOOD": dict(fy_end="2025-12-31", rules=[
-        dict(cat="other_debt", manual=0.0, label="No borrowings outstanding under revolving credit facilities (10-K text, Note 11 / Item 7A)", table="text",
-             note="Filing states there were no borrowings outstanding at Dec 31, 2025; no debt line on balance sheet"),
+        dict(cat="secured_debt", manual=602e6, label="Credit Card Funding Trust: outstanding balance of borrowing principal and interest (10-K text)", table="text",
+             note="Corrected December 5, 2026: an earlier version showed zero. The revolving credit facilities had no borrowings, but the Trust did. Figure includes accrued interest."),
         dict(cat="total_equity", table=46, label=EQ, tag="StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
              note="Includes $11M non-controlling interest"),
     ], excluded=[

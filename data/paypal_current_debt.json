@@ -1,0 +1,186 @@
+{
+ "2021-03-31": {
+  "accession": "0001633917-21-000100",
+  "form": "10-Q",
+  "label": "Total carrying amount of term debt equals long-term debt",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391721000100/0001633917-21-000100-index.htm",
+  "tag": "none (footnote shows no current portion)",
+  "value": 0.0
+ },
+ "2021-06-30": {
+  "accession": "0001633917-21-000149",
+  "form": "10-Q",
+  "label": "Total carrying amount of term debt equals long-term debt",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391721000149/0001633917-21-000149-index.htm",
+  "tag": "none (footnote shows no current portion)",
+  "value": 0.0
+ },
+ "2021-09-30": {
+  "accession": "0001633917-21-000169",
+  "form": "10-Q",
+  "label": "Less: current portion of long-term debt (1)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391721000169/0001633917-21-000169-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 998000000.0
+ },
+ "2021-12-31": {
+  "accession": "0001633917-22-000027",
+  "form": "10-K",
+  "label": "Less: current portion of long-term debt (1)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391722000027/0001633917-22-000027-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 999000000.0
+ },
+ "2022-03-31": {
+  "accession": "0001633917-22-000088",
+  "form": "10-Q",
+  "label": "Less: current portion of long-term debt (1)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391722000088/0001633917-22-000088-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 999000000.0
+ },
+ "2022-06-30": {
+  "accession": "0001633917-22-000137",
+  "form": "10-Q",
+  "label": "Less: current portion of long-term debt (1)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391722000137/0001633917-22-000137-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 418000000.0
+ },
+ "2022-09-30": {
+  "accession": "0001633917-22-000167",
+  "form": "10-Q",
+  "label": "Less: current portion of long-term debt (1)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391722000167/0001633917-22-000167-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 418000000.0
+ },
+ "2022-12-31": {
+  "accession": "0001633917-23-000033",
+  "form": "10-K",
+  "label": "Less: current portion of term debt (1)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391723000033/0001633917-23-000033-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 418000000.0
+ },
+ "2023-03-31": {
+  "accession": "0001633917-23-000072",
+  "form": "10-Q",
+  "label": "Less: current portion of term debt (1)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391723000072/0001633917-23-000072-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 418000000.0
+ },
+ "2023-06-30": {
+  "accession": "0001633917-23-000117",
+  "form": "10-Q",
+  "label": "Less: current portion of term debt (2)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391723000117/0001633917-23-000117-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 0.0
+ },
+ "2023-09-30": {
+  "accession": "0001633917-23-000156",
+  "form": "10-Q",
+  "label": "Less: current portion of term debt (2)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391723000156/0001633917-23-000156-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 0.0
+ },
+ "2023-12-31": {
+  "accession": "0001633917-24-000024",
+  "form": "10-K",
+  "label": "Less: current portion of term debt (2)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391724000024/0001633917-24-000024-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 1249000000.0
+ },
+ "2024-03-31": {
+  "accession": "0001633917-24-000048",
+  "form": "10-Q",
+  "label": "Less: current portion of term debt (2)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391724000048/0001633917-24-000048-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 1249000000.0
+ },
+ "2024-06-30": {
+  "accession": "0001633917-24-000098",
+  "form": "10-Q",
+  "label": "Less: current portion of term debt (2)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391724000098/0001633917-24-000098-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 2435000000.0
+ },
+ "2024-09-30": {
+  "accession": "0001633917-24-000110",
+  "form": "10-Q",
+  "label": "Less: current portion of term debt (2)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391724000110/0001633917-24-000110-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 2460000000.0
+ },
+ "2024-12-31": {
+  "accession": "0001633917-25-000019",
+  "form": "10-K",
+  "label": "Less: current portion of term debt (2)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391725000019/0001633917-25-000019-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 1191000000.0
+ },
+ "2025-03-31": {
+  "accession": "0001633917-25-000064",
+  "form": "10-Q",
+  "label": "Less: current portion of term debt (2)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391725000064/0001633917-25-000064-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 1200000000.0
+ },
+ "2025-06-30": {
+  "accession": "0001633917-25-000161",
+  "form": "10-Q",
+  "label": "Less: current portion of term debt (2)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391725000161/0001633917-25-000161-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 159000000.0
+ },
+ "2025-09-30": {
+  "accession": "0001633917-25-000196",
+  "form": "10-Q",
+  "label": "Less: current portion of term debt (2)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391725000196/0001633917-25-000196-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 155000000.0
+ },
+ "2025-12-31": {
+  "accession": "0001633917-26-000088",
+  "form": "10-Q",
+  "label": "Short-term debt",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/0001633917-26-000088-index.htm",
+  "tag": "DebtCurrent",
+  "value": 1596000000.0
+ },
+ "2026-03-31": {
+  "accession": "0001633917-26-000067",
+  "form": "10-Q",
+  "label": "Less: current portion of term debt (2)",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000067/0001633917-26-000067-index.htm",
+  "tag": "LongTermDebtCurrent",
+  "value": 1394000000.0
+ },
+ "2026-06-30": {
+  "accession": "0001633917-26-000082",
+  "form": "10-Q",
+  "label": "Short-term debt",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000082/0001633917-26-000082-index.htm",
+  "tag": "DebtCurrent",
+  "value": 2505000000.0
+ },
+ "2026-09-30": {
+  "accession": "0001633917-26-000088",
+  "form": "10-Q",
+  "label": "Short-term debt",
+  "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/0001633917-26-000088-index.htm",
+  "tag": "DebtCurrent",
+  "value": 2533000000.0
+ }
+}

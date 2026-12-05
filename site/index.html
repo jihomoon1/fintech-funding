@@ -17,6 +17,7 @@
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --bg:#f1fbfb; --surface:#ffffff; --card:#e4f5f5; --ink:#0d1b1d; --muted:#4a6264;
   --rule:#c3e6e5; --line:#7dcdcc; --head:#2a8786; --link:#1d6f6e; --focus:#1d6f6e; --bar-ink:#2a8786;
+  --o1:#0d4f4e; --o2:#2a8786; --o3:#7dcdcc; --o4:#c4e8e7;
   --foot:#1b3033; --foot-ink:#e9f6f6; --foot-muted:#9fc3c3; --mark:rgba(125,205,204,.30);
   --c-deposits:#257de0; --c-secured_debt:#f47230; --c-securitization:#00b894; --c-convertible_notes:#f2a600;
   --c-unsecured_notes_other_debt:#ee7fac; --c-other_debt:#008a17; --c-debt_unsplit:#008a17; --c-total_equity:#6a4ce2;
@@ -26,6 +27,7 @@
     color-scheme: dark;
     --bg:#2f2d28; --surface:#262520; --card:#2a2924; --ink:#fcfaf3; --muted:#b3af9d;
     --rule:#4a4840; --line:#6f6c5d; --head:#d0cec8; --link:#d0cec8; --focus:#fcfaf3; --bar-ink:#d0cec8;
+    --o1:#fcfaf3; --o2:#c4bfa9; --o3:#8f8a75; --o4:#5c594c;
     --foot:#232220; --foot-ink:#fcfaf3; --foot-muted:#a9a590; --mark:rgba(152,148,134,.22);
     --c-deposits:#338ced; --c-secured_debt:#e76624; --c-securitization:#00a888; --c-convertible_notes:#d28e05;
     --c-unsecured_notes_other_debt:#e24d8b; --c-other_debt:#0aac23; --c-debt_unsplit:#0aac23; --c-total_equity:#9887ef;
@@ -98,6 +100,28 @@ ol.take .b{font-size:.8rem;color:var(--muted);line-height:1.45}
 ul.plain{margin:.3rem 0 1rem;padding-left:1.2rem;max-width:74ch;font-family:var(--serif);font-size:1.02rem;line-height:1.62}
 ul.plain li{margin-bottom:.35rem}
 
+.pages{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--rule)}
+.pages a{padding:8px 15px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:.95rem;border:1px solid transparent}
+.pages a:hover{border-color:var(--line)}
+.pages a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+[data-page][hidden]{display:none}
+section.first{border-top:0;padding-top:36px}
+#table-board th{cursor:pointer;white-space:normal;vertical-align:bottom}
+#table-board th{min-width:0;padding:10px 8px}
+#table-board td{font-size:.92rem;padding:11px 8px}
+#table-board td:last-child{white-space:normal;min-width:190px}
+details.src{margin:0;font-size:.78rem}
+details.src summary{font-weight:400;color:var(--muted);padding:0}
+details.src span{display:block;white-space:normal;max-width:46ch;text-align:left;font-family:var(--serif);font-size:.85rem;margin:4px 0}
+ol.deals{list-style:none;padding:0;margin:0}
+ol.deals li{display:grid;gap:4px 24px;grid-template-columns:1fr;border-top:1px solid var(--rule);padding:14px 0;font-family:var(--sans)}
+@media (min-width:760px){ol.deals li{grid-template-columns:150px 130px minmax(0,1fr)}}
+ol.deals .when{color:var(--muted);font-size:.88rem}
+ol.deals .who{font-weight:500}
+ol.deals p{margin:0;font-family:var(--sans);font-size:.95rem}
+.hl h3{margin-top:0}
+.bars{display:grid;grid-template-columns:200px minmax(0,1fr) 60px;gap:8px 12px;align-items:center;font-family:var(--sans);font-size:.9rem;margin:10px 0}
+.bars i{display:block;height:18px;border-radius:3px;background:var(--bar-ink)}
 .tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
 .tabs button{font:inherit;font-family:var(--sans);font-size:.95rem;padding:9px 18px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer}
 .tabs button:hover{background:var(--card)}
@@ -148,26 +172,32 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
 </head>
 <body>
 <div class="wrap" id="top">
-<nav class="bar" aria-label="Page">
-  <a class="brand" href="#top">Fintech Funding Tracker</a>
-  <div class="links">
-    <a href="#plain">Plain English</a><a href="#headline">Funding mix</a><a href="#compare">Compare</a><a href="#company">By company</a><a href="#says">Takeaways</a><a href="#why">Why each firm</a><a href="#method">Method</a>
-    <a class="btn" href="https://github.com/jihomoon1/fintech-funding" rel="noopener">View code</a>
-  </div>
+<nav class="bar" aria-label="Site">
+  <a class="brand" href="#scorecard">Fintech Funding Tracker</a>
+  <div class="links"><a class="btn" href="https://github.com/jihomoon1/fintech-funding" rel="noopener">View code</a></div>
+</nav>
+<nav class="pages" aria-label="Sections" id="pages">
+  <a href="#scorecard">Scorecard</a><a href="#funding">Funding</a><a href="#risk">Risk</a><a href="#performance">Performance</a><a href="#companies">Companies</a><a href="#deals">Deals</a><a href="#method">Method</a>
 </nav>
 
-<header class="hero">
+<header class="hero" data-page="scorecard">
   <h1><span class="soft">How do fintechs</span><br>fund their growth?</h1>
   <p>Seven public companies compared by deposits, debt and equity, and by the cash they return through buybacks. Every number links to the SEC filing it came from.</p>
 </header>
-<section id="plain" aria-labelledby="h-plain">
+<section id="board" data-page="scorecard" aria-labelledby="h-board">
+  <div class="head"><h2 id="h-board">Seven companies on one screen</h2><p>Latest fiscal year of each. Click a column title to sort. Details and sources are in the other tabs.</p></div>
+  <div class="scroll tall"><table id="table-board"></table></div>
+  <p class="note" id="note-board"></p>
+</section>
+
+<section id="plain" data-page="scorecard" aria-labelledby="h-plain">
   <div class="head"><h2 id="h-plain">In plain English</h2><p>What the numbers on this page mean, without the jargon. The wording is my interpretation. The arithmetic is shown under each point so you can check it.</p></div>
   <ol class="take" id="plain-cards"></ol>
   <div class="synth" id="plain-synth"></div>
   <details><summary>Plain-English glossary</summary><dl class="gloss" id="gloss"></dl></details>
 </section>
 
-<section id="headline" aria-labelledby="h-headline">
+<section id="headline" data-page="funding" aria-labelledby="h-headline">
   <div class="head"><h2 id="h-headline">Funding mix at the latest fiscal year-end</h2><p>Share of each company's total funding (deposits + debt + equity), read from the debt footnote and balance sheet of its most recent 10-K. Customer-held funds are excluded.</p></div>
   <div class="panel">
     <ul class="legend" id="legend-headline" aria-label="Legend"></ul>
@@ -180,7 +210,7 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
   </details>
 </section>
 
-<section id="compare" aria-labelledby="h-compare">
+<section id="compare" data-page="performance" aria-labelledby="h-compare">
   <div class="head"><h2 id="h-compare">Compare the companies three ways</h2><p>Yearly figures from each company’s 10-Ks, 2021 on. Yearly data is much more complete than the quarterly series, so these views have few gaps. Pick a view.</p></div>
   <div class="tabs" role="tablist" aria-label="Choose a comparison">
     <button type="button" role="tab" id="tab-a" aria-selected="true" aria-controls="panel-a" data-v="a">Share count</button>
@@ -210,7 +240,7 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
   </div>
 </section>
 
-<section id="company" aria-labelledby="h-company">
+<section id="company" data-page="funding" aria-labelledby="h-company">
   <div class="head"><h2 id="h-company">One company over time</h2><p>Quarterly figures from the SEC's structured data. These cover total debt only for most companies, so the split into secured, convertible and other debt is in the snapshot above.</p></div>
   <div class="controls">
     <label class="sel" for="pick">Company</label>
@@ -246,20 +276,70 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
   </details>
 </section>
 
-<section id="says" aria-labelledby="h-says">
+<section id="says" data-page="performance" aria-labelledby="h-says">
   <div class="head"><h2 id="h-says">What the data says</h2><p>Each line below is generated by code from the numbers, and the figure behind it is shown with its arithmetic.</p></div>
   <ol class="take" id="takeaways"></ol>
 </section>
 
-<section id="why" aria-labelledby="h-why">
+<section id="why" data-page="companies" aria-labelledby="h-why">
   <div class="head"><h2 id="h-why">Why each firm funds itself this way</h2><p id="why-intro"></p></div>
   <div class="lens" id="lens"></div>
   <nav class="firmnav" id="firmnav" aria-label="Jump to a company"></nav>
   <div id="firms"></div>
 </section>
 
-<section id="method" aria-labelledby="h-method">
+<section id="maturity" data-page="risk" aria-labelledby="h-maturity">
+  <div class="head"><h2 id="h-maturity">When the debt comes due</h2><p>Debt that comes due soon has to be repaid or replaced, whatever markets are doing. This is sometimes called a maturity wall.</p></div>
+  <div class="panel"><ul class="legend" id="legend-mat"></ul><div class="chartbox" style="height:360px"><canvas id="chart-mat" role="img" aria-label="Share of each company's scheduled debt by when it comes due"></canvas></div><p class="note">Year groups count from each company’s latest year-end (December 2025; Affirm June 2026). Some “next year” debt has since reached its due date. Check the 2026 quarterly reports for what was repaid.</p></div>
+  <details><summary>Show every scheduled amount, with sources</summary><div class="scroll"><table id="table-mat"></table></div></details>
+</section>
+
+<section id="liquidity" data-page="risk" aria-labelledby="h-liquidity">
+  <div class="head"><h2 id="h-liquidity">Could they repay it?</h2><p>Cash and investments, plus unused credit that needs no collateral, divided by debt due in the next fiscal year. 2.0x means twice as much as needed.</p></div>
+  <div class="panel"><div class="chartbox" style="height:340px"><canvas id="chart-liq" role="img" aria-label="Liquidity divided by debt due next year, by company"></canvas></div><p class="note">This is a year-end snapshot, not a stress test. It ignores deposits leaving, customer obligations, operating losses and cash that regulators require a company to keep.</p></div>
+  <div class="scroll tall"><table id="table-liq"></table></div>
+  <h3>What is inside each number</h3>
+  <div id="liq-detail"></div>
+</section>
+
+<section id="costs" data-page="risk" aria-labelledby="h-costs">
+  <div class="head"><h2 id="h-costs">What the money costs</h2><p>Rates and interest expense as printed. Companies report them differently (coupon, effective rate, spread over a benchmark), so compare within a company before comparing across.</p></div>
+  <div class="panel" id="cost-hl"></div>
+  <div class="controls"><label class="sel" for="pick-cost">Company</label><select id="pick-cost"></select></div>
+  <div class="scroll"><table id="table-cost"></table></div>
+</section>
+
+<section id="credit" data-page="risk" aria-labelledby="h-credit">
+  <div class="head"><h2 id="h-credit">Are the loans being repaid?</h2><p>Late and written-off loans are the first sign of trouble for debt backed by loans. Each company defines these differently, so read the change from the prior year, not the ranking.</p></div>
+  <div class="scroll tall"><table id="table-credit"></table></div>
+  <p class="note">“Past due” means payments are late. “Charge-off” means the company gave up on collecting. “Allowance” is money set aside for expected losses. Coinbase records no allowance against its institutional loans, which are backed by collateral.</p>
+</section>
+
+<section id="capital" data-page="risk" aria-labelledby="h-capital">
+  <div class="head"><h2 id="h-capital">How solid is the equity?</h2><p>Tangible equity removes goodwill and other intangibles, mostly premiums paid in acquisitions, which cannot absorb losses the way cash can.</p></div>
+  <div class="panel"><div class="chartbox" style="height:340px"><canvas id="chart-tang" role="img" aria-label="Tangible equity as a share of total equity"></canvas></div></div>
+  <div class="scroll tall"><table id="table-tang"></table></div>
+  <h3>Regulatory capital</h3>
+  <div class="scroll tall"><table id="table-reg"></table></div>
+  <p class="note" id="note-reg"></p>
+</section>
+
+<section id="beyond" data-page="risk" aria-labelledby="h-beyond">
+  <div class="head"><h2 id="h-beyond">What “mostly equity” leaves out at Robinhood</h2><p id="hood-text"></p></div>
+  <div class="notice" id="hood-math"></div>
+  <div class="scroll tall"><table id="table-hood"></table></div>
+</section>
+
+<section id="log" data-page="deals" aria-labelledby="h-log">
+  <div class="head"><h2 id="h-log">Deal log</h2><p>Credit lines, bond and convertible sales, loan sales, share sales and buybacks reported since January 2025 in 8-Ks and the latest 10-Ks. Overlapping entries are not additive.</p></div>
+  <div class="controls"><label class="sel" for="pick-deal-co">Company</label><select id="pick-deal-co"></select><label class="sel" for="pick-deal-type">Type</label><select id="pick-deal-type"></select></div>
+  <ol class="deals" id="deallist"></ol>
+</section>
+
+<section id="method" data-page="method" aria-labelledby="h-method">
   <div class="head"><h2 id="h-method">Methodology and sources</h2><p>How the numbers were built, what is missing and why, and where every figure comes from.</p></div>
+  <h3>Risk and deal figures</h3>
+  <ul class="plain"><li>Taken from each latest 10-K and from 8-Ks filed since January 2025. A script checks that every figure appears word for word in its filing and matches the number shown. That proves the number is in the filing; the labels were reviewed by reading them, and mistakes are still possible.</li><li>“Source” under a figure shows the exact filing text.</li><li>Correction, December 5, 2026: earlier versions showed Robinhood with no debt. Its Credit Card Funding Trust owed $602 million (principal and interest) at December 31, 2025.</li><li>PayPal’s quarterly debt now adds the current part, read from each of its reports (earlier versions showed long-term debt only). Some quarters may still miss small short-term borrowings.</li></ul>
 
   <h3>Where the numbers come from</h3>
   <p>All data comes from SEC EDGAR, the SEC's free public database. Each company's ID number (CIK) was looked up in the SEC's own ticker list. There are two data layers:</p>
@@ -434,7 +514,7 @@ function headline(){
   var adj = cos.filter(function(c){ return c.snap.chart.adjustment_usd !== 0; })
                .map(function(c){ return c.name+" "+fmtM(c.snap.chart.adjustment_usd); }).join(", ");
   document.getElementById("note-headline").textContent =
-    "Sorted by equity share. Gross amounts are drawn; unamortized discounts and issuance costs are left out ("+adj+", $M). Segments too narrow for a label show their value on hover. Affirm's fiscal year ends in June 2026; the others end December 2025. Robinhood has no borrowings and its deposits sit off its balance sheet, so it is all equity.";
+    "Sorted by equity share. Gross amounts are drawn; unamortized discounts and issuance costs are left out ("+adj+", $M). Segments too narrow for a label show their value on hover. Affirm's fiscal year ends in June 2026; the others end December 2025. Robinhood's only borrowing is its Credit Card Funding Trust; its customers' sweep deposits sit at partner banks, off its balance sheet. Money owed to customers and securities lent out are not counted here (see Risk).";
 
   // table
   var h = '<thead><tr><th>Company</th><th>Fiscal year end</th>'+HEAD_ORDER.map(function(k){return '<th>'+esc(CAT[k].label)+'</th>';}).join("")+'<th>Total funding</th><th class="l">10-K</th></tr></thead><tbody>';
@@ -646,6 +726,113 @@ function compare(){
   whenVisible(document.getElementById("chart-ka"), function(){ compareRender("a", true); }, .25);
 }
 
+// ---- 3e. scorecard, risk, deals ----
+var CO = function(t){ return shortName(DATA.companies[t].name); };
+function srcCell(x){ return '<details class="src"><summary>source</summary><span>“'+esc(x.evidence)+'”</span><a href="'+esc(x.link)+'" rel="noopener">'+esc(x.form || "10-K")+' '+esc(x.accession)+'</a></details>'; }
+function num(v, d){ return v === null || v === undefined ? "" : fmt(v, d === undefined ? 2 : d); }
+function pc(v, d){ return v === null || v === undefined ? "–" : (v < 0 ? "("+Math.abs(v).toFixed(d === undefined ? 1 : d)+"%)" : v.toFixed(d === undefined ? 1 : d)+"%"); }
+function tbl(id, head, rows){
+  document.getElementById(id).innerHTML = '<thead><tr>'+head.map(function(h,i){ return '<th'+(i === 0 ? ' class="l"' : '')+'>'+esc(h)+'</th>'; }).join("")+'</tr></thead><tbody>'+
+    rows.map(function(r){ return '<tr>'+r.map(function(c,i){ return '<td class="'+(i === 0 ? "l" : "")+'">'+c+'</td>'; }).join("")+'</tr>'; }).join("")+'</tbody>';
+}
+var sortState = {i:-1, dir:1};
+function board(){
+  var R = DATA.risk.scorecard.slice();
+  var cols = [["Company",function(r){return CO(r.company);},function(r){return CO(r.company);}],
+    ["Equity share of funding",function(r){return r.equity_share;},function(r){return pc(r.equity_share);}],
+    ["Return on equity",function(r){return r.roe;},function(r){return pc(r.roe)+(r.company === "AFRM" ? " *" : "");}],
+    ["Share count since FY2022",function(r){return r.share_change;},function(r){return r.share_change === null ? "–" : chgF(r.share_change);}],
+    ["Debt due next year ($M)",function(r){return r.due_next;},function(r){return num(r.due_next);}],
+    ["Cash, investments and unused unsecured credit ($M)",function(r){return r.liquidity;},function(r){return num(r.liquidity);}],
+    ["Times covered",function(r){return r.coverage;},function(r){return r.coverage === null ? "–" : r.coverage.toFixed(1)+"x";}],
+    ["Tangible share of equity",function(r){return r.tangible_share;},function(r){return pc(r.tangible_share);}],
+    ["Loan quality (definitions differ)",function(r){return r.loan_value;},function(r){return r.loan_value === null ? '<span class="note">none comparable</span>' : pc(r.loan_value)+'<br><span class="note">'+esc(r.loan_label)+'</span>';}]];
+  function draw(){
+    if(sortState.i >= 0){ var g = cols[sortState.i][1]; R.sort(function(a,b){ var x = g(a), y = g(b); if(x === null) return 1; if(y === null) return -1; return (x > y ? 1 : x < y ? -1 : 0)*sortState.dir; }); }
+    var t = document.getElementById("table-board");
+    t.innerHTML = '<thead><tr>'+cols.map(function(c,i){ var on = sortState.i === i; return '<th scope="col" tabindex="0" data-i="'+i+'"'+(i === 0 ? ' class="l"' : '')+(on ? ' aria-sort="'+(sortState.dir > 0 ? "ascending" : "descending")+'"' : '')+'>'+esc(c[0])+(on ? (sortState.dir > 0 ? " ▲" : " ▼") : "")+'</th>'; }).join("")+'</tr></thead><tbody>'+
+      R.map(function(r){ return '<tr>'+cols.map(function(c,i){ return '<td class="'+(i === 0 ? "l" : "")+'">'+(i === 0 ? '<a href="#firm-'+r.company+'">'+esc(c[2](r))+'</a>' : c[2](r))+'</td>'; }).join("")+'</tr>'; }).join("")+'</tbody>';
+    Array.prototype.forEach.call(t.querySelectorAll("th"), function(th){ function go(){ var i = +th.getAttribute("data-i"); sortState = {i:i, dir: sortState.i === i ? -sortState.dir : (i === 0 ? 1 : -1)}; draw(); t.querySelector('th[data-i="'+i+'"]').focus(); }
+      th.addEventListener("click", go); th.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } }); });
+  }
+  draw();
+  document.getElementById("note-board").textContent = "* Affirm's return on equity is mostly a one-time tax benefit. Debt due, liquidity and coverage are as of each latest year-end. Coverage is not a safety rating: it leaves out deposits, customer obligations and operating needs. Affirm's fiscal year ends in June 2026, the others in December 2025.";
+}
+function simpleBar(id, labels, values, f, axis, height){
+  kill(id);
+  var ch = charts[id] = new Chart(document.getElementById("chart-"+id), { type:"bar", plugins:[endLabels],
+    data:{labels:labels, datasets:[{data:values, backgroundColor:css("--bar-ink"), borderRadius:3, maxBarThickness:24}]},
+    options:{animation:false, indexAxis:"y", responsive:true, maintainAspectRatio:false,
+      scales:{x:{beginAtZero:true, grace:"16%", grid:{color:css("--rule")}, border:{display:false}, ticks:{callback:function(v){return axis(v);}}}, y:{grid:{display:false}, ticks:{color:css("--ink"), font:{size:13}}}},
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:function(it){return f(it.raw);}}}}}});
+  ch.$fmt = f; return ch;
+}
+var riskDrawn = false;
+function riskCharts(animate){
+  var R = DATA.risk, tk = Object.keys(R.maturity);
+  var keys = ["next","y23","y45","later"], lab = ["Next fiscal year","Years 2–3","Years 4–5","Later"], col = ["--o1","--o2","--o3","--o4"];
+  var order = tk.slice().sort(function(a,b){ return R.maturity[b].groups.next/R.maturity[b].total - R.maturity[a].groups.next/R.maturity[a].total; });
+  document.getElementById("legend-mat").innerHTML = lab.map(function(l,i){ return '<li><span class="sw" style="background:'+css(col[i])+'"></span>'+l+'</li>'; }).join("");
+  kill("mat");
+  var m = charts.mat = new Chart(document.getElementById("chart-mat"), {type:"bar",
+    data:{labels:order.map(function(t){ return [CO(t), "$"+fmt(R.maturity[t].total,0)+"M"]; }), datasets:keys.map(function(k,i){ return {label:lab[i], data:order.map(function(t){ return 100*R.maturity[t].groups[k]/R.maturity[t].total; }), usd:order.map(function(t){ return R.maturity[t].groups[k]; }), backgroundColor:css(col[i]), borderColor:css("--surface"), borderWidth:2, borderRadius:3, borderSkipped:false}; })},
+    options:{animation:false, indexAxis:"y", responsive:true, maintainAspectRatio:false, scales:{x:{stacked:true, min:0, max:100, ticks:{callback:function(v){return v+"%";}}, grid:{color:css("--rule")}, border:{display:false}}, y:{stacked:true, grid:{display:false}, ticks:{color:css("--ink"), font:{size:13}}}},
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:function(it){ return it.dataset.label+": "+pct(it.raw)+" ($"+fmt(it.dataset.usd[it.dataIndex])+"M)"; }}}}}});
+  var L = tk.filter(function(t){ return R.liquidity[t].coverage !== null; }).sort(function(a,b){ return R.liquidity[b].coverage - R.liquidity[a].coverage; });
+  var x = function(v){ return v.toFixed(1)+"x"; };
+  var l = simpleBar("liq", L.map(CO), L.map(function(t){ return R.liquidity[t].coverage; }), x, function(v){ return v+"x"; });
+  var T = R.capital.tangible.filter(function(r){ return r.share !== null; }).slice().sort(function(a,b){ return b.share - a.share; });
+  var tg = simpleBar("tang", T.map(function(r){ return CO(r.company); }), T.map(function(r){ return r.share; }), pctF, function(v){ return v+"%"; });
+  tg.options.scales.x.max = 100; tg.options.scales.x.grace = 0; tg.options.layout = {padding:{right:52}}; tg.update("none");
+  if(animate){ growOnView(l); growOnView(tg); }
+}
+function riskTables(){
+  var R = DATA.risk, tk = Object.keys(R.maturity), rows = [];
+  tk.forEach(function(t){ R.maturity[t].items.forEach(function(i){ rows.push([esc(CO(t)), esc(i.bucket), esc(i.instrument), num(i.value), srcCell(i)]); }); rows.push(['<b>'+esc(CO(t))+' total</b>', "", '<span class="note">'+esc(R.maturity[t].note)+'</span>', '<b>'+num(R.maturity[t].total)+'</b>', ""]); });
+  tbl("table-mat", ["Company","Fiscal year","As filed","$M","Source"], rows);
+  tbl("table-liq", ["Company","Cash and investments ($M)","Unused unsecured credit ($M)","Other capacity, not counted ($M)","Due next year ($M)","Times covered"],
+    tk.map(function(t){ var q = R.liquidity[t]; return [esc(CO(t)), num(q.liquid), q.unsecured ? num(q.unsecured) : "\u2013", q.other ? num(q.other) : "\u2013", num(q.due_next), q.coverage === null ? "\u2013" : q.coverage.toFixed(1)+"x"]; }));
+  document.getElementById("liq-detail").innerHTML = tk.map(function(t){ var q = R.liquidity[t];
+    var list = function(title, items){ return items.length ? '<p><b>'+title+'</b></p><ul class="plain">'+items.map(function(i){ return '<li>'+num(i.value)+' ($M): '+esc(i.label)+srcCell(i)+'</li>'; }).join("")+'</ul>' : ""; };
+    return '<details><summary>'+esc(CO(t))+'</summary><p>'+esc(q.note)+'</p><p class="note">Math ($M): '+esc(q.math)+'</p>'+list("Cash and investments",q.liquid_items)+list("Unused unsecured credit",q.unsecured_items)+list("Other capacity, not counted",q.other_items)+'</details>'; }).join("");
+  var H = R.cost.highlight, max = Math.max.apply(null, H.bars.map(function(b){ return b.value; }));
+  document.getElementById("cost-hl").innerHTML = '<div class="hl"><h3>'+esc(H.h)+'</h3><p>'+esc(H.text)+'</p><div class="bars">'+H.bars.map(function(b){ return '<span>'+esc(b.label)+'</span><span><i style="width:'+(100*b.value/max)+'%"></i></span><b>'+b.value.toFixed(2)+'%</b>'; }).join("")+'</div><p class="note">'+esc(H.math)+'</p>'+H.bars.map(srcCell).join("")+'</div>';
+  var sc = document.getElementById("pick-cost"); sc.innerHTML = tk.map(function(t){ return '<option value="'+t+'">'+esc(CO(t))+'</option>'; }).join(""); sc.value = "SOFI";
+  function costs(){ tbl("table-cost", ["Funding","Measure","Period","Value","Source"], R.cost.rows.filter(function(r){ return r.company === sc.value; }).map(function(r){ return ['<div style="white-space:normal;min-width:220px">'+esc(r.instrument)+'</div>', esc(r.measure), esc(r.period), r.unit === "pct" ? r.value.toFixed(2)+"%" : "$"+fmt(r.value)+"M", srcCell(r)]; })); }
+  sc.addEventListener("change", costs); costs();
+  tbl("table-credit", ["Company","Loans","Measure","Latest","Prior year","Change","Source"], R.credit.map(function(r){
+    var f = function(v){ return v === null ? "–" : r.unit === "usd" ? "$"+fmt(v)+"M" : v.toFixed(2)+"%"; };
+    var d = r.prior === null ? "–" : r.unit === "usd" ? (r.latest >= r.prior ? "+" : "")+fmt(r.latest - r.prior) : (r.latest >= r.prior ? "▲ " : "▼ ")+Math.abs(r.latest - r.prior).toFixed(2)+" pts";
+    return [esc(CO(r.company)), esc(r.segment), esc(r.measure), f(r.latest), f(r.prior), d, '<details class="src"><summary>math</summary><span>'+esc(r.math)+'</span></details>'+srcCell(r)]; }));
+  tbl("table-tang", ["Company","Equity ($M)","Goodwill","Other intangibles","Tangible equity","Tangible share","Math"], R.capital.tangible.map(function(r){ return [esc(CO(r.company)), num(r.equity), num(r.goodwill), num(r.intangibles), num(r.tangible), pc(r.share), '<details class="src"><summary>math</summary><span>'+esc(r.math)+(r.note ? " "+esc(r.note) : "")+'</span><a href="'+esc(r.link)+'" rel="noopener">'+esc(r.accession)+'</a></details>']; }));
+  tbl("table-reg", ["Company","Entity","Measure","Actual","Required","Period","Source"], R.capital.regulatory.map(function(r){ return [esc(CO(r.company)), esc(r.entity), esc(r.metric), r.unit === "pct" ? r.value.toFixed(1)+"%" : "$"+fmt(r.value)+"M", esc(r.required), esc(r.period), srcCell(r)]; }));
+  document.getElementById("note-reg").textContent = R.capital.note;
+  document.getElementById("hood-text").textContent = R.hood.text;
+  document.getElementById("hood-math").textContent = R.hood.math;
+  tbl("table-hood", ["What Robinhood owes (December 31, 2025)","$M","Source"], R.hood.parts.map(function(r){ return [esc(r.label), num(r.value), srcCell(r)]; }).concat([["<b>Total liabilities</b>", "<b>"+num(R.hood.total_liabilities)+"</b>", ""],["<b>Shareholders’ equity</b>", "<b>"+num(R.hood.equity)+"</b>", ""],["<b>Total assets</b>", "<b>"+num(R.hood.total_assets)+"</b>", ""]]));
+}
+function dealLog(){
+  var D = DATA.risk.deals, co = document.getElementById("pick-deal-co"), ty = document.getElementById("pick-deal-type");
+  co.innerHTML = '<option value="">All companies</option>'+Object.keys(DATA.companies).map(function(t){ return '<option value="'+t+'">'+esc(CO(t))+'</option>'; }).join("");
+  ty.innerHTML = '<option value="">All types</option>'+D.map(function(d){ return d.type; }).filter(function(v,i,a){ return a.indexOf(v) === i; }).sort().map(function(v){ return '<option>'+esc(v)+'</option>'; }).join("");
+  function when(d){ var x = new Date(d.date+"T00:00:00Z"); if(d.precision === "year") return "During "+x.getUTCFullYear(); return x.toLocaleDateString("en-US", d.precision === "month" ? {month:"long",year:"numeric",timeZone:"UTC"} : {month:"long",day:"numeric",year:"numeric",timeZone:"UTC"}); }
+  function draw(){
+    var L = D.filter(function(d){ return (!co.value || d.company === co.value) && (!ty.value || d.type === ty.value); });
+    document.getElementById("deallist").innerHTML = L.length ? L.map(function(d){ return '<li><div class="when">'+esc(when(d))+'<br>'+esc(d.type)+'</div><div class="who">'+esc(CO(d.company))+'<br>'+(d.currency === "EUR" ? "€" : "$")+fmt(d.amount, d.amount % 1 ? 1 : 0)+'M</div><div><p>'+esc(d.summary)+'</p>'+(d.counterparties.length ? '<p class="note">With: '+esc(d.counterparties.join(", "))+'</p>' : "")+srcCell(d)+'</div></li>'; }).join("") : '<li><div></div><div></div><p>No deals match. Clear a filter to see more.</p></li>';
+  }
+  co.addEventListener("change", draw); ty.addEventListener("change", draw); draw();
+}
+// ---- page tabs ----
+function route(){
+  var h = location.hash.slice(1), pages = ["scorecard","funding","risk","performance","companies","deals","method"], page = h, target = null;
+  if(pages.indexOf(h) < 0){ target = h ? document.getElementById(h) : null; var host = target && target.closest("[data-page]"); page = host ? host.getAttribute("data-page") : "scorecard"; if(!host) target = null; }
+  var first = true;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-page]"), function(el){ var on = el.getAttribute("data-page") === page; el.hidden = !on; if(el.tagName === "SECTION"){ el.classList.toggle("first", on && first); if(on) first = false; } else if(on) first = false; });
+  Array.prototype.forEach.call(document.querySelectorAll("#pages a"), function(a){ if(a.getAttribute("href") === "#"+page){ a.setAttribute("aria-current","page"); a.parentNode.scrollLeft = a.offsetLeft - 40; } else a.removeAttribute("aria-current"); });
+  if(page === "risk" && !riskDrawn){ riskDrawn = true; riskCharts(true); }
+  if(target) target.scrollIntoView(); else window.scrollTo(0,0);
+}
+
 // ---- 4. methodology tables ----
 function methodology(){
   var M = DATA.methodology, names = {};
@@ -674,6 +861,7 @@ function renderAll(){
   baseOpts();
   headline();
   company.play = false; company(document.getElementById("pick").value); company.play = true;
+  if(riskDrawn) riskCharts(false);
   if(DATA.kpis && Object.keys(charts).some(function(k){ return k.indexOf("k-") === 0; })){ ["k-a","k-b1","k-b2","k-c"].forEach(kill); compareRender(curView, false); }
 }
 
@@ -683,7 +871,8 @@ fetch("data/summary.json", {cache:"no-cache"}).then(function(r){ if(!r.ok) throw
   sel.innerHTML = Object.keys(d.companies).map(function(t){ return '<option value="'+t+'">'+esc(shortName(d.companies[t].name))+' ('+t+')</option>'; }).join("");
   sel.addEventListener("change", function(){ company(sel.value); });
   document.getElementById("replay").addEventListener("click", function(){ playCompany(); });
-  takeaways(); plainEnglish(); compare(); analysis(); methodology(); renderAll();
+  takeaways(); plainEnglish(); compare(); analysis(); methodology(); board(); riskTables(); dealLog(); renderAll();
+  window.addEventListener("hashchange", route); route();
   whenVisible(document.getElementById("chart-mix"), function(){ revealed.company = true; playCompany(); }, .35);
   document.getElementById("generated").textContent = "Data built "+d.generated.replace("T"," ").replace("+00:00"," UTC")+".";
   if(window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAll);

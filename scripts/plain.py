@@ -73,8 +73,8 @@ def make_plain(summary, kpis):
               f"A company that loses money has to raise cash from somewhere: selling shares, borrowing, or taking deposits. A company that earns more than it spends can fund growth itself.",
               f"Return on equity (ROE) says how much profit each $100 of owners’ money produced in a year. "
               + " ".join(f"{NAMES[t]} {pct(roe[t])}," for t in order[:-1]) + f" and {NAMES[order[-1]]} {pct(roe[order[-1]])}. "
-              f"Affirm’s {pct(roe['AFRM'])} for the year ended {long_date(afrm['fiscal_year_end'])} is unusually high (net income {money(afrm['net_income'])} on revenue {money(afrm['revenue'])}); "
-              f"check its 10-K for one-time items before reading much into it, because I have not verified what drove it."],
+              f"Affirm’s {pct(roe['AFRM'])} for the year ended {long_date(afrm['fiscal_year_end'])} is mostly a one-time accounting item: its 10-K says it released a tax valuation allowance, "
+              f"“resulting in a non-cash income tax benefit of approximately $1.5 billion.” Pre-tax income was 492.73 ($M), which is {pct(100 * 492.727e6 / afrm['equity'])} of year-end equity."],
         math=f"ROE = net income ÷ year-end equity. {NAMES[ex]} {lat[ex]['fiscal_year_end'][:4]}: {money(lat[ex]['net_income'])} ÷ {money(lat[ex]['equity'])} = {lat[ex]['roe_pct']:.1f}%. ($M)"))
 
     # 3. share count

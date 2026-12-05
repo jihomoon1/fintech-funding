@@ -62,3 +62,20 @@ Rule: if a category isn't reported or the mapping is unclear, it stays blank and
 | COIN, XYZ, PYPL | "Senior Notes" / "notes" | Put in unsecured_notes_other_debt. The label says "senior notes", not "unsecured"; flagged for Jiho's review |
 | PYPL | Paidy Credit Agreement (575M) | Figure comes from 10-K text ("approximately $575 million"), not a table. Included so debt ties to the balance sheet (9,412 + 575 = 9,987) |
 | PYPL | Current portion of term debt (1,396M) | Sits inside "accrued expenses and other current liabilities". Included via the term-debt table total |
+
+## Correction, December 5, 2026: Robinhood borrowing
+
+Earlier versions showed Robinhood with zero debt in the 10-K snapshot. That was wrong. The 10-K's statement that there were
+"no borrowings outstanding" refers to the revolving credit facilities. The Credit Card Funding Trust had an outstanding balance of
+borrowing principal and interest of $602 million at December 31, 2025 ($131 million at December 31, 2024). It is now shown as
+secured debt. The figure includes accrued interest; principal alone is not printed.
+
+## Update, December 5, 2026: PayPal quarterly debt
+The current part of PayPal's debt is now read from each 10-Q and 10-K (`scripts/paypal_debt.py`, output `data/paypal_current_debt.json`). This replaces the "total debt is understated for most quarters" gap above. Where there is no short-term debt line on the balance sheet, only the current portion of term debt is counted, so small other short-term borrowings may be missing. March and June 2021 show no current portion in the footnote.
+
+## Risk views: known gaps
+- Regulatory capital figures found only for SoFi, Robinhood and Coinbase.
+- Upstart prints warehouse capacity but not the unused amount, so none is counted in liquidity.
+- No unused credit line was found for Coinbase (search result, not a stated zero).
+- Loan quality measures are defined differently by each company and are not comparable across companies. Coinbase records no allowance on its institutional loans.
+- Whether debt that fell due during 2026 was repaid has not been checked for every company.
