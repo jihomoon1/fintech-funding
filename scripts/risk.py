@@ -4,37 +4,54 @@ Inputs: data/risk_extract.json (figures taken from 10-Ks and 8-Ks; each one was 
 scripts/verify_extract.py to appear word for word in the filing), plus goodwill/intangibles from the SEC
 company-facts data. Anything computed here carries its arithmetic. Missing stays missing."""
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NAMES = {"HOOD": "Robinhood", "SOFI": "SoFi", "AFRM": "Affirm", "COIN": "Coinbase", "UPST": "Upstart", "XYZ": "Block", "PYPL": "PayPal"}
 TICKERS = list(NAMES)
 
-# Which verified figures count toward liquidity, picked by value so a changed extract fails loudly. USD millions.
-LIQ = {
-    "HOOD": dict(liquid=[4261.0, 152.0], unsecured=[1125.0], other=[2650.0],
-                 note="Liquid assets include $152 million of stablecoin. The unused unsecured line is the parent revolver; the secured one belongs to the brokerage and was replaced by a $3,250 million facility in March 2026."),
-    "SOFI": dict(liquid=[4929.452, 2211.358], unsecured=[50.0], other=[7180.0, 238.835, 147.6],
-                 note="Does not count the risk that deposits leave. Warehouse and Federal Home Loan Bank capacity needs collateral; the filing does not say whether the $147.60 million of revolver capacity does."),
-    "AFRM": dict(liquid=[1630.038, 647.811, 324.831], unsecured=[675.0], other=[5300.0],
-                 note="The $5,300 million of funding-debt capacity needs loans as collateral."),
-    "COIN": dict(liquid=[11285.452000000001, 309.765], unsecured=[], other=[],
-                 note="No unused credit line was found in the 10-K or recent 8-Ks. That is the result of a search, not a stated zero. Cash includes payment stablecoins."),
-    "UPST": dict(liquid=[652.388], unsecured=[], other=[],
-                 note="The filing prints warehouse capacity but not the unused amount. $160.06 million of this cash also counts toward possible losses under co-investment arrangements."),
-    "XYZ": dict(liquid=[6564.092000000001, 517.777, 188.887], unsecured=[775.0], other=[323.9],
-                note="Customer funds are excluded. The revolver was raised to $900 million in January 2026."),
-    "PYPL": dict(liquid=[12848.0], unsecured=[5000.0], other=[],
-                 note="Includes long-term investments; $7,500 million is held by foreign subsidiaries. The revolver also backs the commercial paper program ($200 million outstanding)."),
+AS_OF = "2026-09-30"
+GROUPS = [("through2027", "Through 2027"), ("y2829", "2028–2029"), ("later", "2030 and later")]
+
+# Which latest-quarter figures count toward each company's debt schedule, picked by (value, group) so a changed
+# extract fails loudly. Groups: T = due through 2027, M = 2028-2029, L = 2030 and later. USD millions.
+T, M, L = "through2027", "y2829", "later"
+MAT_Q3 = {
+    "HOOD": [(839.0, T), (2200.0, M), (500.0, L)],
+    "SOFI": [(428.022, T), (486.0, M), (862.5, M)],
+    "AFRM": [(221.321, T), (591.298, M), (811.868, M), (1361.972, L), (181.014, L), (7152.588, L)],
+    "UPST": [(74.307, M), (684.547, M), (500.0, L), (795.31, L)],
+    "XYZ": [(575.0, T), (1200.0, L), (1000.0, L), (2000.0, L), (1000.0, L), (515.039, T), (549.437, M), (479.064, M)],
+    "PYPL": [(1250.0, T), (1083.0, T), (1797.0, M), (1512.0, M), (1011.0, L), (6700.0, L)],
 }
+MAT_PRINTED_TOTAL = {"HOOD": 3539.0, "SOFI": 1776.522, "AFRM": 10320.061, "UPST": 2054.164, "XYZ": 7318.54, "PYPL": 13353.0}
 MATURITY_NOTE = {
-    "HOOD": "Only the Credit Card Funding Trust; the figure includes interest. Convertible notes of $2,200 million sold in June 2026 are not in this year-end schedule.",
-    "SOFI": "Revolver and convertible notes only. Leaves out $54.11 million of student loan securitization debt, and deposits.",
-    "AFRM": "Fiscal years ending June. Funding debt and securitizations are shown at final contractual dates; loan repayments may retire them sooner.",
-    "COIN": "Senior and convertible notes. Excludes $452.1 million of short-term crypto and stablecoin borrowing with no stated schedule.",
-    "UPST": "All borrowings on the balance sheet.",
-    "XYZ": "Warehouse facilities plus senior and convertible notes.",
-    "PYPL": "Term debt and Paidy, plus $200 million of commercial paper placed in 2026. The Q3 2026 report restates year-end short-term debt as $1,596 million, which is $200 million more than the $1,396 million of current term debt; treating that as the commercial paper is my inference. Excludes $2,000 million of notes issued in May 2026.",
+    "HOOD": "The Credit Card Funding Trust (839.00, revolving; its balance rose from 602.00 at year-end), the 2029 convertible notes and a $500 million asset-backed issue from July 2026. Does not include $500 million issued October 15, 2026.",
+    "SOFI": "The 10-Q maturity table: revolver and convertible notes. The 2026 convertible notes were paid in cash on October 15, 2026, after this date. Leaves out about $2,097 million of warehouse and securitization debt that the table does not schedule, and deposits.",
+    "AFRM": "Fiscal years ending June, so “through 2027” is through June 2027 and “2028–2029” is July 2027 to June 2029. Funding debt and securitizations are shown at final contractual dates; loan repayments may retire them sooner.",
+    "COIN": "No year-by-year table in the 10-Q. The 10-Q says $6.0 billion of notes mature 2028 to 2032; the split by year is from the 10-K with the repaid 2026 notes removed (it adds to 6,002.46). Excludes short-term crypto and stablecoin borrowing of 748.78.",
+    "UPST": "All borrowings on the balance sheet. The 10-Q shows nothing due through 2027. A $200 million revolver signed October 16, 2026 is not included.",
+    "XYZ": "Warehouse facilities plus senior and convertible notes. Excludes $2,870 million of notes priced December 1, 2026, after this date, which may fund repayment.",
+    "PYPL": "The 10-Q maturity table plus $200 million of commercial paper, which the filing says sits in short-term debt. The table includes a 46 line with no printed year split, shown here under the table’s own buckets. Total is the table plus commercial paper.",
+}
+
+# Liquidity picks at September 30, 2026: (value, section, source). source q3 = latest 10-Q, ye = 10-K year-end.
+LIQ = {
+    "HOOD": dict(liquid=[(5829.0, "cash_now"), (164.0, "cash_now")], unsecured=[(1125.0, "undrawn_now")], other=[(3325.0, "undrawn_now")],
+                 note="Liquid assets include $164 million of stablecoin. The secured line (3,325) belongs to the brokerage. The Credit Card Funding Trust has a 1,550 limit across six lines with 839 outstanding, but how much of that is usable is not stated, so it is not counted."),
+    "SOFI": dict(liquid=[(2809.582, "cash_now"), (4315.605, "cash_now")], unsecured=[(50.0, "undrawn_now")], other=[(5126.675, "undrawn_now"), (884.483, "undrawn_now"), (148.429, "undrawn_now")],
+                 note="Investments exclude securities pledged to the Federal Home Loan Bank and securitizations. Deposits can leave, which this does not model. Warehouse and Federal Home Loan Bank capacity needs collateral; the filing does not say whether the revolver does."),
+    "AFRM": dict(liquid=[(2072.399, "cash_now"), (659.95, "cash_now"), (272.858, "cash_now")], unsecured=[(675.0, "undrawn_now")], other=[(5900.0, "undrawn_now")],
+                 note="The 5,900 of funding-debt capacity needs loans as collateral. The 2026 convertible notes (221.32) were due November 15, 2026, after the filing was signed."),
+    "COIN": dict(liquid=[(8603.791, "cash_now"), (217.092, "cash_now")], unsecured=[], other=[],
+                 note="No unused credit line was found in the latest 10-Q. That is the result of a search, not a stated zero. Cash includes payment stablecoins. Nothing is scheduled to come due through 2027."),
+    "UPST": dict(liquid=[(461.484, "cash_now")], unsecured=[], other=[(650.0, "undrawn_now"), (200.0, "undrawn_now")],
+                 note="Other capacity is capacity minus drawn: warehouses 650.00 − 327.60 = 322.40 and the risk retention facility 200.00 − 105.31 = 94.69 (the 10-Q does not print the unused amounts). Part of the warehouse capacity is uncommitted. 340.08 of the cash also counts toward possible losses under co-investment arrangements. A $200 million revolver signed October 16, 2026 had 175 drawn four days later."),
+    "XYZ": dict(liquid=[(7859.314, "cash_now"), (385.234, "cash_now"), (198.429, "cash_now")], unsecured=[(900.0, "undrawn_now")], other=[(809.3, "undrawn_now")],
+                note="Customer funds are excluded. Block priced $2,870 million of new notes on December 1, 2026, after this date."),
+    "PYPL": dict(liquid=[(13337.0, "cash_now")], unsecured=[(5000.0, "undrawn_now@ye")], other=[],
+                 note="The 10-Q total excludes about $1.7 billion of strategic investments. About $7,100 million is held by foreign subsidiaries. The revolver size (5,000) is from the 10-K; the 10-Q gives only a combined 5,600 including the Paidy loan. The revolver also backs the commercial paper program."),
 }
 
 
@@ -42,9 +59,13 @@ def load():
     return json.loads((ROOT / "data" / "risk_extract.json").read_text())
 
 
+def load_q3():
+    return json.loads((ROOT / "data" / "risk_extract_q3.json").read_text())
+
+
 def pick(ex, tk, sec, value):
     hits = [x for x in ex[tk][sec] if abs(x["value"] - value) < 0.0005]
-    assert hits, f"{tk} {sec} {value} not found in risk_extract.json"
+    assert hits, f"{tk} {sec} {value} not found in extract"
     return hits[0]
 
 
@@ -56,44 +77,91 @@ def m2(x):
     return f"({abs(x):,.2f})" if x < 0 else f"{x:,.2f}"
 
 
-def maturity(ex):
+def maturity(ex, q3):
     out = {}
     for tk in TICKERS:
-        base = 2027 if tk == "AFRM" else 2026           # first fiscal year after the balance-sheet date
-        g = dict(next=0.0, y23=0.0, y45=0.0, later=0.0)
+        g = {k: 0.0 for k, _ in GROUPS}
         items = []
-        for x in ex[tk]["maturity"]:
-            b = x["bucket"]
-            if b == "thereafter":
-                k = "later"
-            else:
-                off = int(b) - base
-                assert off >= 0, (tk, b)
-                k = "next" if off == 0 else "y23" if off <= 2 else "y45" if off <= 4 else "later"
-            g[k] += x["value"]
-            items.append(dict(bucket=b, instrument=x.get("instrument", ""), value=x["value"], **ev(x)))
-        out[tk] = dict(groups=g, total=sum(g.values()), first_year=base, items=items, note=MATURITY_NOTE[tk])
+        if tk == "COIN":                     # no year table in the 10-Q: 10-K schedule without the repaid 2026 notes
+            for x in ex["COIN"]["maturity"]:
+                if x["bucket"] == "2026":
+                    continue
+                k = M if x["bucket"] in ("2028", "2029") else L
+                g[k] += x["value"]
+                items.append(dict(bucket=x["bucket"] + " (from the 10-K)", instrument=x.get("instrument", ""), value=x["value"], group=k, **ev(x)))
+            asof = "10-K year-end schedule, 2026 notes removed"
+        else:
+            for value, k in MAT_Q3[tk]:
+                x = pick(q3, tk, "debt_now", value)
+                g[k] += value
+                items.append(dict(bucket=str(x.get("bucket", "")), instrument=x.get("instrument", ""), value=value, group=k, **ev(x)))
+        if tk == "PYPL":
+            cp = pick(q3, "PYPL", "due_2026", 200.0)
+            g[T] += 200.0
+            items.append(dict(bucket="2026–2027", instrument="Commercial paper (in short-term debt)", value=200.0, group=T, **ev(cp)))
+        total = sum(g.values())
+        if tk in MAT_PRINTED_TOTAL:
+            printed = MAT_PRINTED_TOTAL[tk] + (200.0 if tk == "PYPL" else 0.0)
+            assert abs(total - printed) < 0.01, (tk, total, printed)
+        else:
+            assert abs(total - 6002.457) < 0.01, total
+        out[tk] = dict(groups=g, total=total, as_of=AS_OF if tk != "COIN" else "2026-09-30 (year split from 10-K)", items=items, note=MATURITY_NOTE[tk])
     return out
 
 
-def liquidity(ex, mat):
+def repayments(q3):
+    text = {
+        ("HOOD", 839.0): ("Revolving, not repaid", "Outstanding balance of principal and interest rose from 602 at December 31, 2025 to 839. It borrows and repays on a rolling basis."),
+        ("SOFI", 428.022): ("Due after the quarter: paid in cash", "Still outstanding at September 30, 2026. The 10-Q says it matured October 15, 2026 and was settled entirely in cash."),
+        ("AFRM", 221.321): ("Outstanding; due after filing", "Due November 15, 2026. The 10-Q was signed November 5, so how it was settled is not in the filings reviewed."),
+        ("COIN", 1273.013): ("Repaid", "Paid at maturity on June 1, 2026. The cash flow statement shows repayment of long-term debt of 1,273.013. The 10-Q does not say whether any was settled in shares."),
+        ("UPST", 66.5): ("Repaid in cash", "Paid at maturity in August 2026 (10-Q: $66.5 million plus interest)."),
+        ("XYZ", 1000.0): ("Repaid in cash", "Paid at maturity on June 1, 2026."),
+        ("XYZ", 575.0): ("Repaid in cash", "Paid on May 1, 2026. No conversion to shares."),
+        ("XYZ", 466.942): ("Not stated", "The 10-Q table starts at 2027, so repayment is only implied by the amount no longer being in the table. Warehouse lines also roll."),
+        ("PYPL", 1250.0): ("Outstanding; due the day after", "Due October 1, 2026, one day after the quarter ended. The 10-Q does not say what was done."),
+        ("PYPL", 147.0): ("Not stated", "Due June 9, 2026. The line shows a dash at September 30, 2026, but the 10-Q never says it was repaid."),
+        ("PYPL", 200.0): ("Outstanding", "Commercial paper stays in short-term debt: 200 at both December 31, 2025 and September 30, 2026."),
+    }
+    dues = {("HOOD", 839.0): "Revolving (2026 in the 10-K)", ("SOFI", 428.022): "October 15, 2026", ("AFRM", 221.321): "November 15, 2026", ("COIN", 1273.013): "June 1, 2026",
+            ("UPST", 66.5): "August 15, 2026", ("XYZ", 1000.0): "June 1, 2026", ("XYZ", 575.0): "May 1, 2026", ("XYZ", 466.942): "2026 (various)",
+            ("PYPL", 1250.0): "October 1, 2026", ("PYPL", 147.0): "June 9, 2026", ("PYPL", 200.0): "Within 397 days"}
+    chosen = {}
+    for tk in TICKERS:
+        for x in q3[tk]["due_2026"]:
+            k2 = next((k for k in text if k[0] == tk and abs(k[1] - x["value"]) < 0.05), None)
+            if k2 is not None:
+                chosen[k2] = (tk, x)               # a later item for the same debt (a subsequent-event note) replaces the earlier one
+    rows = []
+    for k2, (tk, x) in chosen.items():
+        status, detail = text[k2]
+        due = dues.get(k2, x.get("due_date", ""))
+        rows.append(dict(company=tk, instrument=x.get("instrument", ""), due=due, amount=k2[1], status=status, detail=detail, **ev(x)))
+    rows.sort(key=lambda r: TICKERS.index(r["company"]))
+    assert len(rows) == 11, len(rows)
+    return rows
+
+
+def liquidity(q3, ex, mat):
     out = {}
     for tk, c in LIQ.items():
-        def get(vals, secs):
+        def get(vals):
             rows = []
-            for v in vals:
-                sec = next(s for s in secs if any(abs(x["value"] - v) < 1e-6 for x in ex[tk][s]))
-                x = pick(ex, tk, sec, v)
-                rows.append(dict(label=x.get("label") or x.get("facility", ""), value=v, **ev(x)))
+            for v, sec in vals:
+                src = ex if sec.endswith("@ye") else q3
+                sec2 = sec.split("@")[0] if sec.endswith("@ye") else sec
+                if sec2 == "undrawn_now":
+                    sec2 = "undrawn" if src is ex else "undrawn_now"
+                x = pick(src, tk, sec2, v)
+                used = x.get("unused_usd_m", v) if sec2 == "undrawn_now" else v
+                rows.append(dict(label=x.get("label") or x.get("facility", ""), value=used, **ev(x)))
             return rows
-        liquid = get(c["liquid"], ["cash"])
-        uns = get(c["unsecured"], ["undrawn"])
-        oth = get(c["other"], ["undrawn"])
-        a, b, due = sum(r["value"] for r in liquid), sum(r["value"] for r in uns), mat[tk]["groups"]["next"]
+        liquid, uns, oth = get(c["liquid"]), get(c["unsecured"]), get(c["other"])
+        a, b, due = sum(r["value"] for r in liquid), sum(r["value"] for r in uns), mat[tk]["groups"]["through2027"]
         cover = (a + b) / due if due else None
-        math = (f"({' + '.join(m2(r['value']) for r in liquid + uns)}) ÷ {m2(due)} = {cover:.1f}x" if cover else "No debt scheduled for the next year.")
+        math = (f"({' + '.join(m2(r['value']) for r in liquid + uns)}) ÷ {m2(due)} = {cover:.1f}x" if cover else "No debt scheduled through 2027.")
         out[tk] = dict(liquid=a, unsecured=b, other=sum(r["value"] for r in oth), due_next=due, coverage=cover, math=math,
-                       liquid_items=liquid, unsecured_items=uns, other_items=oth, note=c["note"])
+                       liquid_items=liquid, unsecured_items=uns, other_items=oth, note=c["note"], as_of=AS_OF)
     return out
 
 
@@ -157,7 +225,7 @@ def credit(ex):
     return rows
 
 
-def capital(ex, summary):
+def capital(ex, summary, q3):
     latest = json.loads((ROOT / "data" / "raw" / "latest_10k.json").read_text()) if (ROOT / "data" / "raw" / "latest_10k.json").exists() else None
     tangible = []
     for tk in TICKERS:
@@ -184,16 +252,23 @@ def capital(ex, summary):
     def row(tk, entity, metric, value, required, unit):
         x = next(x for x in ex[tk]["capital"] if abs(x["value"] - value) < 1e-6 and entity.split()[-1].lower() in x.get("entity", "").lower())
         reg.append(dict(company=tk, entity=entity, metric=metric, value=value, required=required, unit=unit, period=x.get("period", ""), **ev(x)))
-    row("SOFI", "SoFi Bank", "Common equity Tier 1 ratio", 16.4, "7.0%", "pct")
-    row("SOFI", "SoFi Bank", "Total risk-based capital ratio", 16.6, "10.5%", "pct")
-    row("SOFI", "SoFi Bank", "Tier 1 leverage ratio", 13.5, "4.0%", "pct")
+    for label, value, req, prior in [("SoFi Bank CET1 ratio", 14.9, "7.0%", 16.4), ("SoFi Bank total risk-based capital ratio", 15.0, "10.5%", 16.6), ("SoFi Bank Tier 1 leverage ratio", 13.1, "4.0%", 13.5)]:
+        x = next(x for x in q3["SOFI"]["capital_now"] if abs(x["value"] - value) < 1e-9 and label.split()[2].lower() in x["label"].lower() or abs(x["value"] - value) < 1e-9 and label.split()[-2].lower() in x["label"].lower())
+        reg.append(dict(company="SOFI", entity="SoFi Bank", metric=label.replace("SoFi Bank ", "").capitalize(), value=value, required=req, unit="pct", period="September 30, 2026", prior=prior, prior_period="December 31, 2025", **ev(x)))
     sofi_h = [x for x in ex["SOFI"]["capital"] if "Technologies" in x.get("entity", "") and abs(x["value"] - 22.8) < 1e-6][0]
-    reg.append(dict(company="SOFI", entity="SoFi Technologies (holding company)", metric="Common equity Tier 1 ratio (estimated)", value=22.8, required="7.0%", unit="pct", period=sofi_h.get("period", ""), **ev(sofi_h)))
-    for tk, entity, value, req in [("HOOD", "Robinhood Securities (RHS)", 3532.0, "$373M"), ("COIN", "Coinbase Inc.", 2795.0, "$1,166M"), ("COIN", "Coinbase Custody Trust (CCTC)", 745.0, "$336M")]:
-        x = pick(ex, tk, "capital", value)
-        reg.append(dict(company=tk, entity=entity, metric="Net capital", value=value, required=req, unit="usd", period=x.get("period", ""), **ev(x)))
+    reg.append(dict(company="SOFI", entity="SoFi Technologies (holding company)", metric="Common equity Tier 1 ratio (estimated)", value=22.8, required="7.0%", unit="pct", period="December 31, 2025 (estimated)", prior=16.0, prior_period="December 31, 2024", **ev(sofi_h)))
+    x = pick(ex, "HOOD", "capital", 3532.0)
+    reg.append(dict(company="HOOD", entity="Robinhood Securities (RHS)", metric="Net capital", value=3532.0, required="$373M", unit="usd", period="December 31, 2025", prior=None, prior_period="", **ev(x)))
+    for lab, entity in (("CB Inc.", "Coinbase Inc."), ("CCTC", "Coinbase Custody Trust (CCTC)")):
+        x = next(i for i in q3["COIN"]["capital_now"] if i["label"].startswith(lab))
+        net, req, surplus = x["net_capital_required_usd_m"], x["net_capital_usd_m"], x["capital_surplus_usd_m"]
+        # the extractor swapped the labels; net capital minus the requirement must equal the surplus, which fixes the order
+        assert abs(net - req - surplus) < 0.5, (lab, net, req, surplus)
+        pri = next(i for i in ex["COIN"]["capital"] if i["entity"].startswith("CB Inc") and abs(i["value"] - 2795) < 1e-6) if lab == "CB Inc." else None
+        reg.append(dict(company="COIN", entity=entity, metric="Net capital", value=net, required="$" + f"{req:,.0f}M", unit="usd", period="September 30, 2026",
+                        prior=2795.0 if lab == "CB Inc." else 745.0, prior_period="December 31, 2025", **ev(x)))
     return dict(tangible=tangible, regulatory=reg,
-                note="Regulatory figures were found only for SoFi, Robinhood and Coinbase. Block, PayPal, Affirm and Upstart did not print comparable ratios in what was reviewed.")
+                note="Regulatory figures were found only for SoFi, Robinhood and Coinbase, and Robinhood\u2019s is still year-end. Block, PayPal, Affirm and Upstart did not print comparable ratios in what was reviewed. For Coinbase, the extractor swapped the net capital and requirement labels; I fixed the order using net capital minus requirement = surplus.")
 
 
 PRECISION = {("SOFI", 450.0): "year", ("SOFI", 15600.0): "year", ("SOFI", 11000.0): "year", ("XYZ", 2300.0): "year", ("XYZ", 4500.0): "year",
@@ -201,13 +276,34 @@ PRECISION = {("SOFI", 450.0): "year", ("SOFI", 15600.0): "year", ("SOFI", 11000.
              ("PYPL", 7000.0): "year", ("PYPL", 6000.0): "year", ("PYPL", 15000.0): "month", ("PYPL", 130.0): "month"}
 
 
-def deals(ex):
+def deals(ex, q3):
     rows = []
     for tk in TICKERS:
         for x in ex[tk]["deals"]:
             prec = PRECISION.get((tk, x["value"], x["date"])) or PRECISION.get((tk, x["value"])) or "day"
             rows.append(dict(company=tk, date=x["date"], precision=prec, type=x["type"], amount=x["value"], currency=x.get("currency", "USD"),
                              summary=x["summary"], counterparties=x.get("counterparties") or [], **ev(x)))
+    import datetime as dt
+    day = lambda d: dt.date.fromisoformat(d[:10])
+    base = list(rows)
+    def seen(tk, amount, d):                              # same company, within 10 days, amounts within 5% (the 10-Q may show a later amount)
+        return len(d) == 10 and any(r["company"] == tk and r["precision"] == "day" and abs((day(r["date"]) - day(d)).days) <= 10
+                                    and abs(r["amount"] - amount) <= 0.05 * max(r["amount"], amount) for r in base)
+    for tk in TICKERS:
+        for x in q3[tk]["new_since_yearend"]:
+            d = str(x.get("date", ""))
+            if x["value"] <= 0 or x.get("type") == "buyback_executed" or "planned" in str(x.get("type", "")) or not d[:4].isdigit():
+                continue                                    # no date, or a nine-month total rather than a deal
+            if seen(tk, x["value"], d):
+                continue                                    # already in the log from the 8-Ks (the 10-Q may show a later amount)
+            ok = re.fullmatch(r"\d{4}-\d{2}(-\d{2})?", d) is not None
+            prec = "day" if len(d) == 10 and ok else "month" if len(d) == 7 and ok else "year"
+            date = d if prec == "day" else d + "-01" if prec == "month" else d[:4] + "-12-31"
+            if not ok:
+                date, prec = d[:4] + "-12-31", "year"
+            typ = re.sub(r"\s*\(.*?\)", "", str(x.get("type", "other")).replace("_", " ")).strip()
+            rows.append(dict(company=tk, date=date, precision=prec, type=typ, amount=x["value"], currency="USD",
+                             summary=x.get("summary", ""), counterparties=[], **ev(x)))
     return sorted(rows, key=lambda r: r["date"], reverse=True)
 
 
@@ -235,16 +331,16 @@ def scorecard(summary, kpis, mat, liq, cap, cred):
         rows.append(dict(company=tk, fy_end=summary[tk]["snapshot"]["fiscal_year_end"],
                          equity_share=summary[tk]["snapshot"]["chart"]["mix_pct"].get("total_equity", 0.0),
                          roe=k["roe_pct"], share_change=(k["share_index"] - 100) if k["share_index"] is not None else None,
-                         due_next=mat[tk]["groups"]["next"], liquidity=liq[tk]["liquid"] + liq[tk]["unsecured"], coverage=liq[tk]["coverage"],
+                         due_next=mat[tk]["groups"]["through2027"], liquidity=liq[tk]["liquid"] + liq[tk]["unsecured"], coverage=liq[tk]["coverage"],
                          tangible_share=tang[tk]["share"], loan_value=c["latest"] if c else None, loan_label=f"{c['measure']} ({c['segment']})" if c else "No comparable figure"))
     return rows
 
 
 def build(summary, kpis):
-    ex = load()
-    mat = maturity(ex)
-    liq = liquidity(ex, mat)
+    ex, q3 = load(), load_q3()
+    mat = maturity(ex, q3)
+    liq = liquidity(q3, ex, mat)
     cred = credit(ex)
-    cap = capital(ex, summary)
-    return dict(maturity=mat, liquidity=liq, cost=cost(ex), credit=cred, capital=cap, deals=deals(ex), hood=balance_sheet(ex),
+    cap = capital(ex, summary, q3)
+    return dict(as_of=AS_OF, maturity=mat, repayments=repayments(q3), liquidity=liq, cost=cost(ex), credit=cred, capital=cap, deals=deals(ex, q3), hood=balance_sheet(ex),
                 scorecard=scorecard(summary, kpis, mat, liq, cap, cred))

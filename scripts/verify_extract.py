@@ -6,6 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EX = ROOT / "data" / "raw" / "extract"
+Q3 = ROOT / "data" / "raw" / "extract_q3"
+Q3_SECTIONS = ["due_2026", "debt_now", "cash_now", "undrawn_now", "new_since_yearend", "capital_now"]
 SECTIONS = ["maturity", "cash", "undrawn", "cost", "credit", "capital", "deals", "balance_sheet"]
 TICKERS = ["HOOD", "SOFI", "AFRM", "COIN", "UPST", "XYZ", "PYPL"]
 
@@ -14,9 +16,11 @@ def norm(s):
     return re.sub(r"\s+", " ", s.replace("\xa0", " ")).strip()
 
 
-def main():
+def main(EX=EX, SECTIONS=SECTIONS):
     out, total, bad, cache = {}, 0, [], {}
     for tk in TICKERS:
+        if not (EX / f"{tk}.json").exists():
+            continue                      # not extracted yet
         d = json.loads((EX / f"{tk}.json").read_text())
         for sec in SECTIONS:
             keep = []
@@ -27,7 +31,7 @@ def main():
                 text = cache.setdefault(path, norm(path.read_text()))
                 ev, aw = norm(it["evidence"]), str(it["as_written"]).strip()
                 try:
-                    num = float(re.sub(r"[,$%()\s]", "", aw))
+                    num = float(re.sub(r"(?i)\s*(billion|million|thousand)s?$", "", re.sub(r"[,$%()\s]", "", aw).replace("billion", " billion").replace("million", " million").replace("thousand", " thousand")).replace(" ", "") or "x")
                     ok = ev in text and re.search(r"(?<![\d.,])" + re.escape(aw) + r"(?!\d|[.,]\d)", ev) is not None \
                         and abs(abs(it["value"]) - abs(num * it["scale"])) < max(1e-6, abs(it["value"]) * 1e-9)
                 except (ValueError, TypeError, KeyError):
@@ -43,7 +47,10 @@ def main():
 
 
 if __name__ == "__main__":
-    out, total, bad = main()
+    import sys
+    q3 = "--q3" in sys.argv
+    out, total, bad = main(Q3, Q3_SECTIONS) if q3 else main()
+    SECTIONS = Q3_SECTIONS if q3 else SECTIONS
     print("checked", total, "failed", len(bad))
     for b in bad[:25]:
         print("  ", b)

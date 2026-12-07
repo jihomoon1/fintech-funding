@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T21:32:07+00:00",
+ "generated": "2026-12-07T17:45:00+00:00",
  "companies": {
   "HOOD": {
    "name": "Robinhood Markets, Inc.",
@@ -11009,727 +11009,896 @@
   ]
  },
  "risk": {
+  "as_of": "2026-09-30",
   "maturity": {
    "HOOD": {
     "groups": {
-     "next": 602.0,
-     "y23": 0.0,
-     "y45": 0.0,
-     "later": 0.0
+     "through2027": 839.0,
+     "y2829": 2200.0,
+     "later": 500.0
     },
-    "total": 602.0,
-    "first_year": 2026,
+    "total": 3539.0,
+    "as_of": "2026-09-30",
     "items": [
      {
-      "bucket": "2026",
-      "instrument": "Credit Card Funding Trust borrowing principal and interest",
-      "value": 602.0,
-      "evidence": "Payments Due by Period (in millions) Total 2026 2027-2028 2029-2030 Thereafter Operating lease commitments (1) $ 334 $ 35 $ 90 $ 83 $ 126 Purchase commitments (2) 512 398 110 4 \u2014 Robinhood match incentives commitments (3) 39 39 \u2014 \u2014 \u2014 Credit Card Funding Trust borrowing principal and interest 602 602 \u2014 \u2014 \u2014",
-      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/hood-20251231.htm",
-      "accession": "0001783879-26-000023",
-      "form": "10-K"
-     }
-    ],
-    "note": "Only the Credit Card Funding Trust; the figure includes interest. Convertible notes of $2,200 million sold in June 2026 are not in this year-end schedule."
-   },
-   "SOFI": {
-    "groups": {
-     "next": 428.022,
-     "y23": 486.0,
-     "y45": 862.5,
-     "later": 0.0
-    },
-    "total": 1776.522,
-    "first_year": 2026,
-    "items": [
-     {
-      "bucket": "2026",
-      "instrument": "Convertible senior notes, due 2026",
-      "value": 428.022,
-      "evidence": "Future maturities of our outstanding debt with scheduled payments, which included our revolving credit facility and convertible notes, were as follows: December 31, 2025 2026 $ 428,022 2027 \u2014 2028 486,000 2029 862,500 2030 \u2014 Thereafter \u2014 Total $ 1,776,522",
-      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
-      "accession": "0001818874-26-000013",
-      "form": "10-K"
+      "bucket": "Remainder of 2026",
+      "instrument": "Credit Card Funding Trust borrowing principal and interest (revolving warehouse lines)",
+      "value": 839.0,
+      "group": "through2027",
+      "evidence": "Credit Card Funding Trust borrowing principal and interest 839 83",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+      "accession": "0001783879-26-000167",
+      "form": "10-Q"
      },
      {
-      "bucket": "2028",
-      "instrument": "Revolving credit facility",
-      "value": 486.0,
-      "evidence": "Future maturities of our outstanding debt with scheduled payments, which included our revolving credit facility and convertible notes, were as follows: December 31, 2025 2026 $ 428,022 2027 \u2014 2028 486,000 2029 862,500 2030 \u2014 Thereafter \u2014 Total $ 1,776,522",
-      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
-      "accession": "0001818874-26-000013",
-      "form": "10-K"
-     },
-     {
-      "bucket": "2029",
-      "instrument": "Convertible senior notes, due 2029",
-      "value": 862.5,
-      "evidence": "Future maturities of our outstanding debt with scheduled payments, which included our revolving credit facility and convertible notes, were as follows: December 31, 2025 2026 $ 428,022 2027 \u2014 2028 486,000 2029 862,500 2030 \u2014 Thereafter \u2014 Total $ 1,776,522",
-      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
-      "accession": "0001818874-26-000013",
-      "form": "10-K"
-     }
-    ],
-    "note": "Revolver and convertible notes only. Leaves out $54.11 million of student loan securitization debt, and deposits."
-   },
-   "AFRM": {
-    "groups": {
-     "next": 221.321,
-     "y23": 1827.2939999999999,
-     "y45": 2232.4390000000003,
-     "later": 5569.282
-    },
-    "total": 9850.336000000001,
-    "first_year": 2027,
-    "items": [
-     {
-      "bucket": "2027",
-      "instrument": "funding debt, notes issued by securitization trusts and convertible notes",
-      "value": 221.321,
-      "evidence": "The aggregate future maturities of our funding debt, notes issued by securitization trusts and convertible notes consists of the following (in thousands): June 30, 2026 2027 $ 221,321 2028 823,665 2029 1,003,629 2030 2,052,952 2031 179,487 Thereafter 5,569,282 Total $ 9,850,336",
-      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
-      "accession": "0001628280-26-059279",
-      "form": "10-K"
-     },
-     {
-      "bucket": "2028",
-      "instrument": "funding debt, notes issued by securitization trusts and convertible notes",
-      "value": 823.665,
-      "evidence": "The aggregate future maturities of our funding debt, notes issued by securitization trusts and convertible notes consists of the following (in thousands): June 30, 2026 2027 $ 221,321 2028 823,665 2029 1,003,629 2030 2,052,952 2031 179,487 Thereafter 5,569,282 Total $ 9,850,336",
-      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
-      "accession": "0001628280-26-059279",
-      "form": "10-K"
-     },
-     {
-      "bucket": "2029",
-      "instrument": "funding debt, notes issued by securitization trusts and convertible notes",
-      "value": 1003.629,
-      "evidence": "The aggregate future maturities of our funding debt, notes issued by securitization trusts and convertible notes consists of the following (in thousands): June 30, 2026 2027 $ 221,321 2028 823,665 2029 1,003,629 2030 2,052,952 2031 179,487 Thereafter 5,569,282 Total $ 9,850,336",
-      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
-      "accession": "0001628280-26-059279",
-      "form": "10-K"
-     },
-     {
-      "bucket": "2030",
-      "instrument": "funding debt, notes issued by securitization trusts and convertible notes",
-      "value": 2052.952,
-      "evidence": "The aggregate future maturities of our funding debt, notes issued by securitization trusts and convertible notes consists of the following (in thousands): June 30, 2026 2027 $ 221,321 2028 823,665 2029 1,003,629 2030 2,052,952 2031 179,487 Thereafter 5,569,282 Total $ 9,850,336",
-      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
-      "accession": "0001628280-26-059279",
-      "form": "10-K"
-     },
-     {
-      "bucket": "2031",
-      "instrument": "funding debt, notes issued by securitization trusts and convertible notes",
-      "value": 179.487,
-      "evidence": "The aggregate future maturities of our funding debt, notes issued by securitization trusts and convertible notes consists of the following (in thousands): June 30, 2026 2027 $ 221,321 2028 823,665 2029 1,003,629 2030 2,052,952 2031 179,487 Thereafter 5,569,282 Total $ 9,850,336",
-      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
-      "accession": "0001628280-26-059279",
-      "form": "10-K"
+      "bucket": "2029-2030",
+      "instrument": "0.00% Convertible Notes due Oct 1, 2029 (printed in 2029-2030 column)",
+      "value": 2200.0,
+      "group": "y2829",
+      "evidence": "Long-term borrowings $ 2,700 $ \u2014 $ \u2014 $ 2,200 $ 500 Purchase ",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+      "accession": "0001783879-26-000167",
+      "form": "10-Q"
      },
      {
       "bucket": "thereafter",
-      "instrument": "funding debt, notes issued by securitization trusts and convertible notes",
-      "value": 5569.282,
-      "evidence": "The aggregate future maturities of our funding debt, notes issued by securitization trusts and convertible notes consists of the following (in thousands): June 30, 2026 2027 $ 221,321 2028 823,665 2029 1,003,629 2030 2,052,952 2031 179,487 Thereafter 5,569,282 Total $ 9,850,336",
-      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
-      "accession": "0001628280-26-059279",
-      "form": "10-K"
+      "instrument": "Series 2026-1 asset-backed notes (final maturity July 2031; $500M principal)",
+      "value": 500.0,
+      "group": "later",
+      "evidence": "Long-term borrowings $ 2,700 $ \u2014 $ \u2014 $ 2,200 $ 500 Purchase ",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+      "accession": "0001783879-26-000167",
+      "form": "10-Q"
      }
     ],
-    "note": "Fiscal years ending June. Funding debt and securitizations are shown at final contractual dates; loan repayments may retire them sooner."
+    "note": "The Credit Card Funding Trust (839.00, revolving; its balance rose from 602.00 at year-end), the 2029 convertible notes and a $500 million asset-backed issue from July 2026. Does not include $500 million issued October 15, 2026."
    },
-   "COIN": {
+   "SOFI": {
     "groups": {
-     "next": 1273.013,
-     "y23": 1000.0,
-     "y45": 2765.0,
-     "later": 2237.457
+     "through2027": 428.022,
+     "y2829": 1348.5,
+     "later": 0.0
     },
-    "total": 7275.469999999999,
-    "first_year": 2026,
+    "total": 1776.522,
+    "as_of": "2026-09-30",
     "items": [
      {
       "bucket": "2026",
-      "instrument": "2026 Convertible Notes due June 1, 2026",
-      "value": 1273.013,
-      "evidence": "2026 Convertible Notes due June 1, 2026 0.98 % $ 1,273,013",
-      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
-      "accession": "0001679788-26-000015",
-      "form": "10-K"
+      "instrument": "Maturity table: remainder of 2026 (2026 converts)",
+      "value": 428.022,
+      "group": "through2027",
+      "evidence": "Remainder of 2026 $ 428,022 2027 \u2014 2028 486,000 2029 862,500 2030 \u2014 Thereafter \u2014 Total $ 1,776,522",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+      "accession": "0001818874-26-000070",
+      "form": "10-Q"
      },
      {
       "bucket": "2028",
+      "instrument": "Maturity table: 2028 (revolver)",
+      "value": 486.0,
+      "group": "y2829",
+      "evidence": "Remainder of 2026 $ 428,022 2027 \u2014 2028 486,000 2029 862,500 2030 \u2014 Thereafter \u2014 Total $ 1,776,522",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+      "accession": "0001818874-26-000070",
+      "form": "10-Q"
+     },
+     {
+      "bucket": "2029",
+      "instrument": "Maturity table: 2029 (2029 converts)",
+      "value": 862.5,
+      "group": "y2829",
+      "evidence": "Remainder of 2026 $ 428,022 2027 \u2014 2028 486,000 2029 862,500 2030 \u2014 Thereafter \u2014 Total $ 1,776,522",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+      "accession": "0001818874-26-000070",
+      "form": "10-Q"
+     }
+    ],
+    "note": "The 10-Q maturity table: revolver and convertible notes. The 2026 convertible notes were paid in cash on October 15, 2026, after this date. Leaves out about $2,097 million of warehouse and securitization debt that the table does not schedule, and deposits."
+   },
+   "AFRM": {
+    "groups": {
+     "through2027": 221.321,
+     "y2829": 1403.1660000000002,
+     "later": 8695.574
+    },
+    "total": 10320.061000000002,
+    "as_of": "2026-09-30",
+    "items": [
+     {
+      "bucket": "2027",
+      "instrument": "Aggregate maturities, fiscal 2027 (equals 2026 Notes)",
+      "value": 221.321,
+      "group": "through2027",
+      "evidence": "2027 $ 221,321 2028 591,298 2029 811,868 2030 1,361,972 2031 181,014 Thereafter 7,152,588 Total $ 10,320,061",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+      "accession": "0001628280-26-071153",
+      "form": "10-Q"
+     },
+     {
+      "bucket": "2028",
+      "instrument": "Aggregate maturities, fiscal 2028",
+      "value": 591.298,
+      "group": "y2829",
+      "evidence": "2027 $ 221,321 2028 591,298 2029 811,868 2030 1,361,972 2031 181,014 Thereafter 7,152,588 Total $ 10,320,061",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+      "accession": "0001628280-26-071153",
+      "form": "10-Q"
+     },
+     {
+      "bucket": "2029",
+      "instrument": "Aggregate maturities, fiscal 2029",
+      "value": 811.868,
+      "group": "y2829",
+      "evidence": "2027 $ 221,321 2028 591,298 2029 811,868 2030 1,361,972 2031 181,014 Thereafter 7,152,588 Total $ 10,320,061",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+      "accession": "0001628280-26-071153",
+      "form": "10-Q"
+     },
+     {
+      "bucket": "2030",
+      "instrument": "Aggregate maturities, fiscal 2030 (includes 2029 Notes 920,000)",
+      "value": 1361.972,
+      "group": "later",
+      "evidence": "2027 $ 221,321 2028 591,298 2029 811,868 2030 1,361,972 2031 181,014 Thereafter 7,152,588 Total $ 10,320,061",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+      "accession": "0001628280-26-071153",
+      "form": "10-Q"
+     },
+     {
+      "bucket": "2031",
+      "instrument": "Aggregate maturities, fiscal 2031",
+      "value": 181.014,
+      "group": "later",
+      "evidence": "2027 $ 221,321 2028 591,298 2029 811,868 2030 1,361,972 2031 181,014 Thereafter 7,152,588 Total $ 10,320,061",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+      "accession": "0001628280-26-071153",
+      "form": "10-Q"
+     },
+     {
+      "bucket": "thereafter",
+      "instrument": "Aggregate maturities, thereafter",
+      "value": 7152.588,
+      "group": "later",
+      "evidence": "2027 $ 221,321 2028 591,298 2029 811,868 2030 1,361,972 2031 181,014 Thereafter 7,152,588 Total $ 10,320,061",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+      "accession": "0001628280-26-071153",
+      "form": "10-Q"
+     }
+    ],
+    "note": "Fiscal years ending June, so \u201cthrough 2027\u201d is through June 2027 and \u201c2028\u20132029\u201d is July 2027 to June 2029. Funding debt and securitizations are shown at final contractual dates; loan repayments may retire them sooner."
+   },
+   "COIN": {
+    "groups": {
+     "through2027": 0.0,
+     "y2829": 2500.0,
+     "later": 3502.457
+    },
+    "total": 6002.457,
+    "as_of": "2026-09-30 (year split from 10-K)",
+    "items": [
+     {
+      "bucket": "2028 (from the 10-K)",
       "instrument": "2028 Senior Notes due October 1, 2028",
       "value": 1000.0,
+      "group": "y2829",
       "evidence": "2028 Senior Notes due October 1, 2028 3.57 % 1,000,000",
       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
       "accession": "0001679788-26-000015",
       "form": "10-K"
      },
      {
-      "bucket": "2029",
+      "bucket": "2029 (from the 10-K)",
       "instrument": "2029 Convertible Notes due October 1, 2029",
       "value": 1500.0,
+      "group": "y2829",
       "evidence": "2029 Convertible Notes due October 1, 2029 0.35 % 1,500,000",
       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
       "accession": "0001679788-26-000015",
       "form": "10-K"
      },
      {
-      "bucket": "2030",
+      "bucket": "2030 (from the 10-K)",
       "instrument": "2030 Convertible Notes due April 1, 2030",
       "value": 1265.0,
+      "group": "later",
       "evidence": "2030 Convertible Notes due April 1, 2030 0.55 % 1,265,000",
       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
       "accession": "0001679788-26-000015",
       "form": "10-K"
      },
      {
-      "bucket": "thereafter",
+      "bucket": "thereafter (from the 10-K)",
       "instrument": "2031 Senior Notes due October 1, 2031",
       "value": 737.457,
+      "group": "later",
       "evidence": "2031 Senior Notes due October 1, 2031 3.77 % 737,457",
       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
       "accession": "0001679788-26-000015",
       "form": "10-K"
      },
      {
-      "bucket": "thereafter",
+      "bucket": "thereafter (from the 10-K)",
       "instrument": "2032 Convertible Notes due October 1, 2032",
       "value": 1500.0,
+      "group": "later",
       "evidence": "2032 Convertible Notes due October 1, 2032 0.20 % 1,500,000",
       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
       "accession": "0001679788-26-000015",
       "form": "10-K"
      }
     ],
-    "note": "Senior and convertible notes. Excludes $452.1 million of short-term crypto and stablecoin borrowing with no stated schedule."
+    "note": "No year-by-year table in the 10-Q. The 10-Q says $6.0 billion of notes mature 2028 to 2032; the split by year is from the 10-K with the repaid 2026 notes removed (it adds to 6,002.46). Excludes short-term crypto and stablecoin borrowing of 748.78."
    },
    "UPST": {
     "groups": {
-     "next": 66.544,
-     "y23": 97.33200000000001,
-     "y45": 931.25,
-     "later": 765.648
+     "through2027": 0.0,
+     "y2829": 758.854,
+     "later": 1295.31
     },
-    "total": 1860.7740000000001,
-    "first_year": 2026,
+    "total": 2054.1639999999998,
+    "as_of": "2026-09-30",
     "items": [
      {
-      "bucket": "2026",
-      "instrument": "All borrowings (aggregate maturities)",
-      "value": 66.544,
-      "evidence": "The following table summarizes the aggregate amount of maturities of all borrowings: December 31, 2025 2026 $ 66,544",
-      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/upst-20251231.htm",
-      "accession": "0001647639-26-000027",
-      "form": "10-K"
-     },
-     {
       "bucket": "2028",
-      "instrument": "All borrowings (aggregate maturities)",
-      "value": 97.33200000000001,
-      "evidence": "The following table summarizes the aggregate amount of maturities of all borrowings: December 31, 2025 2026 $ 66,544 2027 \u2014 2028 97,332",
-      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/upst-20251231.htm",
-      "accession": "0001647639-26-000027",
-      "form": "10-K"
+      "instrument": "2028 maturities (Upstart Small Dollar Loan Trust warehouse)",
+      "value": 74.307,
+      "group": "y2829",
+      "evidence": "Remaining 2026 $ \u2014 2027 \u2014 2028 74,307 2029 684,547",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000084/upst-20260930.htm",
+      "accession": "0001647639-26-000084",
+      "form": "10-Q"
      },
      {
       "bucket": "2029",
-      "instrument": "All borrowings (aggregate maturities)",
-      "value": 431.25,
-      "evidence": "The following table summarizes the aggregate amount of maturities of all borrowings: December 31, 2025 2026 $ 66,544 2027 \u2014 2028 97,332 2029 431,250",
-      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/upst-20251231.htm",
-      "accession": "0001647639-26-000027",
-      "form": "10-K"
+      "instrument": "2029 maturities (2029 Notes 431.25 + Upstart Loan Trust warehouse 253.297)",
+      "value": 684.547,
+      "group": "y2829",
+      "evidence": "2028 74,307 2029 684,547 2030 500,000 Thereafter 795,310 Tot",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000084/upst-20260930.htm",
+      "accession": "0001647639-26-000084",
+      "form": "10-Q"
      },
      {
       "bucket": "2030",
-      "instrument": "All borrowings (aggregate maturities)",
+      "instrument": "2030 maturities (2030 Notes)",
       "value": 500.0,
-      "evidence": "The following table summarizes the aggregate amount of maturities of all borrowings: December 31, 2025 2026 $ 66,544 2027 \u2014 2028 97,332 2029 431,250 2030 500,000",
-      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/upst-20251231.htm",
-      "accession": "0001647639-26-000027",
-      "form": "10-K"
+      "group": "later",
+      "evidence": "2029 684,547 2030 500,000 Thereafter 795,310 Total $ 2,054,1",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000084/upst-20260930.htm",
+      "accession": "0001647639-26-000084",
+      "form": "10-Q"
      },
      {
       "bucket": "thereafter",
-      "instrument": "All borrowings (aggregate maturities)",
-      "value": 765.648,
-      "evidence": "The following table summarizes the aggregate amount of maturities of all borrowings: December 31, 2025 2026 $ 66,544 2027 \u2014 2028 97,332 2029 431,250 2030 500,000 Thereafter 765,648",
-      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/upst-20251231.htm",
-      "accession": "0001647639-26-000027",
-      "form": "10-K"
+      "instrument": "Thereafter (2032 Notes 690.0 + risk retention facility 105.31)",
+      "value": 795.31,
+      "group": "later",
+      "evidence": "2030 500,000 Thereafter 795,310 Total $ 2,054,164",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000084/upst-20260930.htm",
+      "accession": "0001647639-26-000084",
+      "form": "10-Q"
      }
     ],
-    "note": "All borrowings on the balance sheet."
+    "note": "All borrowings on the balance sheet. The 10-Q shows nothing due through 2027. A $200 million revolver signed October 16, 2026 is not included."
    },
    "XYZ": {
     "groups": {
-     "next": 2041.942,
-     "y23": 1472.941,
-     "y45": 1200.0,
-     "later": 4000.0
+     "through2027": 1090.039,
+     "y2829": 1028.501,
+     "later": 5200.0
     },
-    "total": 8714.883,
-    "first_year": 2026,
+    "total": 7318.54,
+    "as_of": "2026-09-30",
     "items": [
      {
-      "bucket": "2026",
-      "instrument": "Warehouse Facilities",
-      "value": 466.942,
-      "evidence": "The table below summarizes the future scheduled principal payments of amounts drawn on the Company's Warehouse Facilities (in thousands): December 31, 2025 2026 (i) $ 466,942 2027 597,941 2028 300,000 Total $ 1,364,883",
-      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
-      "accession": "0001628280-26-012254",
-      "form": "10-K"
-     },
-     {
       "bucket": "2027",
-      "instrument": "Warehouse Facilities",
-      "value": 597.941,
-      "evidence": "The table below summarizes the future scheduled principal payments of amounts drawn on the Company's Warehouse Facilities (in thousands): December 31, 2025 2026 (i) $ 466,942 2027 597,941 2028 300,000 Total $ 1,364,883",
-      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
-      "accession": "0001628280-26-012254",
-      "form": "10-K"
-     },
-     {
-      "bucket": "2028",
-      "instrument": "Warehouse Facilities",
-      "value": 300.0,
-      "evidence": "The table below summarizes the future scheduled principal payments of amounts drawn on the Company's Warehouse Facilities (in thousands): December 31, 2025 2026 (i) $ 466,942 2027 597,941 2028 300,000 Total $ 1,364,883",
-      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
-      "accession": "0001628280-26-012254",
-      "form": "10-K"
-     },
-     {
-      "bucket": "2026",
-      "instrument": "2026 Senior Notes",
-      "value": 1000.0,
-      "evidence": "December 31, 2025 Principal Outstanding Unamortized Debt Issuance Costs Net Carrying Value 2026 Senior Notes (i) $ 1,000,000",
-      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
-      "accession": "0001628280-26-012254",
-      "form": "10-K"
-     },
-     {
-      "bucket": "2026",
-      "instrument": "2026 Convertible Notes",
+      "instrument": "0.25% 2027 Convertible Notes",
       "value": 575.0,
-      "evidence": "December 31, 2025 Principal Outstanding Unamortized Debt Issuance Costs Net Carrying Value 2026 Senior Notes (i) $ 1,000,000 $ ( 1,173 ) $ 998,827 2030 Senior Notes 1,200,000 ( 14,467 ) 1,185,533 2031 Senior Notes 1,000,000 ( 7,628 ) 992,372 2032 Senior Notes 2,000,000 ( 22,266 ) 1,977,734 2033 Senior Notes 1,000,000 ( 12,419 ) 987,581 2026 Convertible Notes (i) 575,000",
-      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
-      "accession": "0001628280-26-012254",
-      "form": "10-K"
-     },
-     {
-      "bucket": "2027",
-      "instrument": "2027 Convertible Notes",
-      "value": 575.0,
-      "evidence": "December 31, 2025 Principal Outstanding Unamortized Debt Issuance Costs Net Carrying Value 2026 Senior Notes (i) $ 1,000,000 $ ( 1,173 ) $ 998,827 2030 Senior Notes 1,200,000 ( 14,467 ) 1,185,533 2031 Senior Notes 1,000,000 ( 7,628 ) 992,372 2032 Senior Notes 2,000,000 ( 22,266 ) 1,977,734 2033 Senior Notes 1,000,000 ( 12,419 ) 987,581 2026 Convertible Notes (i) 575,000 ( 568 ) 574,432 2027 Convertible Notes 575,000",
-      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
-      "accession": "0001628280-26-012254",
-      "form": "10-K"
+      "group": "through2027",
+      "evidence": "2027 Convertible Notes 575,000 ( 1,460 ) 573,540",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+      "accession": "0001628280-26-069524",
+      "form": "10-Q"
      },
      {
       "bucket": "2030",
-      "instrument": "2030 Senior Notes",
+      "instrument": "5.625% 2030 Senior Notes",
       "value": 1200.0,
-      "evidence": "December 31, 2025 Principal Outstanding Unamortized Debt Issuance Costs Net Carrying Value 2026 Senior Notes (i) $ 1,000,000 $ ( 1,173 ) $ 998,827 2030 Senior Notes 1,200,000",
-      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
-      "accession": "0001628280-26-012254",
-      "form": "10-K"
+      "group": "later",
+      "evidence": "2030 Senior Notes $ 1,200,000 $ ( 12,381 ) $ 1,187,619",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+      "accession": "0001628280-26-069524",
+      "form": "10-Q"
      },
      {
-      "bucket": "thereafter",
-      "instrument": "2031 Senior Notes",
+      "bucket": "2031",
+      "instrument": "3.50% 2031 Senior Notes",
       "value": 1000.0,
-      "evidence": "December 31, 2025 Principal Outstanding Unamortized Debt Issuance Costs Net Carrying Value 2026 Senior Notes (i) $ 1,000,000 $ ( 1,173 ) $ 998,827 2030 Senior Notes 1,200,000 ( 14,467 ) 1,185,533 2031 Senior Notes 1,000,000",
-      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
-      "accession": "0001628280-26-012254",
-      "form": "10-K"
+      "group": "later",
+      "evidence": "2031 Senior Notes 1,000,000 ( 6,579 ) 993,421",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+      "accession": "0001628280-26-069524",
+      "form": "10-Q"
      },
      {
-      "bucket": "thereafter",
-      "instrument": "2032 Senior Notes",
+      "bucket": "2032",
+      "instrument": "6.50% 2032 Senior Notes",
       "value": 2000.0,
-      "evidence": "December 31, 2025 Principal Outstanding Unamortized Debt Issuance Costs Net Carrying Value 2026 Senior Notes (i) $ 1,000,000 $ ( 1,173 ) $ 998,827 2030 Senior Notes 1,200,000 ( 14,467 ) 1,185,533 2031 Senior Notes 1,000,000 ( 7,628 ) 992,372 2032 Senior Notes 2,000,000",
-      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
-      "accession": "0001628280-26-012254",
-      "form": "10-K"
+      "group": "later",
+      "evidence": "2032 Senior Notes 2,000,000 ( 20,113 ) 1,979,887",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+      "accession": "0001628280-26-069524",
+      "form": "10-Q"
      },
      {
-      "bucket": "thereafter",
-      "instrument": "2033 Senior Notes",
+      "bucket": "2031",
+      "instrument": "3.50% 2031 Senior Notes",
       "value": 1000.0,
-      "evidence": "December 31, 2025 Principal Outstanding Unamortized Debt Issuance Costs Net Carrying Value 2026 Senior Notes (i) $ 1,000,000 $ ( 1,173 ) $ 998,827 2030 Senior Notes 1,200,000 ( 14,467 ) 1,185,533 2031 Senior Notes 1,000,000 ( 7,628 ) 992,372 2032 Senior Notes 2,000,000 ( 22,266 ) 1,977,734 2033 Senior Notes 1,000,000",
-      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
-      "accession": "0001628280-26-012254",
-      "form": "10-K"
+      "group": "later",
+      "evidence": "2031 Senior Notes 1,000,000 ( 6,579 ) 993,421",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+      "accession": "0001628280-26-069524",
+      "form": "10-Q"
+     },
+     {
+      "bucket": "2027",
+      "instrument": "Warehouse Facilities by final maturity date",
+      "value": 515.039,
+      "group": "through2027",
+      "evidence": "2027 (i) $ 515,039 2028 549,437 2029 479,064 Total $ 1,543,540",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+      "accession": "0001628280-26-069524",
+      "form": "10-Q"
+     },
+     {
+      "bucket": "2028",
+      "instrument": "Warehouse Facilities by final maturity date",
+      "value": 549.437,
+      "group": "y2829",
+      "evidence": "2027 (i) $ 515,039 2028 549,437 2029 479,064 Total $ 1,543,540",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+      "accession": "0001628280-26-069524",
+      "form": "10-Q"
+     },
+     {
+      "bucket": "2029",
+      "instrument": "Warehouse Facilities by final maturity date",
+      "value": 479.064,
+      "group": "y2829",
+      "evidence": "2027 (i) $ 515,039 2028 549,437 2029 479,064 Total $ 1,543,540",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+      "accession": "0001628280-26-069524",
+      "form": "10-Q"
      }
     ],
-    "note": "Warehouse facilities plus senior and convertible notes."
+    "note": "Warehouse facilities plus senior and convertible notes. Excludes $2,870 million of notes priced December 1, 2026, after this date, which may fund repayment."
    },
    "PYPL": {
     "groups": {
-     "next": 1597.0,
-     "y23": 2212.0,
-     "y45": 2500.0,
-     "later": 5350.0
+     "through2027": 2533.0,
+     "y2829": 3309.0,
+     "later": 7711.0
     },
-    "total": 11659.0,
-    "first_year": 2026,
+    "total": 13553.0,
+    "as_of": "2026-09-30",
     "items": [
      {
       "bucket": "2026",
-      "instrument": "Long-term debt (term notes incl. current portion, plus Paidy credit agreement) - future principal payments",
-      "value": 1397.0,
-      "evidence": "FUTURE PRINCIPAL PAYMENTS As of December 31, 2025, the future principal payments associated with our long-term debt were as follows (in millions): 2026 $ 1,397 2027 1,075 2028 1,137 2029 1,500 2030 1,000 Thereafter 5,350 Total $ 11,459",
-      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
-      "accession": "0001633917-26-000024",
-      "form": "10-K"
+      "instrument": "Maturity table: future principal payments of long-term debt incl. current portion (excludes commercial paper)",
+      "value": 1250.0,
+      "group": "through2027",
+      "evidence": "Remaining 2026 $ 1,250 2027 1,083 2028 1,797 2029 1,512 2030 1,011 Thereafter 6,700 Total $ 13,353",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm",
+      "accession": "0001633917-26-000088",
+      "form": "10-Q"
      },
      {
       "bucket": "2027",
-      "instrument": "Long-term debt (term notes incl. current portion, plus Paidy credit agreement) - future principal payments",
-      "value": 1075.0,
-      "evidence": "FUTURE PRINCIPAL PAYMENTS As of December 31, 2025, the future principal payments associated with our long-term debt were as follows (in millions): 2026 $ 1,397 2027 1,075 2028 1,137 2029 1,500 2030 1,000 Thereafter 5,350 Total $ 11,459",
-      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
-      "accession": "0001633917-26-000024",
-      "form": "10-K"
+      "instrument": "Maturity table: future principal payments of long-term debt incl. current portion (excludes commercial paper)",
+      "value": 1083.0,
+      "group": "through2027",
+      "evidence": "Remaining 2026 $ 1,250 2027 1,083 2028 1,797 2029 1,512 2030 1,011 Thereafter 6,700 Total $ 13,353",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm",
+      "accession": "0001633917-26-000088",
+      "form": "10-Q"
      },
      {
       "bucket": "2028",
-      "instrument": "Long-term debt (term notes incl. current portion, plus Paidy credit agreement) - future principal payments",
-      "value": 1137.0,
-      "evidence": "FUTURE PRINCIPAL PAYMENTS As of December 31, 2025, the future principal payments associated with our long-term debt were as follows (in millions): 2026 $ 1,397 2027 1,075 2028 1,137 2029 1,500 2030 1,000 Thereafter 5,350 Total $ 11,459",
-      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
-      "accession": "0001633917-26-000024",
-      "form": "10-K"
+      "instrument": "Maturity table: future principal payments of long-term debt incl. current portion (excludes commercial paper)",
+      "value": 1797.0,
+      "group": "y2829",
+      "evidence": "Remaining 2026 $ 1,250 2027 1,083 2028 1,797 2029 1,512 2030 1,011 Thereafter 6,700 Total $ 13,353",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm",
+      "accession": "0001633917-26-000088",
+      "form": "10-Q"
      },
      {
       "bucket": "2029",
-      "instrument": "Long-term debt (term notes incl. current portion, plus Paidy credit agreement) - future principal payments",
-      "value": 1500.0,
-      "evidence": "FUTURE PRINCIPAL PAYMENTS As of December 31, 2025, the future principal payments associated with our long-term debt were as follows (in millions): 2026 $ 1,397 2027 1,075 2028 1,137 2029 1,500 2030 1,000 Thereafter 5,350 Total $ 11,459",
-      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
-      "accession": "0001633917-26-000024",
-      "form": "10-K"
+      "instrument": "Maturity table: future principal payments of long-term debt incl. current portion (excludes commercial paper)",
+      "value": 1512.0,
+      "group": "y2829",
+      "evidence": "Remaining 2026 $ 1,250 2027 1,083 2028 1,797 2029 1,512 2030 1,011 Thereafter 6,700 Total $ 13,353",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm",
+      "accession": "0001633917-26-000088",
+      "form": "10-Q"
      },
      {
       "bucket": "2030",
-      "instrument": "Long-term debt (term notes incl. current portion, plus Paidy credit agreement) - future principal payments",
-      "value": 1000.0,
-      "evidence": "FUTURE PRINCIPAL PAYMENTS As of December 31, 2025, the future principal payments associated with our long-term debt were as follows (in millions): 2026 $ 1,397 2027 1,075 2028 1,137 2029 1,500 2030 1,000 Thereafter 5,350 Total $ 11,459",
-      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
-      "accession": "0001633917-26-000024",
-      "form": "10-K"
+      "instrument": "Maturity table: future principal payments of long-term debt incl. current portion (excludes commercial paper)",
+      "value": 1011.0,
+      "group": "later",
+      "evidence": "Remaining 2026 $ 1,250 2027 1,083 2028 1,797 2029 1,512 2030 1,011 Thereafter 6,700 Total $ 13,353",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm",
+      "accession": "0001633917-26-000088",
+      "form": "10-Q"
      },
      {
       "bucket": "thereafter",
-      "instrument": "Long-term debt (term notes incl. current portion, plus Paidy credit agreement) - future principal payments",
-      "value": 5350.0,
-      "evidence": "FUTURE PRINCIPAL PAYMENTS As of December 31, 2025, the future principal payments associated with our long-term debt were as follows (in millions): 2026 $ 1,397 2027 1,075 2028 1,137 2029 1,500 2030 1,000 Thereafter 5,350 Total $ 11,459",
-      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
-      "accession": "0001633917-26-000024",
-      "form": "10-K"
+      "instrument": "Maturity table: future principal payments of long-term debt incl. current portion (excludes commercial paper)",
+      "value": 6700.0,
+      "group": "later",
+      "evidence": "Remaining 2026 $ 1,250 2027 1,083 2028 1,797 2029 1,512 2030 1,011 Thereafter 6,700 Total $ 13,353",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm",
+      "accession": "0001633917-26-000088",
+      "form": "10-Q"
      },
      {
-      "bucket": "2026",
-      "instrument": "Commercial Paper Notes (not in the long-term debt schedule)",
+      "bucket": "2026\u20132027",
+      "instrument": "Commercial paper (in short-term debt)",
       "value": 200.0,
-      "evidence": "There were $ 200 million outstanding in Commercial Paper Notes as of December 31, 2025, which was recorded in accrued expenses and other current liabilities on our consolidated balance sheet.",
-      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
-      "accession": "0001633917-26-000024",
-      "form": "10-K"
+      "group": "through2027",
+      "evidence": "There was $ 200 million outstanding in commercial paper notes as of both September 30, 2026 and December 31, 2025, which was recorded in short-term debt on our condensed consolidated balance sheets",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm",
+      "accession": "0001633917-26-000088",
+      "form": "10-Q"
      }
     ],
-    "note": "Term debt and Paidy, plus $200 million of commercial paper placed in 2026. The Q3 2026 report restates year-end short-term debt as $1,596 million, which is $200 million more than the $1,396 million of current term debt; treating that as the commercial paper is my inference. Excludes $2,000 million of notes issued in May 2026."
+    "note": "The 10-Q maturity table plus $200 million of commercial paper, which the filing says sits in short-term debt. The table includes a 46 line with no printed year split, shown here under the table\u2019s own buckets. Total is the table plus commercial paper."
    }
   },
+  "repayments": [
+   {
+    "company": "HOOD",
+    "instrument": "Credit Card Funding Trust revolving borrowings (principal and interest)",
+    "due": "Revolving (2026 in the 10-K)",
+    "amount": 839.0,
+    "status": "Revolving, not repaid",
+    "detail": "Outstanding balance of principal and interest rose from 602 at December 31, 2025 to 839. It borrows and repays on a rolling basis.",
+    "evidence": "the outstanding balance of borrowing principal and interest was $ 602 million and $ 839 million",
+    "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+    "accession": "0001783879-26-000167",
+    "form": "10-Q"
+   },
+   {
+    "company": "SOFI",
+    "instrument": "Convertible senior notes due 2026 (subsequent event, after 2026-09-30)",
+    "due": "October 15, 2026",
+    "amount": 428.022,
+    "status": "Due after the quarter: paid in cash",
+    "detail": "Still outstanding at September 30, 2026. The 10-Q says it matured October 15, 2026 and was settled entirely in cash.",
+    "evidence": "settled the $ 428.0 million aggregate principal amount outstanding at maturity entirely in cash",
+    "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+    "accession": "0001818874-26-000070",
+    "form": "10-Q"
+   },
+   {
+    "company": "AFRM",
+    "instrument": "0.00% convertible senior notes due 2026 (2026 Notes), due 2026-11-15",
+    "due": "November 15, 2026",
+    "amount": 221.321,
+    "status": "Outstanding; due after filing",
+    "detail": "Due November 15, 2026. The 10-Q was signed November 5, so how it was settled is not in the filings reviewed.",
+    "evidence": "Unsecured debt Convertible senior notes: 2026 Notes \u2014 \u2014 2027 \u2014 221,321 221,255",
+    "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+    "accession": "0001628280-26-071153",
+    "form": "10-Q"
+   },
+   {
+    "company": "COIN",
+    "instrument": "0.5% Convertible Senior Notes due 2026 (2026 Convertible Notes)",
+    "due": "June 1, 2026",
+    "amount": 1273.013,
+    "status": "Repaid",
+    "detail": "Paid at maturity on June 1, 2026. The cash flow statement shows repayment of long-term debt of 1,273.013. The 10-Q does not say whether any was settled in shares.",
+    "evidence": "Repayment of long-term debt ( 1,273,013 ) \u2014 Repurchase of common stock",
+    "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm",
+    "accession": "0001679788-26-000122",
+    "form": "10-Q"
+   },
+   {
+    "company": "UPST",
+    "instrument": "0.25% convertible senior notes due 2026 (10-K schedule 2026: 66.544)",
+    "due": "August 15, 2026",
+    "amount": 66.5,
+    "status": "Repaid in cash",
+    "detail": "Paid at maturity in August 2026 (10-Q: $66.5 million plus interest).",
+    "evidence": "The Company repaid the remaining $ 66.5 million aggregate principal amount and all accrued and unpaid interest",
+    "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000084/upst-20260930.htm",
+    "accession": "0001647639-26-000084",
+    "form": "10-Q"
+   },
+   {
+    "company": "XYZ",
+    "instrument": "2.75% 2026 Senior Notes",
+    "due": "June 1, 2026",
+    "amount": 1000.0,
+    "status": "Repaid in cash",
+    "detail": "Paid at maturity on June 1, 2026.",
+    "evidence": "The Company paid $ 1.0 billion in cash to settle the outstanding principal balance of the 2026 Senior Notes, plus accrued and unpaid interest, on June 1, 2026.",
+    "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+    "accession": "0001628280-26-069524",
+    "form": "10-Q"
+   },
+   {
+    "company": "XYZ",
+    "instrument": "0% 2026 Convertible Notes",
+    "due": "May 1, 2026",
+    "amount": 575.0,
+    "status": "Repaid in cash",
+    "detail": "Paid on May 1, 2026. No conversion to shares.",
+    "evidence": "The Company paid $ 575.0 million in cash to settle the outstanding principal balance of the 2026 Convertible Notes on May 1, 2026.",
+    "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+    "accession": "0001628280-26-069524",
+    "form": "10-Q"
+   },
+   {
+    "company": "XYZ",
+    "instrument": "Warehouse funding facilities (10-K 2026 bucket, 466.942)",
+    "due": "2026 (various)",
+    "amount": 466.942,
+    "status": "Not stated",
+    "detail": "The 10-Q table starts at 2027, so repayment is only implied by the amount no longer being in the table. Warehouse lines also roll.",
+    "evidence": "Warehouse funding facilities, current 447,437 466,942 Total current liabilities",
+    "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+    "accession": "0001628280-26-069524",
+    "form": "10-Q"
+   },
+   {
+    "company": "PYPL",
+    "instrument": "2.650% notes due 10/1/2026",
+    "due": "October 1, 2026",
+    "amount": 1250.0,
+    "status": "Outstanding; due the day after",
+    "detail": "Due October 1, 2026, one day after the quarter ended. The 10-Q does not say what was done.",
+    "evidence": "Fixed-rate 2.650 % notes 10/1/2026 2.78 % $ 1,250 $ 1,250",
+    "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm",
+    "accession": "0001633917-26-000088",
+    "form": "10-Q"
+   },
+   {
+    "company": "PYPL",
+    "instrument": "JPY 23bn 0.972% notes due 6/9/2026 (USD equiv; 147 at 2025-12-31)",
+    "due": "June 9, 2026",
+    "amount": 147.0,
+    "status": "Not stated",
+    "detail": "Due June 9, 2026. The line shows a dash at September 30, 2026, but the 10-Q never says it was repaid.",
+    "evidence": "\u00a5 23 billion fixed-rate 0.972 % notes 6/9/2026 1.06 % \u2014 147",
+    "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm",
+    "accession": "0001633917-26-000088",
+    "form": "10-Q"
+   },
+   {
+    "company": "PYPL",
+    "instrument": "Commercial paper notes (in short-term debt)",
+    "due": "Within 397 days",
+    "amount": 200.0,
+    "status": "Outstanding",
+    "detail": "Commercial paper stays in short-term debt: 200 at both December 31, 2025 and September 30, 2026.",
+    "evidence": "There was $ 200 million outstanding in commercial paper notes as of both September 30, 2026 and December 31, 2025, which was recorded in short-term debt on our condensed consolidated balance sheets",
+    "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm",
+    "accession": "0001633917-26-000088",
+    "form": "10-Q"
+   }
+  ],
   "liquidity": {
    "HOOD": {
-    "liquid": 4413.0,
+    "liquid": 5993.0,
     "unsecured": 1125.0,
-    "other": 2650.0,
-    "due_next": 602.0,
-    "coverage": 9.199335548172758,
-    "math": "(4,261.00 + 152.00 + 1,125.00) \u00f7 602.00 = 9.2x",
+    "other": 3325.0,
+    "due_next": 839.0,
+    "coverage": 8.483909415971395,
+    "math": "(5,829.00 + 164.00 + 1,125.00) \u00f7 839.00 = 8.5x",
     "liquid_items": [
      {
-      "label": "Cash and cash equivalents (balance sheet, December 31, 2025)",
-      "value": 4261.0,
-      "evidence": "December 31, (in millions, except share and per share data) 2024 2025 Assets Current assets: Cash and cash equivalents $ 4,332 $ 4,261",
-      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/hood-20251231.htm",
-      "accession": "0001783879-26-000023",
-      "form": "10-K"
+      "label": "Cash and cash equivalents, 2026-09-30 (balance sheet; Dec 31 2025 was 4,261)",
+      "value": 5829.0,
+      "evidence": "Cash and cash equivalents $ 4,261 $ 5,829 Cas",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+      "accession": "0001783879-26-000167",
+      "form": "10-Q"
      },
      {
-      "label": "Stablecoin (listed by the company under Liquid Assets)",
-      "value": 152.0,
-      "evidence": "Liquid Assets As of December 31, 2025, we had cash and cash equivalents of $4.3 billion and stablecoin of $152 million.",
-      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/hood-20251231.htm",
-      "accession": "0001783879-26-000023",
-      "form": "10-K"
+      "label": "Stablecoin, 2026-09-30 (10-K: 152)",
+      "value": 164.0,
+      "evidence": "we had cash and cash equivalents of $5.83 billion and stablecoin of $164 million",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+      "accession": "0001783879-26-000167",
+      "form": "10-Q"
      }
     ],
     "unsecured_items": [
      {
-      "label": "RHM revolving credit agreement (parent unsecured revolver), commitment after June 2025 accordion; matures March 2028",
+      "label": "RHM March 2026 Credit Agreement, total commitment (no borrowings outstanding)",
       "value": 1125.0,
-      "evidence": "On June 12, 2025, we increased the commitment from $ 1 billion to $ 1.125 billion pursuant to the Accordion",
-      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/hood-20251231.htm",
-      "accession": "0001783879-26-000023",
-      "form": "10-K"
+      "evidence": "has a total commitment of $ 1.125 billion as of September 30, 2026, with a maturity date of March 21, 2028",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+      "accession": "0001783879-26-000167",
+      "form": "10-Q"
      }
     ],
     "other_items": [
      {
-      "label": "RHS 364-day senior secured revolving credit facility (March 2025)",
-      "value": 2650.0,
-      "evidence": "The RHS March 2025 Credit Agreement provides for a 364-day senior secured revolving credit facility with a total commitment of $ 2.65 billion.",
-      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/hood-20251231.htm",
-      "accession": "0001783879-26-000023",
-      "form": "10-K"
+      "label": "RHS March 2026 Credit Agreement (364-day senior secured), total commitment (no borrowings outstanding)",
+      "value": 3325.0,
+      "evidence": "with a total commitment of $ 3.325 billion as of September 30, 20",
+      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+      "accession": "0001783879-26-000167",
+      "form": "10-Q"
      }
     ],
-    "note": "Liquid assets include $152 million of stablecoin. The unused unsecured line is the parent revolver; the secured one belongs to the brokerage and was replaced by a $3,250 million facility in March 2026."
+    "note": "Liquid assets include $164 million of stablecoin. The secured line (3,325) belongs to the brokerage. The Credit Card Funding Trust has a 1,550 limit across six lines with 839 outstanding, but how much of that is usable is not stated, so it is not counted.",
+    "as_of": "2026-09-30"
    },
    "SOFI": {
-    "liquid": 7140.81,
+    "liquid": 7125.187,
     "unsecured": 50.0,
-    "other": 7566.435,
+    "other": 6159.587,
     "due_next": 428.022,
-    "coverage": 16.800094387671663,
-    "math": "(4,929.45 + 2,211.36 + 50.00) \u00f7 428.02 = 16.8x",
+    "coverage": 16.763593927414945,
+    "math": "(2,809.58 + 4,315.60 + 50.00) \u00f7 428.02 = 16.8x",
     "liquid_items": [
      {
-      "label": "Cash and cash equivalents (consolidated), December 31, 2025",
-      "value": 4929.452,
-      "evidence": "Assets Cash and cash equivalents $ 4,929,452 $ 2,538,293",
-      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
-      "accession": "0001818874-26-000013",
-      "form": "10-K"
+      "label": "Cash and cash equivalents (liquidity table)",
+      "value": 2809.582,
+      "evidence": "Cash and cash equivalents $ 2,809,582 n/a $ 2,809,582",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+      "accession": "0001818874-26-000070",
+      "form": "10-Q"
      },
      {
-      "label": "Investments in AFS debt securities counted in total liquidity reserves (excludes FHLB-pledged and securitization AFS), December 31, 2025",
-      "value": 2211.358,
-      "evidence": "The following table summarizes our total liquidity reserves: December 31, 2025 Amount Available Amount Borrowed / Utilized Remaining Available Capacity Cash and cash equivalents $ 4,929,452 n/a $ 4,929,452 Investments in AFS debt securities (1) 2,211,358 n/a 2,211,358",
-      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
-      "accession": "0001818874-26-000013",
-      "form": "10-K"
+      "label": "AFS debt securities excl. FHLB-pledged and securitization AFS (liquidity table; same basis as 10-K pick)",
+      "value": 4315.605,
+      "evidence": "Investments in AFS debt securities (1) 4,315,605 n/a 4,315,605",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+      "accession": "0001818874-26-000070",
+      "form": "10-Q"
      }
     ],
     "unsecured_items": [
      {
-      "label": "Other lines of credit: unsecured committed Federal funds line with a correspondent bank",
+      "label": "Correspondent bank fed funds line",
       "value": 50.0,
-      "evidence": "Also includes unsecured available borrowing capacity of $ 50.0 million with correspondent banks.",
-      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
-      "accession": "0001818874-26-000013",
-      "form": "10-K"
+      "evidence": "Other lines of credit (5) 50,000 \u2014 50,000",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+      "accession": "0001818874-26-000070",
+      "form": "10-Q"
      }
     ],
     "other_items": [
      {
-      "label": "Warehouse facilities (personal, student and risk retention), remaining available capacity",
-      "value": 7180.0,
-      "evidence": "The following table summarizes our total liquidity reserves: December 31, 2025 Amount Available Amount Borrowed / Utilized Remaining Available Capacity Cash and cash equivalents $ 4,929,452 n/a $ 4,929,452 Investments in AFS debt securities (1) 2,211,358 n/a 2,211,358 Warehouse facilities (2) 7,180,000 \u2014 7,180,000",
-      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
-      "accession": "0001818874-26-000013",
-      "form": "10-K"
+      "label": "Warehouse facilities remaining capacity",
+      "value": 5126.675,
+      "evidence": "Warehouse facilities (2) 7,180,000 2,053,325 5,126,675",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+      "accession": "0001818874-26-000070",
+      "form": "10-Q"
      },
      {
-      "label": "FHLB advances, remaining available capacity",
-      "value": 238.835,
-      "evidence": "The following table summarizes our total liquidity reserves: December 31, 2025 Amount Available Amount Borrowed / Utilized Remaining Available Capacity Cash and cash equivalents $ 4,929,452 n/a $ 4,929,452 Investments in AFS debt securities (1) 2,211,358 n/a 2,211,358 Warehouse facilities (2) 7,180,000 \u2014 7,180,000 Revolving credit facility (3) 645,000 497,400 147,600 FHLB advances (4) 285,535 46,700 238,835",
-      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
-      "accession": "0001818874-26-000013",
-      "form": "10-K"
+      "label": "FHLB advances remaining capacity",
+      "value": 884.483,
+      "evidence": "FHLB advances (4) 931,983 47,500 884,483",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+      "accession": "0001818874-26-000070",
+      "form": "10-Q"
      },
      {
-      "label": "Revolving credit facility, remaining available capacity",
-      "value": 147.6,
-      "evidence": "The following table summarizes our total liquidity reserves: December 31, 2025 Amount Available Amount Borrowed / Utilized Remaining Available Capacity Cash and cash equivalents $ 4,929,452 n/a $ 4,929,452 Investments in AFS debt securities (1) 2,211,358 n/a 2,211,358 Warehouse facilities (2) 7,180,000 \u2014 7,180,000 Revolving credit facility (3) 645,000 497,400 147,600",
-      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
-      "accession": "0001818874-26-000013",
-      "form": "10-K"
+      "label": "Revolving credit facility remaining capacity",
+      "value": 148.429,
+      "evidence": "Revolving credit facility (3) 645,000 496,571 148,429",
+      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+      "accession": "0001818874-26-000070",
+      "form": "10-Q"
      }
     ],
-    "note": "Does not count the risk that deposits leave. Warehouse and Federal Home Loan Bank capacity needs collateral; the filing does not say whether the $147.60 million of revolver capacity does."
+    "note": "Investments exclude securities pledged to the Federal Home Loan Bank and securitizations. Deposits can leave, which this does not model. Warehouse and Federal Home Loan Bank capacity needs collateral; the filing does not say whether the revolver does.",
+    "as_of": "2026-09-30"
    },
    "AFRM": {
-    "liquid": 2602.6800000000003,
+    "liquid": 3005.207,
     "unsecured": 675.0,
-    "other": 5300.0,
+    "other": 5900.0,
     "due_next": 221.321,
-    "coverage": 14.809620415595449,
-    "math": "(1,630.04 + 647.81 + 324.83 + 675.00) \u00f7 221.32 = 14.8x",
-    "liquid_items": [
-     {
-      "label": "Cash and cash equivalents (June 30, 2026)",
-      "value": 1630.038,
-      "evidence": "The following table summarizes our cash, cash equivalents and investments in debt securities (in thousands): June 30, 2026 June 30, 2025 Cash and cash equivalents (1) $ 1,630,038 $ 1,354,455 Investments in short-term debt securities (2) 647,811 652,491 Investments in long-term debt securities (2) 324,831 218,934 Cash, cash equivalent and investments in debt securities $ 2,602,680 $ 2,225,880",
-      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
-      "accession": "0001628280-26-059279",
-      "form": "10-K"
-     },
-     {
-      "label": "Investments in short-term debt securities (available for sale; counted by filing as liquidity)",
-      "value": 647.811,
-      "evidence": "The following table summarizes our cash, cash equivalents and investments in debt securities (in thousands): June 30, 2026 June 30, 2025 Cash and cash equivalents (1) $ 1,630,038 $ 1,354,455 Investments in short-term debt securities (2) 647,811 652,491 Investments in long-term debt securities (2) 324,831 218,934 Cash, cash equivalent and investments in debt securities $ 2,602,680 $ 2,225,880",
-      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
-      "accession": "0001628280-26-059279",
-      "form": "10-K"
-     },
-     {
-      "label": "Investments in long-term debt securities (available for sale; counted by filing as liquidity)",
-      "value": 324.831,
-      "evidence": "The following table summarizes our cash, cash equivalents and investments in debt securities (in thousands): June 30, 2026 June 30, 2025 Cash and cash equivalents (1) $ 1,630,038 $ 1,354,455 Investments in short-term debt securities (2) 647,811 652,491 Investments in long-term debt securities (2) 324,831 218,934 Cash, cash equivalent and investments in debt securities $ 2,602,680 $ 2,225,880",
-      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
-      "accession": "0001628280-26-059279",
-      "form": "10-K"
-     }
-    ],
-    "unsecured_items": [
-     {
-      "label": "Revolving credit facility (unsecured, matures June 18, 2029)",
-      "value": 675.0,
-      "evidence": "As of June 30, 2026, we had $2.6 billion in cash and cash equivalents and available for sale securities, $5.3 billion in available funding debt capacity, excluding our purchase commitments from third-party loan buyers, and $675.0 million in borrowing capacity available under our revolving credit facility.",
-      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
-      "accession": "0001628280-26-059279",
-      "form": "10-K"
-     }
-    ],
-    "other_items": [
-     {
-      "label": "Funding debt capacity (excludes purchase commitments from third-party loan buyers)",
-      "value": 5300.0,
-      "evidence": "As of June 30, 2026, we had $2.6 billion in cash and cash equivalents and available for sale securities, $5.3 billion in available funding debt capacity, excluding our purchase commitments from third-party loan buyers, and $675.0 million in borrowing capacity available under our revolving credit facility.",
-      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
-      "accession": "0001628280-26-059279",
-      "form": "10-K"
-     }
-    ],
-    "note": "The $5,300 million of funding-debt capacity needs loans as collateral."
-   },
-   "COIN": {
-    "liquid": 11595.217,
-    "unsecured": 0,
-    "other": 0,
-    "due_next": 1273.013,
-    "coverage": 9.108482788471132,
-    "math": "(11,285.45 + 309.76) \u00f7 1,273.01 = 9.1x",
-    "liquid_items": [
-     {
-      "label": "Cash and cash equivalents (corporate; includes payment stablecoins), December 31, 2025",
-      "value": 11285.452000000001,
-      "evidence": "Consolidated Balance Sheets (In thousands, except per share data) December 31, 2025 2024 Assets Current assets: Cash and cash equivalents $ 11,285,452",
-      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
-      "accession": "0001679788-26-000015",
-      "form": "10-K"
-     },
-     {
-      "label": "Marketable investments, December 31, 2025",
-      "value": 309.765,
-      "evidence": "Accounts receivable, net 307,119 265,251 Marketable investments 309,765",
-      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
-      "accession": "0001679788-26-000015",
-      "form": "10-K"
-     }
-    ],
-    "unsecured_items": [],
-    "other_items": [],
-    "note": "No unused credit line was found in the 10-K or recent 8-Ks. That is the result of a search, not a stated zero. Cash includes payment stablecoins."
-   },
-   "UPST": {
-    "liquid": 652.388,
-    "unsecured": 0,
-    "other": 0,
-    "due_next": 66.544,
-    "coverage": 9.803859100745372,
-    "math": "(652.39) \u00f7 66.54 = 9.8x",
-    "liquid_items": [
-     {
-      "label": "Cash and cash equivalents, December 31, 2025 (company-wide, unrestricted)",
-      "value": 652.388,
-      "evidence": "Consolidated Balance Sheets (In thousands, except share and per share data) December 31, December 31, 2024 2025 Assets Cash and cash equivalents $ 788,422 $ 652,388",
-      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/upst-20251231.htm",
-      "accession": "0001647639-26-000027",
-      "form": "10-K"
-     }
-    ],
-    "unsecured_items": [],
-    "other_items": [],
-    "note": "The filing prints warehouse capacity but not the unused amount. $160.06 million of this cash also counts toward possible losses under co-investment arrangements."
-   },
-   "XYZ": {
-    "liquid": 7270.756,
-    "unsecured": 775.0,
-    "other": 323.9,
-    "due_next": 2041.942,
-    "coverage": 3.940247078516432,
-    "math": "(6,564.09 + 517.78 + 188.89 + 775.00) \u00f7 2,041.94 = 3.9x",
+    "coverage": 16.628367845798635,
+    "math": "(2,072.40 + 659.95 + 272.86 + 675.00) \u00f7 221.32 = 16.6x",
     "liquid_items": [
      {
       "label": "Cash and cash equivalents",
-      "value": 6564.092000000001,
-      "evidence": "The following table summarizes our available liquidity (in thousands): December 31, 2025 December 31, 2024 Cash and cash equivalents $ 6,564,092 $ 8,075,247 Short-term restricted cash (i) 1,071,574 902,478 Long-term restricted cash 73,786 69,915 Investments in short-term debt securities 517,777 403,426 Investments in long-term debt securities 188,887 471,977 Revolving credit facility 775,000 775,000 Total liquidity $ 9,191,116",
-      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
-      "accession": "0001628280-26-012254",
-      "form": "10-K"
+      "value": 2072.399,
+      "evidence": "Cash and cash equivalents (1) $ 2,072,399 $ 1,630,038 Investments in short-term debt securities (2) 659,950 647,811 Investments in long-term debt securities (2) 272,858 324,831 Cash, cash equivalent and investments in debt securities $ 3,005,207",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+      "accession": "0001628280-26-071153",
+      "form": "10-Q"
      },
      {
       "label": "Investments in short-term debt securities",
-      "value": 517.777,
-      "evidence": "The following table summarizes our available liquidity (in thousands): December 31, 2025 December 31, 2024 Cash and cash equivalents $ 6,564,092 $ 8,075,247 Short-term restricted cash (i) 1,071,574 902,478 Long-term restricted cash 73,786 69,915 Investments in short-term debt securities 517,777 403,426 Investments in long-term debt securities 188,887 471,977 Revolving credit facility 775,000 775,000 Total liquidity $ 9,191,116",
-      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
-      "accession": "0001628280-26-012254",
-      "form": "10-K"
+      "value": 659.95,
+      "evidence": "Cash and cash equivalents (1) $ 2,072,399 $ 1,630,038 Investments in short-term debt securities (2) 659,950 647,811 Investments in long-term debt securities (2) 272,858 324,831 Cash, cash equivalent and investments in debt securities $ 3,005,207",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+      "accession": "0001628280-26-071153",
+      "form": "10-Q"
      },
      {
       "label": "Investments in long-term debt securities",
-      "value": 188.887,
-      "evidence": "The following table summarizes our available liquidity (in thousands): December 31, 2025 December 31, 2024 Cash and cash equivalents $ 6,564,092 $ 8,075,247 Short-term restricted cash (i) 1,071,574 902,478 Long-term restricted cash 73,786 69,915 Investments in short-term debt securities 517,777 403,426 Investments in long-term debt securities 188,887 471,977 Revolving credit facility 775,000 775,000 Total liquidity $ 9,191,116",
-      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
-      "accession": "0001628280-26-012254",
-      "form": "10-K"
+      "value": 272.858,
+      "evidence": "Cash and cash equivalents (1) $ 2,072,399 $ 1,630,038 Investments in short-term debt securities (2) 659,950 647,811 Investments in long-term debt securities (2) 272,858 324,831 Cash, cash equivalent and investments in debt securities $ 3,005,207",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+      "accession": "0001628280-26-071153",
+      "form": "10-Q"
      }
     ],
     "unsecured_items": [
      {
-      "label": "Revolving credit facility (senior unsecured)",
-      "value": 775.0,
-      "evidence": "As of December 31, 2025, $ 775.0 million remained available for draw subject to compliance with our covenants.",
-      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
-      "accession": "0001628280-26-012254",
-      "form": "10-K"
+      "label": "Revolving credit facility, unsecured, undrawn, final maturity 2029-06-18",
+      "value": 675.0,
+      "evidence": "and $675.0 million in borrowing capacity available under our revolving credit facility",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+      "accession": "0001628280-26-071153",
+      "form": "10-Q"
      }
     ],
     "other_items": [
      {
-      "label": "Warehouse Facilities",
-      "value": 323.9,
-      "evidence": "As of December 31, 2025, the aggregate amount of the Warehouse Facilities, using the respective exchange rates at perio d-end , was $ 1.7 billion on a revolving basis, of which $ 1.4 billion was drawn and $ 323.9 million remained available",
-      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
-      "accession": "0001628280-26-012254",
-      "form": "10-K"
+      "label": "Available funding debt capacity (warehouses + VFN; table: 15,091,448 capacity less 9,178,740 outstanding = 5,912.708 USD m)",
+      "value": 5900.0,
+      "evidence": "we had $3.0 billion in cash and cash equivalents and available for sale securities, $5.9 billion in available funding debt capacity",
+      "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+      "accession": "0001628280-26-071153",
+      "form": "10-Q"
      }
     ],
-    "note": "Customer funds are excluded. The revolver was raised to $900 million in January 2026."
+    "note": "The 5,900 of funding-debt capacity needs loans as collateral. The 2026 convertible notes (221.32) were due November 15, 2026, after the filing was signed.",
+    "as_of": "2026-09-30"
    },
-   "PYPL": {
-    "liquid": 12848.0,
-    "unsecured": 5000.0,
+   "COIN": {
+    "liquid": 8820.883,
+    "unsecured": 0,
     "other": 0,
-    "due_next": 1597.0,
-    "coverage": 11.1759549154665,
-    "math": "(12,848.00 + 5,000.00) \u00f7 1,597.00 = 11.2x",
+    "due_next": 0.0,
+    "coverage": null,
+    "math": "No debt scheduled through 2027.",
     "liquid_items": [
      {
-      "label": "Total cash, cash equivalents, and investments (company liquidity measure; INCLUDES the two lines above; excludes customer accounts and strategic investments)",
-      "value": 12848.0,
-      "evidence": "Cash, cash equivalents, and investments (1)(2) $ 12,848 $ 13,947 (1) Excludes assets related to funds receivable and customer accounts of $38.2 billion and $37.7 billion as of December 31, 2025 and 2024, respectively. (2) Excludes total restricted cash of nil and $1 million at December 31, 2025 and 2024, respectively, and strategic investments of $1.9 billion and $1.6 billion at December 31, 2025 and 2024, respectively.",
-      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
-      "accession": "0001633917-26-000024",
-      "form": "10-K"
+      "label": "Cash and cash equivalents",
+      "value": 8603.791,
+      "evidence": "Cash and cash equivalents $ 8,603,791 $ 11,285,452",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm",
+      "accession": "0001679788-26-000122",
+      "form": "10-Q"
+     },
+     {
+      "label": "Marketable investments (balance sheet; 10-K called marketable securities)",
+      "value": 217.092,
+      "evidence": "Marketable investments 217,092 309,765 Other current assets 281,454",
+      "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm",
+      "accession": "0001679788-26-000122",
+      "form": "10-Q"
+     }
+    ],
+    "unsecured_items": [],
+    "other_items": [],
+    "note": "No unused credit line was found in the latest 10-Q. That is the result of a search, not a stated zero. Cash includes payment stablecoins. Nothing is scheduled to come due through 2027.",
+    "as_of": "2026-09-30"
+   },
+   "UPST": {
+    "liquid": 461.484,
+    "unsecured": 0,
+    "other": 417.086,
+    "due_next": 0.0,
+    "coverage": null,
+    "math": "No debt scheduled through 2027.",
+    "liquid_items": [
+     {
+      "label": "Cash and cash equivalents, 2026-09-30 (no separate investments line)",
+      "value": 461.484,
+      "evidence": "Cash and cash equivalents $ 652,388 $ 461,484 Restricted cash 404,624",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000084/upst-20260930.htm",
+      "accession": "0001647639-26-000084",
+      "form": "10-Q"
+     }
+    ],
+    "unsecured_items": [],
+    "other_items": [
+     {
+      "label": "Warehouse facilities TOTAL (10-K comparable: 575 incl. uncommitted, 97.3 drawn)",
+      "value": 322.396,
+      "evidence": "Total $ 650,000 $ 185,231 $ 97,333 $ 539,992 $ 327,604",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000084/upst-20260930.htm",
+      "accession": "0001647639-26-000084",
+      "form": "10-Q"
+     },
+     {
+      "label": "Risk retention financing facility (capacity 200.0; drawn 105.31)",
+      "value": 94.69,
+      "evidence": "increase the maximum facility amount from $ 100.0 million to $ 200.0 million",
+      "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000084/upst-20260930.htm",
+      "accession": "0001647639-26-000084",
+      "form": "10-Q"
+     }
+    ],
+    "note": "Other capacity is capacity minus drawn: warehouses 650.00 \u2212 327.60 = 322.40 and the risk retention facility 200.00 \u2212 105.31 = 94.69 (the 10-Q does not print the unused amounts). Part of the warehouse capacity is uncommitted. 340.08 of the cash also counts toward possible losses under co-investment arrangements. A $200 million revolver signed October 16, 2026 had 175 drawn four days later.",
+    "as_of": "2026-09-30"
+   },
+   "XYZ": {
+    "liquid": 8442.977,
+    "unsecured": 900.0,
+    "other": 809.3,
+    "due_next": 1090.039,
+    "coverage": 8.571231855007024,
+    "math": "(7,859.31 + 385.23 + 198.43 + 900.00) \u00f7 1,090.04 = 8.6x",
+    "liquid_items": [
+     {
+      "label": "Cash and cash equivalents",
+      "value": 7859.314,
+      "evidence": "Cash and cash equivalents $ 7,859,314 $ 6,564,092",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+      "accession": "0001628280-26-069524",
+      "form": "10-Q"
+     },
+     {
+      "label": "Investments in short-term debt securities",
+      "value": 385.234,
+      "evidence": "Investments in short-term debt securities 385,234 517,777",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+      "accession": "0001628280-26-069524",
+      "form": "10-Q"
+     },
+     {
+      "label": "Investments in long-term debt securities",
+      "value": 198.429,
+      "evidence": "Investments in long-term debt securities 198,429 188,887",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+      "accession": "0001628280-26-069524",
+      "form": "10-Q"
+     }
+    ],
+    "unsecured_items": [
+     {
+      "label": "Senior unsecured revolving credit facility (matures 2031-01-14)",
+      "value": 900.0,
+      "evidence": "as well as an undrawn amount of $900.0 million available under our revolving credit facility",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+      "accession": "0001628280-26-069524",
+      "form": "10-Q"
+     }
+    ],
+    "other_items": [
+     {
+      "label": "Warehouse funding facilities available",
+      "value": 809.3,
+      "evidence": "we had $809.3 million available to be withdrawn under our warehouse funding facilities",
+      "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+      "accession": "0001628280-26-069524",
+      "form": "10-Q"
+     }
+    ],
+    "note": "Customer funds are excluded. Block priced $2,870 million of new notes on December 1, 2026, after this date.",
+    "as_of": "2026-09-30"
+   },
+   "PYPL": {
+    "liquid": 13337.0,
+    "unsecured": 5000.0,
+    "other": 0,
+    "due_next": 2533.0,
+    "coverage": 7.239242005527043,
+    "math": "(13,337.00 + 5,000.00) \u00f7 2,533.00 = 7.2x",
+    "liquid_items": [
+     {
+      "label": "Total cash, cash equivalents and investments (excl. funds receivable/customer accounts and strategic investments)",
+      "value": 13337.0,
+      "evidence": "Cash, cash equivalents, and investments (1),(2) $ 13,337 $ 12,848",
+      "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm",
+      "accession": "0001633917-26-000088",
+      "form": "10-Q"
      }
     ],
     "unsecured_items": [
@@ -11743,7 +11912,8 @@
      }
     ],
     "other_items": [],
-    "note": "Includes long-term investments; $7,500 million is held by foreign subsidiaries. The revolver also backs the commercial paper program ($200 million outstanding)."
+    "note": "The 10-Q total excludes about $1.7 billion of strategic investments. About $7,100 million is held by foreign subsidiaries. The revolver size (5,000) is from the 10-K; the 10-Q gives only a combined 5,600 including the Paidy loan. The revolver also backs the commercial paper program.",
+    "as_of": "2026-09-30"
    }
   },
   "cost": {
@@ -13371,41 +13541,47 @@
     {
      "company": "SOFI",
      "entity": "SoFi Bank",
-     "metric": "Common equity Tier 1 ratio",
-     "value": 16.4,
+     "metric": "Cet1 ratio",
+     "value": 14.9,
      "required": "7.0%",
      "unit": "pct",
-     "period": "December 31, 2025",
-     "evidence": "SoFi Bank CET1 risk-based capital $ 5,789,629 16.4 % $ 4,352,537 17.3 % 7.0 % 6.5 %",
-     "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
-     "accession": "0001818874-26-000013",
-     "form": "10-K"
+     "period": "September 30, 2026",
+     "prior": 16.4,
+     "prior_period": "December 31, 2025",
+     "evidence": "SoFi Bank CET1 risk-based capital $ 8,033,912 14.9 % $ 5,789,629 16.4 %",
+     "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+     "accession": "0001818874-26-000070",
+     "form": "10-Q"
     },
     {
      "company": "SOFI",
      "entity": "SoFi Bank",
      "metric": "Total risk-based capital ratio",
-     "value": 16.6,
+     "value": 15.0,
      "required": "10.5%",
      "unit": "pct",
-     "period": "December 31, 2025",
-     "evidence": "Total risk-based capital 5,840,360 16.6 % 4,398,944 17.5 % 10.5 % 10.0 %",
-     "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
-     "accession": "0001818874-26-000013",
-     "form": "10-K"
+     "period": "September 30, 2026",
+     "prior": 16.6,
+     "prior_period": "December 31, 2025",
+     "evidence": "Total risk-based capital 8,094,933 15.0 % 5,840,360 16.6 %",
+     "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+     "accession": "0001818874-26-000070",
+     "form": "10-Q"
     },
     {
      "company": "SOFI",
      "entity": "SoFi Bank",
      "metric": "Tier 1 leverage ratio",
-     "value": 13.5,
+     "value": 13.1,
      "required": "4.0%",
      "unit": "pct",
-     "period": "December 31, 2025",
-     "evidence": "Tier 1 leverage 5,789,629 13.5 % 4,352,537 14.4 % 4.0 % 5.0 %",
-     "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
-     "accession": "0001818874-26-000013",
-     "form": "10-K"
+     "period": "September 30, 2026",
+     "prior": 13.5,
+     "prior_period": "December 31, 2025",
+     "evidence": "Tier 1 leverage 8,033,912 13.1 % 5,789,629 13.5 %",
+     "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+     "accession": "0001818874-26-000070",
+     "form": "10-Q"
     },
     {
      "company": "SOFI",
@@ -13415,6 +13591,8 @@
      "required": "7.0%",
      "unit": "pct",
      "period": "December 31, 2025 (estimated)",
+     "prior": 16.0,
+     "prior_period": "December 31, 2024",
      "evidence": "SoFi Technologies (3) CET1 risk-based capital $ 8,473,542 22.8 % $ 4,457,212 16.0 % 7.0 % n/a",
      "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
      "accession": "0001818874-26-000013",
@@ -13428,6 +13606,8 @@
      "required": "$373M",
      "unit": "usd",
      "period": "December 31, 2025",
+     "prior": null,
+     "prior_period": "",
      "evidence": "December 31, 2025 (in millions) Net Capital Required Net Capital Net Capital in Excess of Required Net Capital RHS $ 3,532 $ 373 $ 3,159 RHF 210 0.25 210 RHD 180 10 170 TradePMR 13 0.25 13",
      "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/hood-20251231.htm",
      "accession": "0001783879-26-000023",
@@ -13437,32 +13617,106 @@
      "company": "COIN",
      "entity": "Coinbase Inc.",
      "metric": "Net capital",
-     "value": 2795.0,
-     "required": "$1,166M",
+     "value": 2928.0,
+     "required": "$1,185M",
      "unit": "usd",
-     "period": "December 31, 2025",
-     "evidence": "our net capital requirements by subsidiary consisted of the following (in millions): Net Capital Required Net Capital (1) Capital Surplus CB Inc. $ 2,795 $ 1,166 $ 1,629 CCTC 745 336 409 Other (2) 687 74 613",
-     "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
-     "accession": "0001679788-26-000015",
-     "form": "10-K"
+     "period": "September 30, 2026",
+     "prior": 2795.0,
+     "prior_period": "December 31, 2025",
+     "evidence": "CB Inc. $ 2,928 $ 1,185 $ 1,743 CCTC 618 222 396",
+     "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm",
+     "accession": "0001679788-26-000122",
+     "form": "10-Q"
     },
     {
      "company": "COIN",
      "entity": "Coinbase Custody Trust (CCTC)",
      "metric": "Net capital",
-     "value": 745.0,
-     "required": "$336M",
+     "value": 618.0,
+     "required": "$222M",
      "unit": "usd",
-     "period": "December 31, 2025",
-     "evidence": "our net capital requirements by subsidiary consisted of the following (in millions): Net Capital Required Net Capital (1) Capital Surplus CB Inc. $ 2,795 $ 1,166 $ 1,629 CCTC 745 336 409 Other (2) 687 74 613",
-     "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
-     "accession": "0001679788-26-000015",
-     "form": "10-K"
+     "period": "September 30, 2026",
+     "prior": 745.0,
+     "prior_period": "December 31, 2025",
+     "evidence": "CCTC 618 222 396 Other (2) 1,018 131 887",
+     "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm",
+     "accession": "0001679788-26-000122",
+     "form": "10-Q"
     }
    ],
-   "note": "Regulatory figures were found only for SoFi, Robinhood and Coinbase. Block, PayPal, Affirm and Upstart did not print comparable ratios in what was reviewed."
+   "note": "Regulatory figures were found only for SoFi, Robinhood and Coinbase, and Robinhood\u2019s is still year-end. Block, PayPal, Affirm and Upstart did not print comparable ratios in what was reviewed. For Coinbase, the extractor swapped the net capital and requirement labels; I fixed the order using net capital minus requirement = surplus."
   },
   "deals": [
+   {
+    "company": "XYZ",
+    "date": "2026-12-31",
+    "precision": "year",
+    "type": "buyback",
+    "amount": 700.9,
+    "currency": "USD",
+    "summary": "Share repurchases executed in Q1-Q2 2026 under the $9B total authorization (increase of $5B approved Nov 2025, i.e. before year-end); $4.6B remained available at 2026-09-30.",
+    "counterparties": [],
+    "evidence": "the Company repurchased 11.6 million shares of its Class A common stock for an aggregate amount of $ 700.9 million",
+    "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
+    "accession": "0001628280-26-069524",
+    "form": "10-Q"
+   },
+   {
+    "company": "XYZ",
+    "date": "2026-11-30",
+    "precision": "day",
+    "type": "senior notes",
+    "amount": 1000.0,
+    "currency": "USD",
+    "summary": "6.625% Senior Notes due 2031-12-01, 144A/Reg S; purchase agreement 2026-11-30, indenture 2026-12-02; subsequent to the 2026-09-30 10-Q period.",
+    "counterparties": [],
+    "evidence": "$1.0 billion aggregate principal amount of its 6.625% Senior Notes due 2031",
+    "link": "https://www.sec.gov/Archives/edgar/data/1512673/000119312526488344/d93280d8k.htm",
+    "accession": "0001193125-26-488344",
+    "form": "8-K"
+   },
+   {
+    "company": "XYZ",
+    "date": "2026-11-30",
+    "precision": "day",
+    "type": "senior notes",
+    "amount": 1000.0,
+    "currency": "USD",
+    "summary": "7.000% Senior Notes due 2034-12-01, 144A/Reg S; subsequent to the 10-Q period.",
+    "counterparties": [],
+    "evidence": "$1.0 billion in aggregate principal amount of its 7.000% Senior Notes due 2034",
+    "link": "https://www.sec.gov/Archives/edgar/data/1512673/000119312526488344/d93280d8k.htm",
+    "accession": "0001193125-26-488344",
+    "form": "8-K"
+   },
+   {
+    "company": "XYZ",
+    "date": "2026-11-30",
+    "precision": "day",
+    "type": "convertible notes",
+    "amount": 870.0,
+    "currency": "USD",
+    "summary": "0% Convertible Senior Notes due 2029-12-15, 144A; conversion rate 9.7964 shares per $1,000; convertible note hedge and warrant confirmations filed as exhibits (amounts not stated in 8-K body); subsequent to the 10-Q period.",
+    "counterparties": [],
+    "evidence": "to issue and sell $870.0 million aggregate principal amount of 0% Convertible Senior Notes due 2029",
+    "link": "https://www.sec.gov/Archives/edgar/data/1512673/000119312526488344/d93280d8k.htm",
+    "accession": "0001193125-26-488344",
+    "form": "8-K"
+   },
+   {
+    "company": "UPST",
+    "date": "2026-10-20",
+    "precision": "day",
+    "type": "borrowing under new revolver",
+    "amount": 175.0,
+    "currency": "USD",
+    "summary": "Borrower drew $175.0M of the $200.0M revolver",
+    "counterparties": [],
+    "evidence": "On October 20, 2026, the Borrower borrowed $ 175.0 million",
+    "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000084/upst-20260930.htm",
+    "accession": "0001647639-26-000084",
+    "form": "10-Q"
+   },
    {
     "company": "UPST",
     "date": "2026-10-16",
@@ -13478,6 +13732,62 @@
     "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000071/upst-20261016.htm",
     "accession": "0001647639-26-000071",
     "form": "8-K"
+   },
+   {
+    "company": "HOOD",
+    "date": "2026-10-15",
+    "precision": "day",
+    "type": "ABS notes",
+    "amount": 500.0,
+    "currency": "USD",
+    "summary": "Trust issued $500M Series 2026-2 notes (wtd coupon ~5.58%, final maturity Oct 2031); NOT in 2026-09-30 balances",
+    "counterparties": [],
+    "evidence": "On October 15, 2026, the Trust completed an issuance of $ 500 million of Series 2026-2 notes, w",
+    "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+    "accession": "0001783879-26-000167",
+    "form": "10-Q"
+   },
+   {
+    "company": "HOOD",
+    "date": "2026-10-01",
+    "precision": "month",
+    "type": "credit line",
+    "amount": 100.0,
+    "currency": "USD",
+    "summary": "Trust Barclays facility commitment raised by $100M and margin cut 0.20%; NOT in the $1.55B at 2026-09-30",
+    "counterparties": [],
+    "evidence": "the Trust amended its revolving borrowing arrangement with Barclays to increase the commitment limit by $ 100 million",
+    "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+    "accession": "0001783879-26-000167",
+    "form": "10-Q"
+   },
+   {
+    "company": "UPST",
+    "date": "2026-08-06",
+    "precision": "day",
+    "type": "credit line extension",
+    "amount": 150.0,
+    "currency": "USD",
+    "summary": "Upstart Auto Warehouse Trust 2 maturity extended to 2027-10-07; after 9/30 further amended: $150M capacity converted to uncommitted, maturity 2027-03-31 (amendment date not stated)",
+    "counterparties": [],
+    "evidence": "On August 6, 2026, Upstart Auto Warehouse Trust 2 amended its credit agreement to extend the maturity date to October 7, 2027. All other key terms of the agreement remain the same. Subsequent to September 30, 2026, the credit agreement was further amended to convert the $ 150 million borrowing capacity to uncommitted",
+    "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000084/upst-20260930.htm",
+    "accession": "0001647639-26-000084",
+    "form": "10-Q"
+   },
+   {
+    "company": "HOOD",
+    "date": "2026-07-23",
+    "precision": "day",
+    "type": "ABS notes",
+    "amount": 500.0,
+    "currency": "USD",
+    "summary": "Trust issued $500M Series 2026-1 asset-backed notes (wtd coupon ~4.86%, final maturity July 2031); proceeds repaid Trust warehouse lines",
+    "counterparties": [],
+    "evidence": "On July 23, 2026, the Trust issued $ 500 million aggregate principal amount of Series 2026",
+    "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+    "accession": "0001783879-26-000167",
+    "form": "10-Q"
    },
    {
     "company": "HOOD",
@@ -13511,6 +13821,20 @@
     "form": "8-K"
    },
    {
+    "company": "HOOD",
+    "date": "2026-06-22",
+    "precision": "day",
+    "type": "capped call",
+    "amount": 123.2,
+    "currency": "USD",
+    "summary": "Capped calls bought with the converts, cost $123.2M, cap price ~$237.85",
+    "counterparties": [],
+    "evidence": "at a cost of $ 123.2 million. The Capped Call",
+    "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+    "accession": "0001783879-26-000167",
+    "form": "10-Q"
+   },
+   {
     "company": "AFRM",
     "date": "2026-06-18",
     "precision": "day",
@@ -13527,6 +13851,20 @@
     "form": "8-K"
    },
    {
+    "company": "UPST",
+    "date": "2026-06-05",
+    "precision": "day",
+    "type": "credit line upsize/extension",
+    "amount": 400.0,
+    "currency": "USD",
+    "summary": "Upstart Loan Trust warehouse: maturity extended to 2029-06-15, capacity raised from $325.0M to $400.0M ($175.0M committed)",
+    "counterparties": [],
+    "evidence": "the total borrowing capacity increased from $ 325.0 million to $ 400.0 million, of which $ 175.0 million is committed",
+    "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000084/upst-20260930.htm",
+    "accession": "0001647639-26-000084",
+    "form": "10-Q"
+   },
+   {
     "company": "PYPL",
     "date": "2026-05-15",
     "precision": "day",
@@ -13539,6 +13877,20 @@
     "link": "https://www.sec.gov/Archives/edgar/data/1633917/000119312526226653/d930458d8k.htm",
     "accession": "0001193125-26-226653",
     "form": "8-K"
+   },
+   {
+    "company": "UPST",
+    "date": "2026-04-22",
+    "precision": "day",
+    "type": "credit line upsize",
+    "amount": 200.0,
+    "currency": "USD",
+    "summary": "Risk retention financing facility max raised from $100.0M to $200.0M; $105.3M drawn at 9/30",
+    "counterparties": [],
+    "evidence": "increase the maximum facility amount from $ 100.0 million to $ 200.0 million",
+    "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000084/upst-20260930.htm",
+    "accession": "0001647639-26-000084",
+    "form": "10-Q"
    },
    {
     "company": "HOOD",
@@ -13569,6 +13921,34 @@
     "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000045/hood-20260320.htm",
     "accession": "0001783879-26-000045",
     "form": "8-K"
+   },
+   {
+    "company": "HOOD",
+    "date": "2026-03-09",
+    "precision": "day",
+    "type": "credit line",
+    "amount": 1125.0,
+    "currency": "USD",
+    "summary": "RHM unsecured revolver amended and restated; commitment $1.125B, matures 2028-03-21, accordion to $1.50B",
+    "counterparties": [],
+    "evidence": "has a total commitment of $ 1.125 billion as of September 30",
+    "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+    "accession": "0001783879-26-000167",
+    "form": "10-Q"
+   },
+   {
+    "company": "HOOD",
+    "date": "2026-03-09",
+    "precision": "day",
+    "type": "equity sale",
+    "amount": 312.0,
+    "currency": "USD",
+    "summary": "RVI (Robinhood Ventures Fund I) IPO closed; net proceeds $312M recorded in financing cash flows; later deconsolidated",
+    "counterparties": [],
+    "evidence": "Proceeds from issuance of RVI common stock in connection with initial public offering, net of offering costs \u2014 312",
+    "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+    "accession": "0001783879-26-000167",
+    "form": "10-Q"
    },
    {
     "company": "UPST",
@@ -13647,6 +14027,34 @@
     "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
     "accession": "0001818874-26-000013",
     "form": "10-K"
+   },
+   {
+    "company": "SOFI",
+    "date": "2026-01-05",
+    "precision": "day",
+    "type": "equity sale",
+    "amount": 87.4,
+    "currency": "USD",
+    "summary": "Underwriters' option shares from Dec 2025 offering settled Jan 5, 2026 (8-K 0001818874-26-000003); 10-Q reports $87.4M net proceeds in Q1 2026 (cash flow line 87,387 thousands).",
+    "counterparties": [],
+    "evidence": "proceeds of $87.4 million from the common stock offering that we completed in the first quarter of 2026",
+    "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+    "accession": "0001818874-26-000070",
+    "form": "10-Q"
+   },
+   {
+    "company": "COIN",
+    "date": "2026-01-01",
+    "precision": "month",
+    "type": "buyback authorization",
+    "amount": 2000.0,
+    "currency": "USD",
+    "summary": "Board raised combined stock and notes repurchase authorization from $2.0bn to $4.0bn (increase $2.0bn); exact day not stated",
+    "counterparties": [],
+    "evidence": "In January 2026, the Board approved a $ 2.0 billion increase in the authorization under the previously announced Repurchase Program from $ 2.0 billion to $ 4.0 billion",
+    "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm",
+    "accession": "0001679788-26-000122",
+    "form": "10-Q"
    },
    {
     "company": "SOFI",
@@ -14269,9 +14677,9 @@
     "equity_share": 93.82754024402747,
     "roe": 20.57698612173533,
     "share_change": 1.1239012701892364,
-    "due_next": 602.0,
-    "liquidity": 5538.0,
-    "coverage": 9.199335548172758,
+    "due_next": 839.0,
+    "liquidity": 7118.0,
+    "coverage": 8.483909415971395,
     "tangible_share": 93.95694459621899,
     "loan_value": 5.0,
     "loan_label": "All balances past due (Credit card)"
@@ -14283,8 +14691,8 @@
     "roe": 4.588590775819045,
     "share_change": 27.667635609341446,
     "due_next": 428.022,
-    "liquidity": 7190.81,
-    "coverage": 16.800094387671663,
+    "liquidity": 7175.187,
+    "coverage": 16.763593927414945,
     "tangible_share": 84.50426831796956,
     "loan_value": 2.07,
     "loan_label": "Net charge-off rate (All loans)"
@@ -14296,8 +14704,8 @@
     "roe": 35.190644338695044,
     "share_change": 18.974303602552865,
     "due_next": 221.321,
-    "liquidity": 3277.6800000000003,
-    "coverage": 14.809620415595449,
+    "liquidity": 3680.207,
+    "coverage": 16.628367845798635,
     "tangible_share": 89.95467396473701,
     "loan_value": 2.5089096859909428,
     "loan_label": "30\u2013119 days past due (Consumer loans held)"
@@ -14308,9 +14716,9 @@
     "equity_share": 65.88812415869707,
     "roe": 8.519719181794596,
     "share_change": 16.991282600286084,
-    "due_next": 1273.013,
-    "liquidity": 11595.217,
-    "coverage": 9.108482788471132,
+    "due_next": 0.0,
+    "liquidity": 8820.883,
+    "coverage": null,
     "tangible_share": 62.369099073362655,
     "loan_value": null,
     "loan_label": "No comparable figure"
@@ -14321,9 +14729,9 @@
     "equity_share": 29.518711400150252,
     "roe": 6.710064282718777,
     "share_change": 16.01919400340708,
-    "due_next": 66.544,
-    "liquidity": 652.388,
-    "coverage": 9.803859100745372,
+    "due_next": 0.0,
+    "liquidity": 461.484,
+    "coverage": null,
     "tangible_share": 90.56715259478102,
     "loan_value": 1.7029024930646561,
     "loan_label": "More than 90 days past due (Loans on balance sheet)"
@@ -14334,9 +14742,9 @@
     "equity_share": 71.92459796385148,
     "roe": 5.880110130128978,
     "share_change": 5.750765611478727,
-    "due_next": 2041.942,
-    "liquidity": 8045.756,
-    "coverage": 3.940247078516432,
+    "due_next": 1090.039,
+    "liquidity": 9342.977,
+    "coverage": 8.571231855007024,
     "tangible_share": 40.77240465240185,
     "loan_value": 3.4712889584071402,
     "loan_label": "90 or more days past due (Buy-now-pay-later receivables)"
@@ -14347,9 +14755,9 @@
     "equity_share": 63.86883178306795,
     "roe": 25.834320695102686,
     "share_change": -16.897746967071058,
-    "due_next": 1597.0,
-    "liquidity": 17848.0,
-    "coverage": 11.1759549154665,
+    "due_next": 2533.0,
+    "liquidity": 18337.0,
+    "coverage": 7.239242005527043,
     "tangible_share": 45.33965244865719,
     "loan_value": 1.4,
     "loan_label": "More than 90 days outstanding (Consumer loans)"

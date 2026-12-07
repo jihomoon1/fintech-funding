@@ -110,6 +110,7 @@ section.first{border-top:0;padding-top:36px}
 #table-board th{min-width:0;padding:10px 8px}
 #table-board td{font-size:.92rem;padding:11px 8px}
 #table-board td:last-child{white-space:normal;min-width:190px}
+#table-repay td,#table-repay th{text-align:left}
 details.src{margin:0;font-size:.78rem}
 details.src summary{font-weight:400;color:var(--muted);padding:0}
 details.src span{display:block;white-space:normal;max-width:46ch;text-align:left;font-family:var(--serif);font-size:.85rem;margin:4px 0}
@@ -288,15 +289,21 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
   <div id="firms"></div>
 </section>
 
+<section id="repay" data-page="risk" aria-labelledby="h-repay">
+  <div class="head"><h2 id="h-repay">What happened to debt that fell due in 2026</h2><p>The year-end schedules showed these amounts coming due in 2026. Each row says what the latest quarterly report (September 30, 2026) shows. “Not stated” means the filing does not say.</p></div>
+  <div class="scroll tall"><table id="table-repay"></table></div>
+</section>
+
 <section id="maturity" data-page="risk" aria-labelledby="h-maturity">
-  <div class="head"><h2 id="h-maturity">When the debt comes due</h2><p>Debt that comes due soon has to be repaid or replaced, whatever markets are doing. This is sometimes called a maturity wall.</p></div>
-  <div class="panel"><ul class="legend" id="legend-mat"></ul><div class="chartbox" style="height:360px"><canvas id="chart-mat" role="img" aria-label="Share of each company's scheduled debt by when it comes due"></canvas></div><p class="note">Year groups count from each company’s latest year-end (December 2025; Affirm June 2026). Some “next year” debt has since reached its due date. Check the 2026 quarterly reports for what was repaid.</p></div>
+  <div class="head"><h2 id="h-maturity">When the debt comes due</h2><p>Debt that comes due soon has to be repaid or replaced, whatever markets are doing. This is sometimes called a maturity wall. As of September 30, 2026.</p></div>
+  <div class="panel"><ul class="legend" id="legend-mat"></ul><div class="chartbox" style="height:360px"><canvas id="chart-mat" role="img" aria-label="Share of each company's scheduled debt by when it comes due"></canvas></div><p class="note">Companies schedule different things, so read each bar as that company’s own schedule (see the notes in the table below). Affirm’s years end in June. Debt sold after September 30, 2026 is not included.</p></div>
+  <div id="mat-notes"></div>
   <details><summary>Show every scheduled amount, with sources</summary><div class="scroll"><table id="table-mat"></table></div></details>
 </section>
 
 <section id="liquidity" data-page="risk" aria-labelledby="h-liquidity">
-  <div class="head"><h2 id="h-liquidity">Could they repay it?</h2><p>Cash and investments, plus unused credit that needs no collateral, divided by debt due in the next fiscal year. 2.0x means twice as much as needed.</p></div>
-  <div class="panel"><div class="chartbox" style="height:340px"><canvas id="chart-liq" role="img" aria-label="Liquidity divided by debt due next year, by company"></canvas></div><p class="note">This is a year-end snapshot, not a stress test. It ignores deposits leaving, customer obligations, operating losses and cash that regulators require a company to keep.</p></div>
+  <div class="head"><h2 id="h-liquidity">Could they repay it?</h2><p>Cash and investments, plus unused credit that needs no collateral, divided by debt due through 2027. 2.0x means twice as much as needed. As of September 30, 2026.</p></div>
+  <div class="panel"><div class="chartbox" style="height:340px"><canvas id="chart-liq" role="img" aria-label="Liquidity divided by debt due next year, by company"></canvas></div><p class="note">This is a snapshot, not a stress test. Coinbase and Upstart have nothing scheduled through 2027, so they have no ratio (see the table). It ignores deposits leaving, customer obligations, operating losses and cash that regulators require a company to keep.</p></div>
   <div class="scroll tall"><table id="table-liq"></table></div>
   <h3>What is inside each number</h3>
   <div id="liq-detail"></div>
@@ -742,7 +749,7 @@ function board(){
     ["Equity share of funding",function(r){return r.equity_share;},function(r){return pc(r.equity_share);}],
     ["Return on equity",function(r){return r.roe;},function(r){return pc(r.roe)+(r.company === "AFRM" ? " *" : "");}],
     ["Share count since FY2022",function(r){return r.share_change;},function(r){return r.share_change === null ? "–" : chgF(r.share_change);}],
-    ["Debt due next year ($M)",function(r){return r.due_next;},function(r){return num(r.due_next);}],
+    ["Debt due through 2027 ($M)",function(r){return r.due_next;},function(r){return num(r.due_next);}],
     ["Cash, investments and unused unsecured credit ($M)",function(r){return r.liquidity;},function(r){return num(r.liquidity);}],
     ["Times covered",function(r){return r.coverage;},function(r){return r.coverage === null ? "–" : r.coverage.toFixed(1)+"x";}],
     ["Tangible share of equity",function(r){return r.tangible_share;},function(r){return pc(r.tangible_share);}],
@@ -756,7 +763,7 @@ function board(){
       th.addEventListener("click", go); th.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } }); });
   }
   draw();
-  document.getElementById("note-board").textContent = "* Affirm's return on equity is mostly a one-time tax benefit. Debt due, liquidity and coverage are as of each latest year-end. Coverage is not a safety rating: it leaves out deposits, customer obligations and operating needs. Affirm's fiscal year ends in June 2026, the others in December 2025.";
+  document.getElementById("note-board").textContent = "* Affirm's return on equity is mostly a one-time tax benefit. Debt due, liquidity and coverage are as of September 30, 2026; the other columns are the latest fiscal year. Coverage is not a safety rating: it leaves out deposits, customer obligations and operating needs. Affirm's fiscal year ends in June 2026, the others in December 2025.";
 }
 function simpleBar(id, labels, values, f, axis, height){
   kill(id);
@@ -770,7 +777,7 @@ function simpleBar(id, labels, values, f, axis, height){
 var riskDrawn = false;
 function riskCharts(animate){
   var R = DATA.risk, tk = Object.keys(R.maturity);
-  var keys = ["next","y23","y45","later"], lab = ["Next fiscal year","Years 2–3","Years 4–5","Later"], col = ["--o1","--o2","--o3","--o4"];
+  var keys = ["through2027","y2829","later"], lab = ["Through 2027","2028\u20132029","2030 and later"], col = ["--o1","--o3","--o4"];
   var order = tk.slice().sort(function(a,b){ return R.maturity[b].groups.next/R.maturity[b].total - R.maturity[a].groups.next/R.maturity[a].total; });
   document.getElementById("legend-mat").innerHTML = lab.map(function(l,i){ return '<li><span class="sw" style="background:'+css(col[i])+'"></span>'+l+'</li>'; }).join("");
   kill("mat");
@@ -789,8 +796,10 @@ function riskCharts(animate){
 function riskTables(){
   var R = DATA.risk, tk = Object.keys(R.maturity), rows = [];
   tk.forEach(function(t){ R.maturity[t].items.forEach(function(i){ rows.push([esc(CO(t)), esc(i.bucket), esc(i.instrument), num(i.value), srcCell(i)]); }); rows.push(['<b>'+esc(CO(t))+' total</b>', "", '<span class="note">'+esc(R.maturity[t].note)+'</span>', '<b>'+num(R.maturity[t].total)+'</b>', ""]); });
-  tbl("table-mat", ["Company","Fiscal year","As filed","$M","Source"], rows);
-  tbl("table-liq", ["Company","Cash and investments ($M)","Unused unsecured credit ($M)","Other capacity, not counted ($M)","Due next year ($M)","Times covered"],
+  document.getElementById("mat-notes").innerHTML = tk.map(function(t){ return '<p class="note"><b>'+esc(CO(t))+'</b> ('+esc(R.maturity[t].as_of)+'): '+esc(R.maturity[t].note)+'</p>'; }).join("");
+  tbl("table-repay", ["Company","Debt","Was due","Amount ($M)","Status at September 30, 2026","Source"], R.repayments.map(function(r){ return [esc(CO(r.company)), '<div style="white-space:normal;min-width:200px">'+esc(r.instrument)+'</div>', esc(r.due), num(r.amount), '<b>'+esc(r.status)+'</b><div class="note" style="white-space:normal;min-width:240px;text-align:left">'+esc(r.detail)+'</div>', srcCell(r)]; }));
+  tbl("table-mat", ["Company","When","As filed","$M","Source"], rows);
+  tbl("table-liq", ["Company","Cash and investments ($M)","Unused unsecured credit ($M)","Other capacity, not counted ($M)","Due through 2027 ($M)","Times covered"],
     tk.map(function(t){ var q = R.liquidity[t]; return [esc(CO(t)), num(q.liquid), q.unsecured ? num(q.unsecured) : "\u2013", q.other ? num(q.other) : "\u2013", num(q.due_next), q.coverage === null ? "\u2013" : q.coverage.toFixed(1)+"x"]; }));
   document.getElementById("liq-detail").innerHTML = tk.map(function(t){ var q = R.liquidity[t];
     var list = function(title, items){ return items.length ? '<p><b>'+title+'</b></p><ul class="plain">'+items.map(function(i){ return '<li>'+num(i.value)+' ($M): '+esc(i.label)+srcCell(i)+'</li>'; }).join("")+'</ul>' : ""; };
@@ -805,7 +814,7 @@ function riskTables(){
     var d = r.prior === null ? "–" : r.unit === "usd" ? (r.latest >= r.prior ? "+" : "")+fmt(r.latest - r.prior) : (r.latest >= r.prior ? "▲ " : "▼ ")+Math.abs(r.latest - r.prior).toFixed(2)+" pts";
     return [esc(CO(r.company)), esc(r.segment), esc(r.measure), f(r.latest), f(r.prior), d, '<details class="src"><summary>math</summary><span>'+esc(r.math)+'</span></details>'+srcCell(r)]; }));
   tbl("table-tang", ["Company","Equity ($M)","Goodwill","Other intangibles","Tangible equity","Tangible share","Math"], R.capital.tangible.map(function(r){ return [esc(CO(r.company)), num(r.equity), num(r.goodwill), num(r.intangibles), num(r.tangible), pc(r.share), '<details class="src"><summary>math</summary><span>'+esc(r.math)+(r.note ? " "+esc(r.note) : "")+'</span><a href="'+esc(r.link)+'" rel="noopener">'+esc(r.accession)+'</a></details>']; }));
-  tbl("table-reg", ["Company","Entity","Measure","Actual","Required","Period","Source"], R.capital.regulatory.map(function(r){ return [esc(CO(r.company)), esc(r.entity), esc(r.metric), r.unit === "pct" ? r.value.toFixed(1)+"%" : "$"+fmt(r.value)+"M", esc(r.required), esc(r.period), srcCell(r)]; }));
+  tbl("table-reg", ["Company","Entity","Measure","Latest","Previous","Required","As of","Source"], R.capital.regulatory.map(function(r){ var f = function(v){ return v === null || v === undefined ? "\u2013" : r.unit === "pct" ? v.toFixed(1)+"%" : "$"+fmt(v)+"M"; }; return [esc(CO(r.company)), esc(r.entity), esc(r.metric), f(r.value), f(r.prior)+(r.prior_period ? ' <span class="note">'+esc(r.prior_period)+"</span>" : ""), esc(r.required), esc(r.period), srcCell(r)]; }));
   document.getElementById("note-reg").textContent = R.capital.note;
   document.getElementById("hood-text").textContent = R.hood.text;
   document.getElementById("hood-math").textContent = R.hood.math;

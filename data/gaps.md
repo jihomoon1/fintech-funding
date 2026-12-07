@@ -79,3 +79,12 @@ The current part of PayPal's debt is now read from each 10-Q and 10-K (`scripts/
 - No unused credit line was found for Coinbase (search result, not a stated zero).
 - Loan quality measures are defined differently by each company and are not comparable across companies. Coinbase records no allowance on its institutional loans.
 - Whether debt that fell due during 2026 was repaid has not been checked for every company.
+
+## Update, December 7, 2026: latest quarter (September 30, 2026)
+- Maturity wall and liquidity now use each company's latest 10-Q (`data/risk_extract_q3.json`, made by `scripts/fetch_10q.py`, the agents' extraction and `scripts/curate_extract.py`). Debt is grouped as through 2027, 2028 to 2029, and 2030 and later, so coverage is cash plus unused unsecured credit over debt due through 2027.
+- Coinbase's 10-Q has no year table. The year split is the 10-K schedule with the repaid 2026 notes removed; it adds to 6,002.46 against the 10-Q's "$6.0 billion".
+- Coinbase and Upstart have nothing scheduled through 2027, so they have no coverage ratio.
+- Still unconfirmed after the 10-Q: Affirm's 2026 convertible notes (due November 15, 2026, after the filing was signed), PayPal's October 1, 2026 notes, PayPal's yen note due June 9, 2026, and Block's 2026 warehouse amount.
+- Debt sold after September 30, 2026 is in the deal log but not the maturity wall: Block $2,870 million (December 1, 2026), Robinhood $500 million (October 15, 2026), Upstart $200 million revolver.
+- Robinhood's Credit Card Funding Trust: the 10-Q gives a 1,550 limit and 839 outstanding, but not the usable amount, so no Trust capacity is counted.
+- Block and PayPal revolver sizes: PayPal's 5,000 is the 10-K figure (the 10-Q gives a combined 5,600 with the Paidy loan).
