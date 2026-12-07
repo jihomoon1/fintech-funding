@@ -329,6 +329,15 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
   <div id="spread-na"></div>
 </section>
 
+<section id="rates" data-page="risk" aria-labelledby="h-rates">
+  <div class="head"><h2 id="h-rates">How much of a rate change reaches funding costs</h2><p>When the Fed lowers rates, floating-rate funding gets cheaper at once, while fixed-rate debt only gets cheaper when it is replaced. Each row compares the change in a company’s funding cost with the change in the average Fed funds rate over the same period.</p></div>
+  <div class="panel"><div class="chartbox" style="height:300px"><canvas id="chart-effr" role="img" aria-label="Effective federal funds rate by month since 2021"></canvas></div><p class="note" id="note-effr"></p></div>
+  <div class="scroll tall"><table id="table-rates"></table></div>
+  <p class="note">100% means the funding cost moved one-for-one with the Fed. Over 100% or under 0% usually means something else changed too, such as new lenders, a different mix of debt, or a rate set years ago. Each row compares just two periods, so treat the percentages as a clue, not a measurement.</p>
+  <h3>Companies whose debt is mostly fixed-rate</h3>
+  <div id="rates-fixed"></div>
+</section>
+
 <section id="credit" data-page="risk" aria-labelledby="h-credit">
   <div class="head"><h2 id="h-credit">Are the loans being repaid?</h2><p>Late and written-off loans are the first sign of trouble for debt backed by loans. Each company defines these differently, so read the change from the prior year, not the ranking.</p></div>
   <div class="scroll tall"><table id="table-credit"></table></div>
@@ -392,7 +401,7 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
     <li>Quarterly debt is one total for most companies, and some totals are incomplete (see caveats). Missing is never treated as zero.</li>
     <li>"Senior notes" are grouped under unsecured notes. The labels say "senior" but don't always state whether the notes are unsecured.</li>
     <li>Buybacks as a share of market cap are not shown. That needs share prices, and free historical prices aren't reliable enough to cite.</li>
-    <li>Descriptive, not investment advice.</li>
+    <li>Descriptive, not investment advice.</li><li>The rate sensitivity table compares two periods at a time, using the daily effective federal funds rate from the New York Fed. It shows how much of the Fed’s move reached a funding cost, and is a clue, not a measurement.</li>
   </ul>
 </section>
 
@@ -406,7 +415,7 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
         <p>Every figure links to the SEC filing it came from. The code, the tag map and the list of gaps are open.</p>
         <p><a class="ulink" href="https://github.com/jihomoon1/fintech-funding" rel="noopener">View the code on GitHub</a></p>
         <p class="small" id="generated"></p>
-        <p class="small">Source: SEC EDGAR (sec.gov). Charts by Chart.js. Descriptive, not investment advice.</p>
+        <p class="small">An independent student project built from public SEC filings. It is not affiliated with any employer or company shown, and it is descriptive, not investment advice. Source: SEC EDGAR (sec.gov). Charts by Chart.js.</p>
       </div>
     </div>
     <div class="wordmark" aria-hidden="true">Fintech Funding</div>
@@ -805,6 +814,12 @@ function riskCharts(animate){
   var T = R.capital.tangible.filter(function(r){ return r.share !== null; }).slice().sort(function(a,b){ return b.share - a.share; });
   var tg = simpleBar("tang", T.map(function(r){ return CO(r.company); }), T.map(function(r){ return r.share; }), pctF, function(v){ return v+"%"; });
   tg.options.scales.x.max = 100; tg.options.scales.x.grace = 0; tg.options.layout = {padding:{right:52}}; tg.update("none");
+  kill("effr");
+  var M = DATA.risk.rates.monthly;
+  charts.effr = new Chart(document.getElementById("chart-effr"), {type:"line",
+    data:{labels:M.map(function(x){ return x.month; }), datasets:[{data:M.map(function(x){ return x.rate; }), borderColor:css("--bar-ink"), borderWidth:2, pointRadius:0, tension:0, fill:false}]},
+    options:{animation:false, responsive:true, maintainAspectRatio:false, scales:{x:{grid:{display:false}, ticks:{maxTicksLimit:7, color:css("--muted")}}, y:{beginAtZero:true, grid:{color:css("--rule")}, border:{display:false}, ticks:{callback:function(v){ return v+"%"; }}}},
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:function(it){ return it.raw.toFixed(2)+"%"; }}}}}});
   if(animate){ growOnView(l); growOnView(tg); }
 }
 function riskTables(){
@@ -843,6 +858,14 @@ function spreadView(){
   tbl("table-spread", ["Company","Period","Loans earn","Funding costs","Spread (points)","Math and source"], R.map(function(r){
     return [esc(CO(r.company)), esc(r.period), r.yield_pct.toFixed(2)+"%", r.cost_pct.toFixed(2)+"%", '<b>'+r.spread.toFixed(2)+'</b>', '<details class="src"><summary>math</summary><span>'+esc(r.math)+'</span></details>'+r.sources.map(srcCell).join("")]; }));
   document.getElementById("spread-na").innerHTML = S.unavailable.map(function(u){ return '<p><b>'+esc(CO(u.company))+'.</b> '+esc(u.why)+(u.evidence.length ? u.evidence.map(srcCell).join("") : "")+'</p>'; }).join("");
+}
+function ratesTable(){
+  var T = DATA.risk.rates;
+  tbl("table-rates", ["Company","Funding","Periods compared","Funding cost","Fed funds average","Share of the Fed move","Math and source"], T.rows.map(function(r){
+    return [esc(CO(r.company)), esc(r.series), esc(r.from_period)+" to "+esc(r.to_period), r.cost_from.toFixed(2)+"% \u2192 "+r.cost_to.toFixed(2)+"%", r.fed_from.toFixed(2)+"% \u2192 "+r.fed_to.toFixed(2)+"%",
+      r.share === null ? "\u2013" : '<b>'+Math.round(100*r.share)+'%</b>', '<details class="src"><summary>math</summary><span>'+esc(r.math)+'</span></details>'+r.sources.map(srcCell).join("")]; }));
+  document.getElementById("rates-fixed").innerHTML = T.fixed.map(function(f){ return '<p><b>'+esc(CO(f.company))+'.</b> '+esc(f.text)+'</p>'; }).join("");
+  document.getElementById("note-effr").textContent = "Monthly average of the daily effective federal funds rate, through "+T.last_date+". Source: "+T.source+".";
 }
 function dealLog(){
   var D = DATA.risk.deals, co = document.getElementById("pick-deal-co"), ty = document.getElementById("pick-deal-type");
@@ -904,7 +927,7 @@ fetch("data/summary.json", {cache:"no-cache"}).then(function(r){ if(!r.ok) throw
   sel.innerHTML = Object.keys(d.companies).map(function(t){ return '<option value="'+t+'">'+esc(shortName(d.companies[t].name))+' ('+t+')</option>'; }).join("");
   sel.addEventListener("change", function(){ company(sel.value); });
   document.getElementById("replay").addEventListener("click", function(){ playCompany(); });
-  takeaways(); plainEnglish(); compare(); analysis(); methodology(); board(); riskTables(); spreadView(); dealLog(); renderAll();
+  takeaways(); plainEnglish(); compare(); analysis(); methodology(); board(); riskTables(); spreadView(); ratesTable(); dealLog(); renderAll();
   window.addEventListener("hashchange", route); route();
   whenVisible(document.getElementById("chart-mix"), function(){ revealed.company = true; playCompany(); }, .35);
   document.getElementById("generated").textContent = "Data built "+d.generated.replace("T"," ").replace("+00:00"," UTC")+".";

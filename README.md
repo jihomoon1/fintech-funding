@@ -23,7 +23,8 @@ The output is a static website in `site/`. **Live site:** https://fintech-fundin
 6. **Why a snapshot at all.** The SEC's structured data leaves out values that companies tag with their own sub-labels (for example Affirm's securitization notes after March 2025), so the quarterly series mostly has one total-debt number. The 10-K snapshot recovers the split for the latest year.
 7. **Risk and deal figures.** Taken from the latest 10-Ks and recent 8-Ks into `data/risk_extract.json`. `scripts/verify_extract.py` checks each figure appears word for word in the filing text. That does not prove a label is right; the liquidity picks in `scripts/risk.py` were chosen by hand.
 8. **Latest quarter and spreads.** `scripts/fetch_10q.py` downloads the newest 10-Q for each company; the figures in `data/risk_extract_q3.json` (debt due, cash, unused credit, what happened to 2026 maturities) and `data/risk_extract_a.json` (loan yields and funding costs) were read from filings and checked by `scripts/verify_extract.py`; `scripts/curate_extract.py` writes the committed files.
-9. **Traceability.** `data/funding.csv` stores, for every value, the accession number, form type, period end and a link to the filing on sec.gov.
+9. **Rates.** `scripts/fetch_rates.py` downloads the daily effective federal funds rate from the New York Fed (`data/effr_daily.csv`). The Risk tab compares its change with the change in each company’s printed funding cost.
+10. **Traceability.** `data/funding.csv` stores, for every value, the accession number, form type, period end and a link to the filing on sec.gov.
 
 ## Limitations
 

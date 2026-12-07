@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T17:51:21+00:00",
+ "generated": "2026-12-07T19:29:52+00:00",
  "companies": {
   "HOOD": {
    "name": "Robinhood Markets, Inc.",
@@ -11487,7 +11487,7 @@
     "due": "November 15, 2026",
     "amount": 221.321,
     "status": "Outstanding; due after filing",
-    "detail": "Due November 15, 2026. The 10-Q was signed November 5, so how it was settled is not in the filings reviewed.",
+    "detail": "Due November 15, 2026. The 10-Q was signed November 5, so how it was settled is not in the filings reviewed. No 8-K covers it; the report for the quarter ending December 31, 2026 (due early 2027) should show it.",
     "evidence": "Unsecured debt Convertible senior notes: 2026 Notes \u2014 \u2014 2027 \u2014 221,321 221,255",
     "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
     "accession": "0001628280-26-071153",
@@ -11544,10 +11544,10 @@
    {
     "company": "XYZ",
     "instrument": "Warehouse funding facilities (10-K 2026 bucket, 466.942)",
-    "due": "2026 (various)",
+    "due": "Rolling (2026 in the 10-K)",
     "amount": 466.942,
-    "status": "Not stated",
-    "detail": "The 10-Q table starts at 2027, so repayment is only implied by the amount no longer being in the table. Warehouse lines also roll.",
+    "status": "Rolling, not a repayment signal",
+    "detail": "The balance sheet shows the current part of the warehouse facilities at 447.44 on September 30, 2026 against 466.94 at year-end. These lines are renewed or replaced as loans are repaid.",
     "evidence": "Warehouse funding facilities, current 447,437 466,942 Total current liabilities",
     "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
     "accession": "0001628280-26-069524",
@@ -11559,7 +11559,7 @@
     "due": "October 1, 2026",
     "amount": 1250.0,
     "status": "Outstanding; due the day after",
-    "detail": "Due October 1, 2026, one day after the quarter ended. The 10-Q does not say what was done.",
+    "detail": "Due October 1, 2026, one day after the quarter ended. The 10-Q does not say what was done and no 8-K covers it; the next annual report (due early 2027) should show it.",
     "evidence": "Fixed-rate 2.650 % notes 10/1/2026 2.78 % $ 1,250 $ 1,250",
     "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm",
     "accession": "0001633917-26-000088",
@@ -11571,7 +11571,7 @@
     "due": "June 9, 2026",
     "amount": 147.0,
     "status": "Not stated",
-    "detail": "Due June 9, 2026. The line shows a dash at September 30, 2026, but the 10-Q never says it was repaid.",
+    "detail": "Due June 9, 2026. The line shows a dash at September 30, 2026, but the 10-Q never says it was repaid. The next annual report (due early 2027) should settle it.",
     "evidence": "\u00a5 23 billion fixed-rate 0.972 % notes 6/9/2026 1.06 % \u2014 147",
     "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm",
     "accession": "0001633917-26-000088",
@@ -14987,6 +14987,648 @@
     }
    ],
    "headline": "Only two of the seven companies print enough to compare what their loans earn with what funding costs."
+  },
+  "rates": {
+   "rows": [
+    {
+     "company": "SOFI",
+     "series": "Interest-bearing deposits",
+     "from_period": "FY2024",
+     "to_period": "FY2025",
+     "cost_from": 4.11,
+     "cost_to": 3.4,
+     "fed_from": 5.147729083665339,
+     "fed_to": 4.21412,
+     "change_cost": -0.7100000000000004,
+     "change_fed": -0.9336090836653383,
+     "share": 0.760489601507034,
+     "math": "Funding cost 4.11% \u2192 3.40% = -0.71 points. Average Fed funds rate 5.15% \u2192 4.21% = -0.93 points. -0.71 \u00f7 -0.93 = 76% of the Fed\u2019s move.",
+     "sources": [
+      {
+       "evidence": "Total interest-bearing deposits 29,861,252 1,014,043 3.40 22,613,837 930,154 4.11",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
+       "accession": "0001818874-26-000013",
+       "form": "10-K"
+      },
+      {
+       "evidence": "Total interest-bearing deposits 29,861,252 1,014,043 3.40 22,613,837 930,154 4.11",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
+       "accession": "0001818874-26-000013",
+       "form": "10-K"
+      }
+     ]
+    },
+    {
+     "company": "SOFI",
+     "series": "Interest-bearing deposits",
+     "from_period": "9M2025",
+     "to_period": "9M2026",
+     "cost_from": 3.42,
+     "cost_to": 3.07,
+     "fed_from": 4.318404255319149,
+     "fed_to": 3.646666666666667,
+     "change_cost": -0.3500000000000001,
+     "change_fed": -0.6717375886524821,
+     "share": 0.5210367945943095,
+     "math": "Funding cost 3.42% \u2192 3.07% = -0.35 points. Average Fed funds rate 4.32% \u2192 3.65% = -0.67 points. -0.35 \u00f7 -0.67 = 52% of the Fed\u2019s move.",
+     "sources": [
+      {
+       "evidence": "Total interest-bearing deposits 42,804,057 984,031 3.07 28,301,726 723,532 3.42",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+       "accession": "0001818874-26-000070",
+       "form": "10-Q"
+      },
+      {
+       "evidence": "Total interest-bearing deposits 42,804,057 984,031 3.07 28,301,726 723,532 3.42",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+       "accession": "0001818874-26-000070",
+       "form": "10-Q"
+      }
+     ]
+    },
+    {
+     "company": "SOFI",
+     "series": "Warehouse facilities",
+     "from_period": "FY2024",
+     "to_period": "FY2025",
+     "cost_from": 6.29,
+     "cost_to": 5.31,
+     "fed_from": 5.147729083665339,
+     "fed_to": 4.21412,
+     "change_cost": -0.9800000000000004,
+     "change_fed": -0.9336090836653383,
+     "share": 1.0496898725026667,
+     "math": "Funding cost 6.29% \u2192 5.31% = -0.98 points. Average Fed funds rate 5.15% \u2192 4.21% = -0.93 points. -0.98 \u00f7 -0.93 = 105% of the Fed\u2019s move.",
+     "sources": [
+      {
+       "evidence": "Warehouse facilities 1,667,619 88,471 5.31 1,555,603 97,781 6.29",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
+       "accession": "0001818874-26-000013",
+       "form": "10-K"
+      },
+      {
+       "evidence": "Warehouse facilities 1,667,619 88,471 5.31 1,555,603 97,781 6.29",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
+       "accession": "0001818874-26-000013",
+       "form": "10-K"
+      }
+     ]
+    },
+    {
+     "company": "SOFI",
+     "series": "Warehouse facilities",
+     "from_period": "9M2025",
+     "to_period": "9M2026",
+     "cost_from": 5.3,
+     "cost_to": 4.58,
+     "fed_from": 4.318404255319149,
+     "fed_to": 3.646666666666667,
+     "change_cost": -0.7199999999999998,
+     "change_fed": -0.6717375886524821,
+     "share": 1.071847120308293,
+     "math": "Funding cost 5.30% \u2192 4.58% = -0.72 points. Average Fed funds rate 4.32% \u2192 3.65% = -0.67 points. -0.72 \u00f7 -0.67 = 107% of the Fed\u2019s move.",
+     "sources": [
+      {
+       "evidence": "Warehouse facilities 1,323,658 45,367 4.58 2,075,066 82,229 5.30",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+       "accession": "0001818874-26-000070",
+       "form": "10-Q"
+      },
+      {
+       "evidence": "Warehouse facilities 1,323,658 45,367 4.58 2,075,066 82,229 5.30",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+       "accession": "0001818874-26-000070",
+       "form": "10-Q"
+      }
+     ]
+    },
+    {
+     "company": "SOFI",
+     "series": "Securitization debt",
+     "from_period": "FY2024",
+     "to_period": "FY2025",
+     "cost_from": 3.81,
+     "cost_to": 3.45,
+     "fed_from": 5.147729083665339,
+     "fed_to": 4.21412,
+     "change_cost": -0.3599999999999999,
+     "change_fed": -0.9336090836653383,
+     "share": 0.3856003613275099,
+     "math": "Funding cost 3.81% \u2192 3.45% = -0.36 points. Average Fed funds rate 5.15% \u2192 4.21% = -0.93 points. -0.36 \u00f7 -0.93 = 39% of the Fed\u2019s move.",
+     "sources": [
+      {
+       "evidence": "Securitization debt 62,650 2,163 3.45 188,855 7,197 3.81",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
+       "accession": "0001818874-26-000013",
+       "form": "10-K"
+      },
+      {
+       "evidence": "Securitization debt 62,650 2,163 3.45 188,855 7,197 3.81",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
+       "accession": "0001818874-26-000013",
+       "form": "10-K"
+      }
+     ]
+    },
+    {
+     "company": "SOFI",
+     "series": "Securitization debt",
+     "from_period": "9M2025",
+     "to_period": "9M2026",
+     "cost_from": 3.41,
+     "cost_to": 3.59,
+     "fed_from": 4.318404255319149,
+     "fed_to": 3.646666666666667,
+     "change_cost": 0.17999999999999972,
+     "change_fed": -0.6717375886524821,
+     "share": -0.26796178007707294,
+     "math": "Funding cost 3.41% \u2192 3.59% = +0.18 points. Average Fed funds rate 4.32% \u2192 3.65% = -0.67 points. +0.18 \u00f7 -0.67 = -27% of the Fed\u2019s move.",
+     "sources": [
+      {
+       "evidence": "Securitization debt 49,872 1,340 3.59 64,912 1,658 3.41",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+       "accession": "0001818874-26-000070",
+       "form": "10-Q"
+      },
+      {
+       "evidence": "Securitization debt 49,872 1,340 3.59 64,912 1,658 3.41",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+       "accession": "0001818874-26-000070",
+       "form": "10-Q"
+      }
+     ]
+    },
+    {
+     "company": "SOFI",
+     "series": "All interest-bearing liabilities",
+     "from_period": "FY2024",
+     "to_period": "FY2025",
+     "cost_from": 4.17,
+     "cost_to": 3.47,
+     "fed_from": 5.147729083665339,
+     "fed_to": 4.21412,
+     "change_cost": -0.6999999999999997,
+     "change_fed": -0.9336090836653383,
+     "share": 0.7497784803590469,
+     "math": "Funding cost 4.17% \u2192 3.47% = -0.70 points. Average Fed funds rate 5.15% \u2192 4.21% = -0.93 points. -0.70 \u00f7 -0.93 = 75% of the Fed\u2019s move.",
+     "sources": [
+      {
+       "evidence": "Total interest-bearing liabilities 33,350,061 1,156,243 3.47 26,143,522 1,091,336 4.17",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
+       "accession": "0001818874-26-000013",
+       "form": "10-K"
+      },
+      {
+       "evidence": "Total interest-bearing liabilities 33,350,061 1,156,243 3.47",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
+       "accession": "0001818874-26-000013",
+       "form": "10-K"
+      }
+     ]
+    },
+    {
+     "company": "SOFI",
+     "series": "All interest-bearing liabilities",
+     "from_period": "9M2025",
+     "to_period": "9M2026",
+     "cost_from": 3.51,
+     "cost_to": 3.11,
+     "fed_from": 4.318404255319149,
+     "fed_to": 3.646666666666667,
+     "change_cost": -0.3999999999999999,
+     "change_fed": -0.6717375886524821,
+     "share": 0.5954706223934962,
+     "math": "Funding cost 3.51% \u2192 3.11% = -0.40 points. Average Fed funds rate 4.32% \u2192 3.65% = -0.67 points. -0.40 \u00f7 -0.67 = 60% of the Fed\u2019s move.",
+     "sources": [
+      {
+       "evidence": "Total interest-bearing liabilities 46,172,910 1,074,052 3.11 32,199,487 846,101 3.51",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+       "accession": "0001818874-26-000070",
+       "form": "10-Q"
+      },
+      {
+       "evidence": "Total interest-bearing liabilities 46,172,910 1,074,052 3.11",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+       "accession": "0001818874-26-000070",
+       "form": "10-Q"
+      }
+     ]
+    },
+    {
+     "company": "HOOD",
+     "series": "Credit card funding trust",
+     "from_period": "FY2024",
+     "to_period": "FY2025",
+     "cost_from": 7.81,
+     "cost_to": 6.16,
+     "fed_from": 5.147729083665339,
+     "fed_to": 4.21412,
+     "change_cost": -1.6499999999999995,
+     "change_fed": -0.9336090836653383,
+     "share": 1.7673349894177537,
+     "math": "Funding cost 7.81% \u2192 6.16% = -1.65 points. Average Fed funds rate 5.15% \u2192 4.21% = -0.93 points. -1.65 \u00f7 -0.93 = 177% of the Fed\u2019s move.",
+     "sources": [
+      {
+       "evidence": "For the year ended December 31, 2024, the weighted average interest rate of the SVB and Barclays arrangements was 7.81 %.",
+       "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/hood-20251231.htm",
+       "accession": "0001783879-26-000023",
+       "form": "10-K"
+      },
+      {
+       "evidence": "For the year ended December 31, 2025, the weighted average interest rate of the SVB, Barclays, WF, and Truist Bank arrangements was 6.16 %.",
+       "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/hood-20251231.htm",
+       "accession": "0001783879-26-000023",
+       "form": "10-K"
+      }
+     ]
+    },
+    {
+     "company": "AFRM",
+     "series": "Funding costs (calculated)",
+     "from_period": "FY2025",
+     "to_period": "FY2026",
+     "cost_from": 7.211033898305084,
+     "cost_to": 6.053546666666667,
+     "fed_from": 4.651,
+     "fed_to": 3.8696800000000002,
+     "change_cost": -1.1574872316384175,
+     "change_fed": -0.7813199999999996,
+     "share": 1.481450918494878,
+     "math": "Funding cost 7.21% \u2192 6.05% = -1.16 points. Average Fed funds rate 4.65% \u2192 3.87% = -0.78 points. -1.16 \u00f7 -0.78 = 148% of the Fed\u2019s move.",
+     "sources": [
+      {
+       "evidence": "Funding costs 454,016 425,451 344,253 Processing and servicing",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
+       "accession": "0001628280-26-059279",
+       "form": "10-K"
+      },
+      {
+       "evidence": "The average total of funding debt from warehouses and securitizations for the year ended June 30, 2026 was $7.5 billion, compared to $5.9 billion",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
+       "accession": "0001628280-26-059279",
+       "form": "10-K"
+      },
+      {
+       "evidence": "Funding costs 454,016 425,451 344,253 Processing and servicing",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
+       "accession": "0001628280-26-059279",
+       "form": "10-K"
+      },
+      {
+       "evidence": "The average total of funding debt from warehouses and securitizations for the year ended June 30, 2026 was $7.5 billion, compared to $5.9 billion",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
+       "accession": "0001628280-26-059279",
+       "form": "10-K"
+      }
+     ]
+    },
+    {
+     "company": "AFRM",
+     "series": "Funding costs (calculated)",
+     "from_period": "Q1 FY2026",
+     "to_period": "Q1 FY2027",
+     "cost_from": 6.770892307692308,
+     "cost_to": 6.039235955056179,
+     "fed_from": 4.2959375,
+     "fed_to": 3.667846153846154,
+     "change_cost": -0.7316563526361293,
+     "change_fed": -0.628091346153846,
+     "share": 1.1648884467465914,
+     "math": "Funding cost 6.77% \u2192 6.04% = -0.73 points. Average Fed funds rate 4.30% \u2192 3.67% = -0.63 points. -0.73 \u00f7 -0.63 = 116% of the Fed\u2019s move.",
+     "sources": [
+      {
+       "evidence": "Funding costs 134,373 110,027 Processing and servicing 168,808 133,807",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+       "accession": "0001628280-26-071153",
+       "form": "10-Q"
+      },
+      {
+       "evidence": "The average total of funding debt from warehouses and securitizations for the three months ended September 30, 2026 was $8.9 billion, compared to $6.5 billion",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+       "accession": "0001628280-26-071153",
+       "form": "10-Q"
+      },
+      {
+       "evidence": "Funding costs 134,373 110,027 Processing and servicing 168,808 133,807",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+       "accession": "0001628280-26-071153",
+       "form": "10-Q"
+      },
+      {
+       "evidence": "The average total of funding debt from warehouses and securitizations for the three months ended September 30, 2026 was $8.9 billion, compared to $6.5 billion",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026071153/afrm-20260930.htm",
+       "accession": "0001628280-26-071153",
+       "form": "10-Q"
+      }
+     ]
+    }
+   ],
+   "monthly": [
+    {
+     "month": "2021-01",
+     "rate": 0.08526315789473683
+    },
+    {
+     "month": "2021-02",
+     "rate": 0.07578947368421053
+    },
+    {
+     "month": "2021-03",
+     "rate": 0.06956521739130435
+    },
+    {
+     "month": "2021-04",
+     "rate": 0.06863636363636365
+    },
+    {
+     "month": "2021-05",
+     "rate": 0.0595
+    },
+    {
+     "month": "2021-06",
+     "rate": 0.07727272727272727
+    },
+    {
+     "month": "2021-07",
+     "rate": 0.09857142857142859
+    },
+    {
+     "month": "2021-08",
+     "rate": 0.09318181818181817
+    },
+    {
+     "month": "2021-09",
+     "rate": 0.07904761904761906
+    },
+    {
+     "month": "2021-10",
+     "rate": 0.0795
+    },
+    {
+     "month": "2021-11",
+     "rate": 0.0795
+    },
+    {
+     "month": "2021-12",
+     "rate": 0.07956521739130436
+    },
+    {
+     "month": "2022-01",
+     "rate": 0.08
+    },
+    {
+     "month": "2022-02",
+     "rate": 0.08
+    },
+    {
+     "month": "2022-03",
+     "rate": 0.19956521739130434
+    },
+    {
+     "month": "2022-04",
+     "rate": 0.33
+    },
+    {
+     "month": "2022-05",
+     "rate": 0.7585714285714286
+    },
+    {
+     "month": "2022-06",
+     "rate": 1.187142857142857
+    },
+    {
+     "month": "2022-07",
+     "rate": 1.6545
+    },
+    {
+     "month": "2022-08",
+     "rate": 2.33
+    },
+    {
+     "month": "2022-09",
+     "rate": 2.58
+    },
+    {
+     "month": "2022-10",
+     "rate": 3.08
+    },
+    {
+     "month": "2022-11",
+     "rate": 3.755
+    },
+    {
+     "month": "2022-12",
+     "rate": 4.091904761904762
+    },
+    {
+     "month": "2023-01",
+     "rate": 4.33
+    },
+    {
+     "month": "2023-02",
+     "rate": 4.565263157894737
+    },
+    {
+     "month": "2023-03",
+     "rate": 4.65304347826087
+    },
+    {
+     "month": "2023-04",
+     "rate": 4.83
+    },
+    {
+     "month": "2023-05",
+     "rate": 5.045909090909091
+    },
+    {
+     "month": "2023-06",
+     "rate": 5.075714285714286
+    },
+    {
+     "month": "2023-07",
+     "rate": 5.117
+    },
+    {
+     "month": "2023-08",
+     "rate": 5.33
+    },
+    {
+     "month": "2023-09",
+     "rate": 5.33
+    },
+    {
+     "month": "2023-10",
+     "rate": 5.33
+    },
+    {
+     "month": "2023-11",
+     "rate": 5.33
+    },
+    {
+     "month": "2023-12",
+     "rate": 5.33
+    },
+    {
+     "month": "2024-01",
+     "rate": 5.33
+    },
+    {
+     "month": "2024-02",
+     "rate": 5.33
+    },
+    {
+     "month": "2024-03",
+     "rate": 5.33
+    },
+    {
+     "month": "2024-04",
+     "rate": 5.33
+    },
+    {
+     "month": "2024-05",
+     "rate": 5.33
+    },
+    {
+     "month": "2024-06",
+     "rate": 5.33
+    },
+    {
+     "month": "2024-07",
+     "rate": 5.33
+    },
+    {
+     "month": "2024-08",
+     "rate": 5.33
+    },
+    {
+     "month": "2024-09",
+     "rate": 5.13
+    },
+    {
+     "month": "2024-10",
+     "rate": 4.83
+    },
+    {
+     "month": "2024-11",
+     "rate": 4.645789473684211
+    },
+    {
+     "month": "2024-12",
+     "rate": 4.484761904761905
+    },
+    {
+     "month": "2025-01",
+     "rate": 4.33
+    },
+    {
+     "month": "2025-02",
+     "rate": 4.33
+    },
+    {
+     "month": "2025-03",
+     "rate": 4.33
+    },
+    {
+     "month": "2025-04",
+     "rate": 4.33
+    },
+    {
+     "month": "2025-05",
+     "rate": 4.33
+    },
+    {
+     "month": "2025-06",
+     "rate": 4.33
+    },
+    {
+     "month": "2025-07",
+     "rate": 4.33
+    },
+    {
+     "month": "2025-08",
+     "rate": 4.33
+    },
+    {
+     "month": "2025-09",
+     "rate": 4.226190476190476
+    },
+    {
+     "month": "2025-10",
+     "rate": 4.082272727272727
+    },
+    {
+     "month": "2025-11",
+     "rate": 3.876666666666667
+    },
+    {
+     "month": "2025-12",
+     "rate": 3.730909090909091
+    },
+    {
+     "month": "2026-01",
+     "rate": 3.6399999999999997
+    },
+    {
+     "month": "2026-02",
+     "rate": 3.6399999999999997
+    },
+    {
+     "month": "2026-03",
+     "rate": 3.64
+    },
+    {
+     "month": "2026-04",
+     "rate": 3.64
+    },
+    {
+     "month": "2026-05",
+     "rate": 3.628
+    },
+    {
+     "month": "2026-06",
+     "rate": 3.625238095238095
+    },
+    {
+     "month": "2026-07",
+     "rate": 3.6282608695652177
+    },
+    {
+     "month": "2026-08",
+     "rate": 3.6300000000000003
+    },
+    {
+     "month": "2026-09",
+     "rate": 3.7490476190476194
+    },
+    {
+     "month": "2026-10",
+     "rate": 3.8800000000000003
+    },
+    {
+     "month": "2026-11",
+     "rate": 3.880526315789474
+    }
+   ],
+   "last_date": "2026-12-04",
+   "source": "Effective federal funds rate (EFFR), New York Fed, https://markets.newyorkfed.org",
+   "fixed": [
+    {
+     "company": "XYZ",
+     "text": "Block\u2019s notes are fixed-rate (coupons from 0.25% to 6.5%), so its note interest does not move with the Fed until the notes are replaced."
+    },
+    {
+     "company": "COIN",
+     "text": "Coinbase\u2019s notes are fixed-rate (0% to 3.625% coupons), so the same applies."
+    },
+    {
+     "company": "PYPL",
+     "text": "PayPal\u2019s notes are almost all fixed-rate; one $450 million note due 2028 floats with the compounded SOFR rate."
+    },
+    {
+     "company": "UPST",
+     "text": "Upstart\u2019s warehouse lines are priced as a spread over a benchmark rate (2.4% to 5.5% above it), so they move with rates; its convertible notes are fixed."
+    }
+   ]
   },
   "scorecard": [
    {

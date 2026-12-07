@@ -94,3 +94,8 @@ The current part of PayPal's debt is now read from each 10-Q and 10-K (`scripts/
 - Upstart: not computed. Interest expense over average warehouse, risk retention and securitization debt gives 12.6%, against printed warehouse rates of about 5 to 6%, and the 10-Q reclassified convertible interest into the line without restating 2025.
 - Robinhood: card yield is net of funding cost; margin loans have no printed funding rate.
 - Block, PayPal, Coinbase: loan income is not separable from other revenue.
+
+## Update, December 7, 2026: rate sensitivity and two companies not yet added
+- Rate sensitivity covers only the funding costs that companies print: SoFi (four lines), Robinhood’s card trust (one year pair) and Affirm (calculated). Each row compares two periods, so it is a clue, not a measurement.
+- Block, Coinbase and PayPal notes are fixed-rate, so no comparison is made; Upstart’s printed warehouse rates are not comparable year to year.
+- Happen, Inc. (LendingClub until June 2026, ticker HAPN) and Dave (DAVE) were downloaded and their year-end funding checked against the balance sheet, but they are NOT on the site: they still need quarterly tag maps and written filing quotes. Work in progress is not published.

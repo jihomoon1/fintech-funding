@@ -113,18 +113,18 @@ def repayments(q3):
     text = {
         ("HOOD", 839.0): ("Revolving, not repaid", "Outstanding balance of principal and interest rose from 602 at December 31, 2025 to 839. It borrows and repays on a rolling basis."),
         ("SOFI", 428.022): ("Due after the quarter: paid in cash", "Still outstanding at September 30, 2026. The 10-Q says it matured October 15, 2026 and was settled entirely in cash."),
-        ("AFRM", 221.321): ("Outstanding; due after filing", "Due November 15, 2026. The 10-Q was signed November 5, so how it was settled is not in the filings reviewed."),
+        ("AFRM", 221.321): ("Outstanding; due after filing", "Due November 15, 2026. The 10-Q was signed November 5, so how it was settled is not in the filings reviewed. No 8-K covers it; the report for the quarter ending December 31, 2026 (due early 2027) should show it."),
         ("COIN", 1273.013): ("Repaid", "Paid at maturity on June 1, 2026. The cash flow statement shows repayment of long-term debt of 1,273.013. The 10-Q does not say whether any was settled in shares."),
         ("UPST", 66.5): ("Repaid in cash", "Paid at maturity in August 2026 (10-Q: $66.5 million plus interest)."),
         ("XYZ", 1000.0): ("Repaid in cash", "Paid at maturity on June 1, 2026."),
         ("XYZ", 575.0): ("Repaid in cash", "Paid on May 1, 2026. No conversion to shares."),
-        ("XYZ", 466.942): ("Not stated", "The 10-Q table starts at 2027, so repayment is only implied by the amount no longer being in the table. Warehouse lines also roll."),
-        ("PYPL", 1250.0): ("Outstanding; due the day after", "Due October 1, 2026, one day after the quarter ended. The 10-Q does not say what was done."),
-        ("PYPL", 147.0): ("Not stated", "Due June 9, 2026. The line shows a dash at September 30, 2026, but the 10-Q never says it was repaid."),
+        ("XYZ", 466.942): ("Rolling, not a repayment signal", "The balance sheet shows the current part of the warehouse facilities at 447.44 on September 30, 2026 against 466.94 at year-end. These lines are renewed or replaced as loans are repaid."),
+        ("PYPL", 1250.0): ("Outstanding; due the day after", "Due October 1, 2026, one day after the quarter ended. The 10-Q does not say what was done and no 8-K covers it; the next annual report (due early 2027) should show it."),
+        ("PYPL", 147.0): ("Not stated", "Due June 9, 2026. The line shows a dash at September 30, 2026, but the 10-Q never says it was repaid. The next annual report (due early 2027) should settle it."),
         ("PYPL", 200.0): ("Outstanding", "Commercial paper stays in short-term debt: 200 at both December 31, 2025 and September 30, 2026."),
     }
     dues = {("HOOD", 839.0): "Revolving (2026 in the 10-K)", ("SOFI", 428.022): "October 15, 2026", ("AFRM", 221.321): "November 15, 2026", ("COIN", 1273.013): "June 1, 2026",
-            ("UPST", 66.5): "August 15, 2026", ("XYZ", 1000.0): "June 1, 2026", ("XYZ", 575.0): "May 1, 2026", ("XYZ", 466.942): "2026 (various)",
+            ("UPST", 66.5): "August 15, 2026", ("XYZ", 1000.0): "June 1, 2026", ("XYZ", 575.0): "May 1, 2026", ("XYZ", 466.942): "Rolling (2026 in the 10-K)",
             ("PYPL", 1250.0): "October 1, 2026", ("PYPL", 147.0): "June 9, 2026", ("PYPL", 200.0): "Within 397 days"}
     chosen = {}
     for tk in TICKERS:
@@ -378,6 +378,66 @@ def spread(ea):
                 headline="Only two of the seven companies print enough to compare what their loans earn with what funding costs.")
 
 
+# ---- rate sensitivity: how much of the Fed's rate change reached each funding cost ----
+import csv as _csv
+import datetime as _dt
+
+
+def _effr():
+    return {r["date"]: float(r["effr_percent"]) for r in _csv.DictReader(open(ROOT / "data" / "effr_daily.csv"))}
+
+
+def _avg(effr, start, end):
+    v = [x for d, x in effr.items() if start <= d <= end]
+    assert len(v) > 20, (start, end, len(v))
+    return sum(v) / len(v), len(v)
+
+
+def rates(ea, spr):
+    effr = _effr()
+    P = {  # period label -> (start, end) of the days the figure covers
+        "FY2024": ("2024-01-01", "2024-12-31"), "FY2025": ("2025-01-01", "2025-12-31"), "9M2025": ("2025-01-01", "2025-09-30"), "9M2026": ("2026-01-01", "2026-09-30"),
+        "AFRM FY2025": ("2024-07-01", "2025-06-30"), "AFRM FY2026": ("2025-07-01", "2026-06-30"), "AFRM Q1 FY2026": ("2025-07-01", "2025-09-30"), "AFRM Q1 FY2027": ("2026-07-01", "2026-09-30"),
+    }
+    series = []   # (company, series name, [(period key, value, source items)])
+
+    def printed(tk, contains, periods):
+        out = []
+        for per in periods:
+            x = next(x for x in ea[tk]["spread"] if x["role"] == "printed_funding_cost" and x["period"] == per and contains.lower() in x["label"].lower())
+            out.append((per, x["value"], [ev(x)]))
+        return out
+
+    for name, contains in (("Interest-bearing deposits", "Total interest-bearing deposits"), ("Warehouse facilities", "Warehouse facilities"),
+                           ("Securitization debt", "Securitization debt"), ("All interest-bearing liabilities", "Total interest-bearing liabilities")):
+        series.append(("SOFI", name, printed("SOFI", contains, ["FY2024", "FY2025", "9M2025", "9M2026"])))
+    series.append(("HOOD", "Credit card funding trust", printed("HOOD", "Credit Card Funding Trust weighted", ["FY2024", "FY2025"])))
+    amap = {"AFRM FY2025": "Fiscal 2025 (year to June 2025)", "AFRM FY2026": "Fiscal 2026 (year to June 2026)", "AFRM Q1 FY2026": "Quarter to September 2025, annualized", "AFRM Q1 FY2027": "Quarter to September 2026, annualized"}
+    series.append(("AFRM", "Funding costs (calculated)", [(k, next(r for r in spr["rows"] if r["company"] == "AFRM" and r["period"] == v)["cost_pct"],
+                                                           next(r for r in spr["rows"] if r["company"] == "AFRM" and r["period"] == v)["sources"][2:]) for k, v in amap.items()]))
+    pairs = {"SOFI": [("FY2024", "FY2025"), ("9M2025", "9M2026")], "HOOD": [("FY2024", "FY2025")], "AFRM": [("AFRM FY2025", "AFRM FY2026"), ("AFRM Q1 FY2026", "AFRM Q1 FY2027")]}
+    rows = []
+    for tk, name, pts in series:
+        d = {k: (v, src) for k, v, src in pts}
+        for a, b in pairs[tk]:
+            fa, fb = _avg(effr, *P[a])[0], _avg(effr, *P[b])[0]
+            ca, cb = d[a][0], d[b][0]
+            dc, df = cb - ca, fb - fa
+            rows.append(dict(company=tk, series=name, from_period=a.replace("AFRM ", ""), to_period=b.replace("AFRM ", ""), cost_from=ca, cost_to=cb, fed_from=fa, fed_to=fb,
+                             change_cost=dc, change_fed=df, share=(dc / df if abs(df) > 0.05 else None),
+                             math=f"Funding cost {ca:.2f}% → {cb:.2f}% = {dc:+.2f} points. Average Fed funds rate {fa:.2f}% → {fb:.2f}% = {df:+.2f} points. {dc:+.2f} ÷ {df:+.2f} = {dc / df * 100:.0f}% of the Fed’s move.",
+                             sources=d[a][1] + d[b][1]))
+    monthly = {}
+    for dte, x in effr.items():
+        monthly.setdefault(dte[:7], []).append(x)
+    return dict(rows=rows, monthly=[dict(month=k, rate=sum(v) / len(v)) for k, v in sorted(monthly.items()) if len(v) >= 10], last_date=max(effr),
+                source="Effective federal funds rate (EFFR), New York Fed, https://markets.newyorkfed.org",
+                fixed=[dict(company="XYZ", text="Block’s notes are fixed-rate (coupons from 0.25% to 6.5%), so its note interest does not move with the Fed until the notes are replaced."),
+                       dict(company="COIN", text="Coinbase’s notes are fixed-rate (0% to 3.625% coupons), so the same applies."),
+                       dict(company="PYPL", text="PayPal’s notes are almost all fixed-rate; one $450 million note due 2028 floats with the compounded SOFR rate."),
+                       dict(company="UPST", text="Upstart’s warehouse lines are priced as a spread over a benchmark rate (2.4% to 5.5% above it), so they move with rates; its convertible notes are fixed.")])
+
+
 def scorecard(summary, kpis, mat, liq, cap, cred, spr):
     tang = {r["company"]: r for r in cap["tangible"]}
     loan = {"HOOD": "Credit card", "SOFI": "All loans", "AFRM": "Consumer loans held", "UPST": "Loans on balance sheet", "XYZ": "Buy-now-pay-later receivables", "PYPL": "Consumer loans"}
@@ -400,5 +460,6 @@ def build(summary, kpis):
     cred = credit(ex)
     cap = capital(ex, summary, q3)
     spr = spread(load_a())
+    rts = rates(load_a(), spr)
     return dict(as_of=AS_OF, maturity=mat, repayments=repayments(q3), liquidity=liq, cost=cost(ex), credit=cred, capital=cap, deals=deals(ex, q3), hood=balance_sheet(ex),
-                spread=spr, scorecard=scorecard(summary, kpis, mat, liq, cap, cred, spr))
+                spread=spr, rates=rts, scorecard=scorecard(summary, kpis, mat, liq, cap, cred, spr))
