@@ -88,3 +88,9 @@ The current part of PayPal's debt is now read from each 10-Q and 10-K (`scripts/
 - Debt sold after September 30, 2026 is in the deal log but not the maturity wall: Block $2,870 million (December 1, 2026), Robinhood $500 million (October 15, 2026), Upstart $200 million revolver.
 - Robinhood's Credit Card Funding Trust: the 10-Q gives a 1,550 limit and 839 outstanding, but not the usable amount, so no Trust capacity is counted.
 - Block and PayPal revolver sizes: PayPal's 5,000 is the 10-K figure (the 10-Q gives a combined 5,600 with the Paidy loan).
+
+## Update, December 7, 2026: loan spreads
+- Computed only for SoFi (both rates printed) and Affirm (calculated from printed dollars and printed average balances, with the quarter annualized by four).
+- Upstart: not computed. Interest expense over average warehouse, risk retention and securitization debt gives 12.6%, against printed warehouse rates of about 5 to 6%, and the 10-Q reclassified convertible interest into the line without restating 2025.
+- Robinhood: card yield is net of funding cost; margin loans have no printed funding rate.
+- Block, PayPal, Coinbase: loan income is not separable from other revenue.

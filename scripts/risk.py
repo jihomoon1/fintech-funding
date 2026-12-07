@@ -321,7 +321,64 @@ def balance_sheet(ex):
              f"Equity share of the whole balance sheet: {m2(equity)} ÷ ({m2(equity)} + {m2(28986.0)}) = {wide:.1f}%. ($M)")
 
 
-def scorecard(summary, kpis, mat, liq, cap, cred):
+def load_a():
+    return json.loads((ROOT / "data" / "risk_extract_a.json").read_text())
+
+
+def spread(ea):
+    """What the loans earn minus what the funding costs, only where the filings allow it (SoFi, Affirm).
+    SoFi prints both rates. Affirm prints neither, so each is calculated from printed dollars and printed average balances."""
+    def sp(tk, role, period, contains=""):
+        hits = [x for x in ea[tk]["spread"] if x["role"] == role and x["period"].startswith(period) and contains.lower() in x["label"].lower()]
+        assert hits, (tk, role, period, contains)
+        return hits[0]
+
+    rows = []
+    for period, label in (("FY2024", "Fiscal 2024"), ("FY2025", "Fiscal 2025"), ("9M2025", "Nine months to September 2025"), ("9M2026", "Nine months to September 2026")):
+        y = sp("SOFI", "printed_yield", period, "Loans average yield")
+        c = sp("SOFI", "printed_funding_cost", period, "Total interest-bearing liabilities")
+        n = sp("SOFI", "printed_nim", period)
+        rows.append(dict(company="SOFI", period=label, yield_pct=y["value"], cost_pct=c["value"], spread=round(y["value"] - c["value"], 2), nim=n["value"], method="Both rates printed in SoFi’s average balance table",
+                         math=f"{y['value']:.2f}% loan yield − {c['value']:.2f}% average cost of all interest-bearing liabilities = {y['value'] - c['value']:.2f} points. Net interest margin as printed: {n['value']:.2f}%.",
+                         sources=[ev(y), ev(c)]))
+    for period, label, mult in (("FY2025", "Fiscal 2025 (year to June 2025)", 1), ("FY2026", "Fiscal 2026 (year to June 2026)", 1),
+                                ("3M Sep 2025", "Quarter to September 2025, annualized", 4), ("3M Sep 2026", "Quarter to September 2026, annualized", 4)):
+        inc, loans = sp("AFRM", "loan_interest_income", period), sp("AFRM", "avg_loans_printed", period)
+        fc, debt = sp("AFRM", "funding_interest_expense", period), sp("AFRM", "avg_funding_printed", period)
+        yv, cv = mult * inc["value"] / loans["value"] * 100, mult * fc["value"] / debt["value"] * 100
+        tag = f"{mult} × " if mult != 1 else ""
+        rows.append(dict(company="AFRM", period=label, yield_pct=yv, cost_pct=cv, spread=round(yv - cv, 2), nim=None, method="Calculated from printed dollars and printed average balances",
+                         math=f"Yield: {tag}{m2(inc['value'])} interest income ÷ {m2(loans['value'])} average loans = {yv:.2f}%. Cost: {tag}{m2(fc['value'])} funding costs ÷ {m2(debt['value'])} average funding debt (printed rounded to $0.1 billion) = {cv:.2f}%. ($M)",
+                         sources=[ev(inc), ev(loans), ev(fc), ev(debt)]))
+    rows.sort(key=lambda r: (["SOFI", "AFRM"].index(r["company"]), ["Fiscal 2024", "Fiscal 2025", "Fiscal 2025 (year to June 2025)", "Fiscal 2026 (year to June 2026)", "Nine months to September 2025", "Quarter to September 2025, annualized", "Nine months to September 2026", "Quarter to September 2026, annualized"].index(r["period"])))
+    # Upstart: show why it is not computed
+    u = lambda role, period, contains="": sp("UPST", role, period, contains)
+    inc, exp = u("loan_interest_income", "FY2025", "Total Company"), u("funding_interest_expense", "FY2025", "Total Company")
+    wb, wr, sb = u("debt_begin", "FY2025", "Warehouse"), u("debt_end", "FY2025", "Warehouse"), u("debt_begin_securitization_notes", "FY2025")
+    se, rr = u("debt_end_securitization_notes", "FY2025"), u("debt_end_risk_retention", "FY2025")
+    begin, end = wb["value"] + sb["value"], wr["value"] + se["value"] + rr["value"]
+    avg = (begin + end) / 2
+    implied = 100 * exp["value"] / avg
+    unavailable = [
+        dict(company="UPST", why=f"Computing it gives a funding cost that cannot be right. Interest expense {m2(exp['value'])} ÷ average funding of warehouse, risk retention and securitization debt {m2(avg)} (the average of {m2(begin)} and {m2(end)}) = {implied:.1f}%, but its warehouse rates are about 5 to 6%. The expense line includes more than interest on these balances, and the 10-Q changed what the line holds without restating the prior year.",
+             evidence=[ev(exp), ev(wr)]),
+    ]
+    def one(tk, role, period, contains, why):
+        x = sp(tk, role, period, contains)
+        return x
+    cardn, margin, trust = sp("HOOD", "printed_yield", "FY2025", "Credit card"), sp("HOOD", "printed_yield", "FY2025", "Margin"), sp("HOOD", "printed_funding_cost", "FY2025", "Trust")
+    unavailable.append(dict(company="HOOD", why=f"Its credit card yield of {cardn['value']:.2f}% is already net of funding cost, so it cannot be set against the Credit Card Funding Trust’s {trust['value']:.2f}% rate. Margin loans (yield {margin['value']:.2f}%) are funded by customer cash and securities lending, which have no printed rate.",
+                            evidence=[ev(cardn), ev(trust), ev(margin)]))
+    wh = sp("XYZ", "funding_interest_expense", "FY2025")
+    unavailable.append(dict(company="XYZ", why=f"Block prints warehouse interest ({m2(wh['value'])} in 2025, recorded inside general and administrative expense) but its loan revenue is fees, not interest, so there is no yield to compare.", evidence=[ev(wh)]))
+    unavailable.append(dict(company="PYPL", why="PayPal prints no interest on its loans and no funding cost for them. Its loan revenue sits inside transaction revenue, and its debt funds the whole company.", evidence=[]))
+    ci = sp("COIN", "loan_interest_income", "FY2025")
+    unavailable.append(dict(company="COIN", why=f"Coinbase’s “interest and finance fee income” ({m2(ci['value'])} in 2025) mixes interest on customer funds with loan interest and fees, and its interest expense is mostly coupons on corporate notes, so neither side isolates the loans.", evidence=[ev(ci)]))
+    return dict(rows=rows, unavailable=unavailable,
+                headline="Only two of the seven companies print enough to compare what their loans earn with what funding costs.")
+
+
+def scorecard(summary, kpis, mat, liq, cap, cred, spr):
     tang = {r["company"]: r for r in cap["tangible"]}
     loan = {"HOOD": "Credit card", "SOFI": "All loans", "AFRM": "Consumer loans held", "UPST": "Loans on balance sheet", "XYZ": "Buy-now-pay-later receivables", "PYPL": "Consumer loans"}
     rows = []
@@ -332,7 +389,7 @@ def scorecard(summary, kpis, mat, liq, cap, cred):
                          equity_share=summary[tk]["snapshot"]["chart"]["mix_pct"].get("total_equity", 0.0),
                          roe=k["roe_pct"], share_change=(k["share_index"] - 100) if k["share_index"] is not None else None,
                          due_next=mat[tk]["groups"]["through2027"], liquidity=liq[tk]["liquid"] + liq[tk]["unsecured"], coverage=liq[tk]["coverage"],
-                         tangible_share=tang[tk]["share"], loan_value=c["latest"] if c else None, loan_label=f"{c['measure']} ({c['segment']})" if c else "No comparable figure"))
+                         tangible_share=tang[tk]["share"], spread=next((r["spread"] for r in spr["rows"] if r["company"] == tk and r["period"] in ("Fiscal 2025", "Fiscal 2026 (year to June 2026)")), None), loan_value=c["latest"] if c else None, loan_label=f"{c['measure']} ({c['segment']})" if c else "No comparable figure"))
     return rows
 
 
@@ -342,5 +399,6 @@ def build(summary, kpis):
     liq = liquidity(q3, ex, mat)
     cred = credit(ex)
     cap = capital(ex, summary, q3)
+    spr = spread(load_a())
     return dict(as_of=AS_OF, maturity=mat, repayments=repayments(q3), liquidity=liq, cost=cost(ex), credit=cred, capital=cap, deals=deals(ex, q3), hood=balance_sheet(ex),
-                scorecard=scorecard(summary, kpis, mat, liq, cap, cred))
+                spread=spr, scorecard=scorecard(summary, kpis, mat, liq, cap, cred, spr))

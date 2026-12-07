@@ -120,6 +120,10 @@ ol.deals li{display:grid;gap:4px 24px;grid-template-columns:1fr;border-top:1px s
 ol.deals .when{color:var(--muted);font-size:.88rem}
 ol.deals .who{font-weight:500}
 ol.deals p{margin:0;font-family:var(--sans);font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:12px 0 20px}
+.cards .card{border:1px solid var(--line);border-radius:14px;padding:18px;font-family:var(--sans)}
+.cards .card b{display:block;font-size:2rem;font-weight:400;color:var(--accent,var(--ink))}
+.cards .card p{margin:6px 0;font-size:.92rem}
 .hl h3{margin-top:0}
 .bars{display:grid;grid-template-columns:200px minmax(0,1fr) 60px;gap:8px 12px;align-items:center;font-family:var(--sans);font-size:.9rem;margin:10px 0}
 .bars i{display:block;height:18px;border-radius:3px;background:var(--bar-ink)}
@@ -316,6 +320,15 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
   <div class="scroll"><table id="table-cost"></table></div>
 </section>
 
+<section id="spread" data-page="risk" aria-labelledby="h-spread">
+  <div class="head"><h2 id="h-spread">What the loans earn vs what funding costs</h2><p id="spread-lead"></p></div>
+  <div class="cards" id="spread-cards"></div>
+  <div class="scroll tall"><table id="table-spread"></table></div>
+  <p class="note">The spread is a measure of how much room a lender has between what it earns and what it pays. A wider spread gives more room for loan losses and operating costs. It is not profit: losses and costs come out of it. Affirm’s yield includes the amortization of discounts on zero-interest loans, so it is not a rate customers pay.</p>
+  <h3>Why the other five are not compared</h3>
+  <div id="spread-na"></div>
+</section>
+
 <section id="credit" data-page="risk" aria-labelledby="h-credit">
   <div class="head"><h2 id="h-credit">Are the loans being repaid?</h2><p>Late and written-off loans are the first sign of trouble for debt backed by loans. Each company defines these differently, so read the change from the prior year, not the ranking.</p></div>
   <div class="scroll tall"><table id="table-credit"></table></div>
@@ -346,7 +359,7 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
 <section id="method" data-page="method" aria-labelledby="h-method">
   <div class="head"><h2 id="h-method">Methodology and sources</h2><p>How the numbers were built, what is missing and why, and where every figure comes from.</p></div>
   <h3>Risk and deal figures</h3>
-  <ul class="plain"><li>Taken from each latest 10-K and from 8-Ks filed since January 2025. A script checks that every figure appears word for word in its filing and matches the number shown. That proves the number is in the filing; the labels were reviewed by reading them, and mistakes are still possible.</li><li>“Source” under a figure shows the exact filing text.</li><li>Correction, December 5, 2026: earlier versions showed Robinhood with no debt. Its Credit Card Funding Trust owed $602 million (principal and interest) at December 31, 2025.</li><li>PayPal’s quarterly debt now adds the current part, read from each of its reports (earlier versions showed long-term debt only). Some quarters may still miss small short-term borrowings.</li></ul>
+  <ul class="plain"><li>Taken from each latest 10-K and from 8-Ks filed since January 2025. A script checks that every figure appears word for word in its filing and matches the number shown. That proves the number is in the filing; the labels were reviewed by reading them, and mistakes are still possible.</li><li>“Source” under a figure shows the exact filing text.</li><li>Maturity wall and liquidity use each company’s latest quarterly report (September 30, 2026); equity, profit and the Funding tab use the latest fiscal year. Debt sold after September 30, 2026 appears in the deal log only.</li><li>The loan spread (what loans earn minus what funding costs) is shown only for SoFi and Affirm. The other five do not print the pieces, and I did not force a number.</li><li>Correction, December 5, 2026: earlier versions showed Robinhood with no debt. Its Credit Card Funding Trust owed $602 million (principal and interest) at December 31, 2025.</li><li>PayPal’s quarterly debt now adds the current part, read from each of its reports (earlier versions showed long-term debt only). Some quarters may still miss small short-term borrowings.</li></ul>
 
   <h3>Where the numbers come from</h3>
   <p>All data comes from SEC EDGAR, the SEC's free public database. Each company's ID number (CIK) was looked up in the SEC's own ticker list. There are two data layers:</p>
@@ -752,6 +765,7 @@ function board(){
     ["Debt due through 2027 ($M)",function(r){return r.due_next;},function(r){return num(r.due_next);}],
     ["Cash, investments and unused unsecured credit ($M)",function(r){return r.liquidity;},function(r){return num(r.liquidity);}],
     ["Times covered",function(r){return r.coverage;},function(r){return r.coverage === null ? "–" : r.coverage.toFixed(1)+"x";}],
+    ["Loan spread (points)",function(r){return r.spread;},function(r){return r.spread === null ? '<span class="note">not comparable</span>' : r.spread.toFixed(1);}],
     ["Tangible share of equity",function(r){return r.tangible_share;},function(r){return pc(r.tangible_share);}],
     ["Loan quality (definitions differ)",function(r){return r.loan_value;},function(r){return r.loan_value === null ? '<span class="note">none comparable</span>' : pc(r.loan_value)+'<br><span class="note">'+esc(r.loan_label)+'</span>';}]];
   function draw(){
@@ -820,6 +834,16 @@ function riskTables(){
   document.getElementById("hood-math").textContent = R.hood.math;
   tbl("table-hood", ["What Robinhood owes (December 31, 2025)","$M","Source"], R.hood.parts.map(function(r){ return [esc(r.label), num(r.value), srcCell(r)]; }).concat([["<b>Total liabilities</b>", "<b>"+num(R.hood.total_liabilities)+"</b>", ""],["<b>Shareholders’ equity</b>", "<b>"+num(R.hood.equity)+"</b>", ""],["<b>Total assets</b>", "<b>"+num(R.hood.total_assets)+"</b>", ""]]));
 }
+function spreadView(){
+  var S = DATA.risk.spread, R = S.rows;
+  document.getElementById("spread-lead").textContent = S.headline+" The rest are explained below the table. Rates are percent per year.";
+  var latest = {SOFI:"Nine months to September 2026", AFRM:"Quarter to September 2026, annualized"};
+  document.getElementById("spread-cards").innerHTML = ["SOFI","AFRM"].map(function(t){ var r = R.filter(function(x){ return x.company === t && x.period === latest[t]; })[0];
+    return '<div class="card"><p><b>'+r.spread.toFixed(2)+' points</b>'+esc(CO(t))+': loans earn '+r.yield_pct.toFixed(2)+'%, funding costs '+r.cost_pct.toFixed(2)+'%</p><p class="note">'+esc(r.period)+'. '+esc(r.method)+'.</p></div>'; }).join("");
+  tbl("table-spread", ["Company","Period","Loans earn","Funding costs","Spread (points)","Math and source"], R.map(function(r){
+    return [esc(CO(r.company)), esc(r.period), r.yield_pct.toFixed(2)+"%", r.cost_pct.toFixed(2)+"%", '<b>'+r.spread.toFixed(2)+'</b>', '<details class="src"><summary>math</summary><span>'+esc(r.math)+'</span></details>'+r.sources.map(srcCell).join("")]; }));
+  document.getElementById("spread-na").innerHTML = S.unavailable.map(function(u){ return '<p><b>'+esc(CO(u.company))+'.</b> '+esc(u.why)+(u.evidence.length ? u.evidence.map(srcCell).join("") : "")+'</p>'; }).join("");
+}
 function dealLog(){
   var D = DATA.risk.deals, co = document.getElementById("pick-deal-co"), ty = document.getElementById("pick-deal-type");
   co.innerHTML = '<option value="">All companies</option>'+Object.keys(DATA.companies).map(function(t){ return '<option value="'+t+'">'+esc(CO(t))+'</option>'; }).join("");
@@ -880,7 +904,7 @@ fetch("data/summary.json", {cache:"no-cache"}).then(function(r){ if(!r.ok) throw
   sel.innerHTML = Object.keys(d.companies).map(function(t){ return '<option value="'+t+'">'+esc(shortName(d.companies[t].name))+' ('+t+')</option>'; }).join("");
   sel.addEventListener("change", function(){ company(sel.value); });
   document.getElementById("replay").addEventListener("click", function(){ playCompany(); });
-  takeaways(); plainEnglish(); compare(); analysis(); methodology(); board(); riskTables(); dealLog(); renderAll();
+  takeaways(); plainEnglish(); compare(); analysis(); methodology(); board(); riskTables(); spreadView(); dealLog(); renderAll();
   window.addEventListener("hashchange", route); route();
   whenVisible(document.getElementById("chart-mix"), function(){ revealed.company = true; playCompany(); }, .35);
   document.getElementById("generated").textContent = "Data built "+d.generated.replace("T"," ").replace("+00:00"," UTC")+".";

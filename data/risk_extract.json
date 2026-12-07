@@ -926,6 +926,15 @@
     "accession": "0001783879-26-000023",
     "form": "10-K"
    }
+  ],
+  "not_found": [
+   "All-borrowings contractual principal maturity schedule: not printed. Only the Credit Card Funding Trust 'principal and interest' ($602 million, 2026) appears; principal alone is not printed.",
+   "Unused (available) amount per facility: not printed; only total capacity/commitments and the Trust's outstanding principal plus interest. 10-K states no revolver borrowings outstanding at December 31, 2025 and 2024.",
+   "Corporate investments counted as liquidity at December 31, 2025: no held-to-maturity investments; only cash and cash equivalents and stablecoin are listed under Liquid Assets.",
+   "Prior-year (2024) net capital: not in the 2025 net capital table. Capital figures for RHEU / Bitstamp and other non-US entities were not located.",
+   "Net charge-off rate: not printed (only write-offs and recoveries in allowance roll-forwards). Margin loan delinquency not printed.",
+   "Rate paid to users on payables to users / Cash Sweep as an average deposit rate: not located.",
+   "Dollar cost of the June 2026 capped call transactions: not printed in the 8-K text."
   ]
  },
  "SOFI": {
@@ -2406,7 +2415,18 @@
     "form": "10-K"
    }
   ],
-  "balance_sheet": []
+  "balance_sheet": [],
+  "not_found": [
+   "Federal Reserve discount window borrowing capacity: filing says capacity existed from pledged collateral but prints no amount.",
+   "Split of warehouse capacity between committed and uncommitted facilities: not printed (risk factors say both exist). Remaining capacity is not split by personal/student/risk retention beyond the debt table total capacities.",
+   "Whether the revolving credit facility requires collateral: not explicitly stated (needs_collateral set to null; the debt table shows no collateral amount for it).",
+   "SoFi Securities broker-dealer net capital amount and requirement: not printed.",
+   "30+ day delinquency rate for on-balance-sheet personal, student and home loans: not printed; only 90+ day unpaid principal balances (and a 52 bps personal loan 'total delinquency rate').",
+   "Home loan, secured loan net charge-offs: printed as a dash (none) so no numeric item.",
+   "Period-end weighted average deposit rate or offered APY: not extracted as an item; only full-year average rates are reported here.",
+   "Dates and counterparties for 2025 warehouse openings/closings, the Q4 2025 warehouse paydown amount, and Loan Platform Business partner agreements: not found in the 10-K searches or the listed 8-Ks (8-K exhibits/press releases are not in the text files).",
+   "No new notes, convertible notes or revolver amendments from 2025-01-01 found in the listed 8-Ks."
+  ]
  },
  "AFRM": {
   "maturity": [
@@ -3069,7 +3089,17 @@
     "form": "8-K"
    }
   ],
-  "balance_sheet": []
+  "balance_sheet": [],
+  "not_found": [
+   "Delinquency rates and net charge-off rate: the 10-K text searched prints no percentage rates; only amortized cost by days-past-due bucket and dollar charge-offs/recoveries.",
+   "FY2025 net charge-offs: no printed net figure found; only gross charge-offs and recoveries (not netted here).",
+   "Regulatory capital ratios / net capital: none printed. Affirm is not a bank; its Nevada industrial loan company (Affirm Bank) applications were submitted January 2026 and the 10-K gives no required or actual ratios.",
+   "Covenant thresholds (minimum liquidity, maximum leverage, minimum tangible net worth) are described but no levels were found.",
+   "Prior-year (June 30, 2025) facility rates and capacity were not extracted; the debt table found is as of June 30, 2026.",
+   "Securitization issuances, warehouse changes and forward flow sales from 2025-01-01: none in the listed 8-Ks, and no dated deal-level events or funding subsequent events were found in the 10-K text searched.",
+   "2026 Notes repurchase in FY2026 ($25.8 million cash for $27.4 million principal) is in the 10-K without a date in the passage read, so it is not listed in deals.",
+   "Repayment of the 2026 Notes at November 15, 2026 maturity: not evidenced in these files (the 10-K predates it)."
+  ]
  },
  "COIN": {
   "maturity": [
@@ -3781,7 +3811,17 @@
     "form": "10-K"
    }
   ],
-  "balance_sheet": []
+  "balance_sheet": [],
+  "not_found": [
+   "Undrawn/unused borrowing capacity: the 10-K text has no mention of any credit facility, revolver, line of credit, warehouse or unused capacity, and none of the 8-Ks excerpted announces one; absence of disclosure, not a printed zero.",
+   "No single all-borrowings contractual maturity table by year; maturities come from the per-note table.",
+   "Short-term borrowings have no stated maturity schedule (fixed term under one year or open-ended).",
+   "Delinquency and net charge-off rates: not reported. No allowance, write-offs or recoveries have been recorded against loan receivables (stated in words, no number).",
+   "Regulatory capital for prior year (December 31, 2024) is not in the net capital table; no capital ratios printed.",
+   "Average deposit rate: not applicable (no deposits).",
+   "Exact day of the October 2025 and January 2026 buyback authorization changes is not stated.",
+   "Repayment or settlement of the 2026 Convertible Notes (due June 1, 2026) is not covered by the supplied filings."
+  ]
  },
  "UPST": {
   "maturity": [
@@ -4500,7 +4540,15 @@
     "form": "8-K"
    }
   ],
-  "balance_sheet": []
+  "balance_sheet": [],
+  "not_found": [
+   "Regulatory capital ratios / net capital: none printed; Upstart is not a bank in the FY2025 10-K (bank charter application announced March 10, 2026).",
+   "30+ day delinquency rate, net charge-off rate and allowance for credit losses: not printed; loans are at fair value, only the 90+ days past due principal balance and combined charge-offs/fair value changes are given.",
+   "Unused (available) borrowing capacity: not printed; only total capacity and drawn amounts. The committed portion of the Upstart Loan Trust and Auto Warehouse Trust 2 capacity is not printed.",
+   "Separate corporate investments counted as available liquidity: none; the 10-K calls cash and cash equivalents the primary source of liquidity.",
+   "Weighted average interest rate on warehouse borrowings: not located; only floating benchmark-plus-spread terms.",
+   "Maturity bucket 2027: printed as a dash in the all-borrowings schedule."
+  ]
  },
  "XYZ": {
   "maturity": [
@@ -5379,7 +5427,18 @@
     "form": "8-K"
    }
   ],
-  "balance_sheet": []
+  "balance_sheet": [],
+  "not_found": [
+   "Square Financial Services actual regulatory capital ratios (total capital, Tier 1, leverage): not printed in the 10-K; only requirements are described. The 'twenty percent' leverage floor is written in words, so it appears only in a 'required' string.",
+   "Cash App Investing (broker-dealer) net capital and excess net capital: no figures printed (filing says requirements are relatively low).",
+   "Square Financial Services uncommitted, unsecured third-party bank lines of credit: no capacity amount printed; no balances outstanding at 2025 and 2024 year end.",
+   "2026 Convertible Notes stated rate: filing says 'zero rate of interest' with no numeral.",
+   "Warehouse Facilities borrowing rates: variable (local risk-free rate such as Term SOFR or SONIA plus margin); no rate or margin printed.",
+   "30+ day delinquency rate and net charge-off rate: no percentages printed. Consumer receivable aging uses 1-60 / 61-90 / 90+ day dollar buckets.",
+   "Average interest-bearing deposit rate and year-end deposit balance: not located; only the FY net increase in the cash flow statement was found.",
+   "Recoveries on consumer receivables: described as immaterial, no number.",
+   "No securitization found in the sources searched."
+  ]
  },
  "PYPL": {
   "maturity": [
@@ -6132,6 +6191,15 @@
     "form": "8-K"
    }
   ],
-  "balance_sheet": []
+  "balance_sheet": [],
+  "not_found": [
+   "Regulatory capital ratios / net capital: no numeric figures for any entity found by keyword search of the 10-K text.",
+   "30+ day delinquency rate: not printed as a single figure (only 30-59, 60-89, 90-179, 180+ buckets).",
+   "Interest rate actually paid on commercial paper: not found. Paidy rate is only given as TIBOR plus a 0.40%-0.60% margin; no all-in rate.",
+   "Commercial paper maturity date: not printed.",
+   "Repurchase agreements outstanding at December 31, 2025: no balance found (cash flow shows borrowings and repayments of 2,949 each).",
+   "Exact dates for the $7.0 billion forward flow, February 2025 buyback authorization and October 2025 dividend announcement.",
+   "USD amount for the EUR 65 billion forward flow."
+  ]
  }
 }

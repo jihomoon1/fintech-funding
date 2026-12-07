@@ -32,11 +32,12 @@ def build(out, sections, bad):
                 it["link"], it["accession"], it["form"] = u[it["source_file"]]
                 it.pop("file", None)
         res[tk] = {s: d[s] for s in sections}
+        res[tk].update({k: d[k] for k in ("definitions", "not_found") if k in d})
     return res
 
 
 def main():
-    for name, ex, sec in (("risk_extract.json", v.EX, v.SECTIONS), ("risk_extract_q3.json", v.Q3, v.Q3_SECTIONS)):
+    for name, ex, sec in (("risk_extract.json", v.EX, v.SECTIONS), ("risk_extract_q3.json", v.Q3, v.Q3_SECTIONS), ("risk_extract_a.json", v.A, v.A_SECTIONS)):
         out, total, bad = v.main(ex, sec)
         res = build(out, sec, bad)
         (ROOT / "data" / name).write_text(json.dumps(res, indent=1, ensure_ascii=False))
