@@ -95,6 +95,8 @@ details{margin:12px 0}
 summary{cursor:pointer;font-weight:500;padding:4px 0;font-family:var(--sans)}
 
 ol.take{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px 36px}
+ol#plain-cards{grid-template-columns:repeat(2,1fr)}
+@media (max-width:700px){ol#plain-cards{grid-template-columns:1fr}}
 ol.take li{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:16px;font-family:var(--sans)}
 ol.take .n{order:-1;font-weight:300;font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.02em;color:var(--head);line-height:1.1;font-variant-numeric:tabular-nums}
 ol.take .h{font-size:1.1rem;font-weight:500;letter-spacing:-.01em;line-height:1.3}
