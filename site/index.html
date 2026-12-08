@@ -206,7 +206,7 @@ details.howto{margin:0 0 18px}
 .doors a:hover{border-top-color:var(--ink)}
 .doors b{display:block;font-size:1.25rem;font-weight:400;font-family:var(--serif);margin-bottom:4px}
 .doors span{color:var(--muted);font-size:.92rem}
-@media (max-width:560px){.stage{background:var(--ink);color:var(--bg);border-radius:18px;padding:30px 32px 26px;margin:10px 0 18px}
+.stage{background:var(--ink);color:var(--bg);border-radius:18px;padding:30px 32px 26px;margin:10px 0 18px}
 .stage h3{margin:0 0 10px !important;color:var(--bg) !important;font-weight:400 !important;font-size:clamp(2rem,4.5vw,3.2rem) !important;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .stage h3 .co{gap:.8rem}.stage h3 .dot{width:1rem;height:1rem;box-shadow:0 0 0 3px var(--ink)}
 .tick{font-size:.9rem;border:1px solid currentColor;border-radius:999px;padding:2px 12px;opacity:.7;font-family:var(--sans)}
@@ -256,6 +256,7 @@ footer.dark a{color:var(--foot-ink)}
 @media (min-width:880px){.foot-grid{grid-template-columns:5fr 6fr}}
 footer.dark h2{color:var(--foot-ink)}
 footer.dark p{color:var(--foot-muted);margin:0 0 .9rem}
+footer.dark p.byline{font-size:1.05rem;color:var(--foot-ink)}
 footer.dark p.small{font-family:var(--sans);font-size:.82rem}
 .ulink{font-size:1.15rem;text-underline-offset:6px;text-decoration-thickness:1px}
 .wordmark{font:300 min(10.4vw,8.4rem)/1 var(--sans);letter-spacing:-.04em;color:var(--mark);white-space:nowrap;margin-top:56px;padding-bottom:10px;user-select:none}
@@ -524,6 +525,7 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
       <div>
         <p>Every figure links to the SEC filing it came from. The code, the tag map and the list of gaps are open.</p>
         <p><a class="ulink" href="https://github.com/jihomoon1/fintech-funding" rel="noopener">View the code on GitHub</a></p>
+        <p class="byline">Built by <b>Jiho Moon</b></p>
         <p class="small" id="generated"></p>
         <p class="small">An independent student project built from public SEC filings. It is not affiliated with any employer or company shown, and it is descriptive, not investment advice. Source: SEC EDGAR (sec.gov). Charts by Chart.js.</p>
       </div>
