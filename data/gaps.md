@@ -99,3 +99,12 @@ The current part of PayPal's debt is now read from each 10-Q and 10-K (`scripts/
 - Rate sensitivity covers only the funding costs that companies print: SoFi (four lines), Robinhood’s card trust (one year pair) and Affirm (calculated). Each row compares two periods, so it is a clue, not a measurement.
 - Block, Coinbase and PayPal notes are fixed-rate, so no comparison is made; Upstart’s printed warehouse rates are not comparable year to year.
 - Happen, Inc. (LendingClub until June 2026, ticker HAPN) and Dave (DAVE) were downloaded and their year-end funding checked against the balance sheet, but they are NOT on the site: they still need quarterly tag maps and written filing quotes. Work in progress is not published.
+
+## Update, December 8, 2026: yearly funding mix
+- The Funding mix chart is now yearly (fiscal year-ends from 2021), read from each year's own 10-K, so all seven companies use the same categories.
+- Coinbase FY2021 is blank: that 10-K prints no per-note carrying amounts, only rounded principal and discounts.
+- Robinhood has no debt line before 2024. Its 2024 figure (credit card trust borrowing) is principal plus interest from the contractual-obligations table, so approximate.
+- PayPal: current term debt is not on the balance-sheet face, so its totals are not tied exactly. Paidy amounts are approximate, from filing text.
+- Block: FY2021 and FY2022 include PPP loan facility advances in secured debt. FY2021 pieces exceed the printed long-term debt line by 0.455 ($M) because the 2022 convertible notes sit outside that line.
+- Affirm and Robinhood print no debt total, so their pieces are the balance-sheet lines themselves.
+- The quarterly debt, cash and buyback charts still use the SEC quarterly feed and keep its gaps.

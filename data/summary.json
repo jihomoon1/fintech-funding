@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T19:29:52+00:00",
+ "generated": "2026-12-08T20:28:35+00:00",
  "companies": {
   "HOOD": {
    "name": "Robinhood Markets, Inc.",
@@ -15728,6 +15728,2808 @@
     "spread": null,
     "loan_value": 1.4,
     "loan_label": "More than 90 days outstanding (Consumer loans)"
+   }
+  ]
+ },
+ "history": {
+  "HOOD": [
+   {
+    "fy_end": "2021-12-31",
+    "usable": true,
+    "values": {
+     "total_equity": 7293.092
+    },
+    "debt": 0.0,
+    "total": 7293.092,
+    "mix_pct": {
+     "total_equity": 100.0
+    },
+    "tie": {
+     "kind": "none",
+     "note": "No debt total is printed; the figures are the balance sheet lines themselves."
+    },
+    "sources": {
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 (deficit) equity",
+       "evidence": "Accumulated deficit ( 190,103 ) ( 3,876,535 ) Total stockholders\u2019 (deficit) equity ( 55,322 ) 7,293,092 Total liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387922000044/hood-20211231.htm",
+       "accession": "0001783879-22-000044",
+       "form": "10-K",
+       "note": "in thousands; second column = Dec 31, 2021"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2022-12-31",
+    "usable": true,
+    "values": {
+     "total_equity": 6956
+    },
+    "debt": 0.0,
+    "total": 6956.0,
+    "mix_pct": {
+     "total_equity": 100.0
+    },
+    "tie": {
+     "kind": "none",
+     "note": "No debt total is printed; the figures are the balance sheet lines themselves."
+    },
+    "sources": {
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Accumulated deficit ( 3,877 ) ( 4,905 ) Total stockholders\u2019 equity 7,293 6,956 Total liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387923000045/hood-20221231.htm",
+       "accession": "0001783879-23-000045",
+       "form": "10-K",
+       "note": "second column = Dec 31, 2022"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2023-12-31",
+    "usable": true,
+    "values": {
+     "total_equity": 6696
+    },
+    "debt": 0.0,
+    "total": 6696.0,
+    "mix_pct": {
+     "total_equity": 100.0
+    },
+    "tie": {
+     "kind": "none",
+     "note": "No debt total is printed; the figures are the balance sheet lines themselves."
+    },
+    "sources": {
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Accumulated deficit ( 4,905 ) ( 5,446 ) Total stockholders\u2019 equity 6,956 6,696 Total liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387924000054/hood-20231231.htm",
+       "accession": "0001783879-24-000054",
+       "form": "10-K",
+       "note": "second column = Dec 31, 2023"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2024-12-31",
+    "usable": true,
+    "values": {
+     "secured_debt": 131,
+     "total_equity": 7972
+    },
+    "debt": 131.0,
+    "total": 8103.0,
+    "mix_pct": {
+     "secured_debt": 1.616685178329014,
+     "total_equity": 98.383314821671
+    },
+    "tie": {
+     "kind": "none",
+     "note": "No debt total is printed; the figures are the balance sheet lines themselves."
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Credit Card Funding Trust borrowing principal and interest",
+       "evidence": "Credit Card Funding Trust borrowing principal and interest 131 131 \u2014 \u2014 \u2014 Total",
+       "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387925000049/hood-20241231.htm",
+       "accession": "0001783879-25-000049",
+       "form": "10-K",
+       "note": "Contractual obligations table, Total column (principal and interest), same basis as the 2025 snapshot (602). Balance-sheet carrying amount not separately printed (Trust borrowing sits in other liabilities)."
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Accumulated deficit ( 5,446 ) ( 4,035 ) Total stockholders\u2019 equity 6,696 7,972 Total liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387925000049/hood-20241231.htm",
+       "accession": "0001783879-25-000049",
+       "form": "10-K",
+       "note": "second column = Dec 31, 2024"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2025-12-31",
+    "usable": true,
+    "values": {
+     "secured_debt": 602,
+     "total_equity": 9151
+    },
+    "debt": 602.0,
+    "total": 9753.0,
+    "mix_pct": {
+     "secured_debt": 6.172459755972521,
+     "total_equity": 93.82754024402747
+    },
+    "tie": {
+     "kind": "none",
+     "note": "No debt total is printed; the figures are the balance sheet lines themselves."
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Credit Card Funding Trust borrowing principal and interest",
+       "evidence": "Credit Card Funding Trust borrowing principal and interest 602 602 \u2014 \u2014 \u2014 Total",
+       "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/hood-20251231.htm",
+       "accession": "0001783879-26-000023",
+       "form": "10-K",
+       "note": "Contractual obligations table, Total column; matches snapshot_10k.csv"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Non-controlling interest \u2014 11 Total stockholders\u2019 equity 7,972 9,151 Total liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/hood-20251231.htm",
+       "accession": "0001783879-26-000023",
+       "form": "10-K",
+       "note": "second column = Dec 31, 2025; includes $11M non-controlling interest (same as snapshot)"
+      }
+     ]
+    }
+   }
+  ],
+  "SOFI": [
+   {
+    "fy_end": "2021-12-31",
+    "usable": true,
+    "values": {
+     "secured_debt": 1640.518,
+     "securitization": 666.84,
+     "convertible_notes": 1200.0,
+     "other_debt": 579.682,
+     "debt_adjustment": -45.375,
+     "total_equity": 4377.329
+    },
+    "debt": 4041.665,
+    "total": 8418.994,
+    "mix_pct": {
+     "secured_debt": 19.48591482545302,
+     "securitization": 7.9206613046641925,
+     "convertible_notes": 14.253484442440513,
+     "other_debt": 6.8854069738023345,
+     "total_equity": 51.993492334119736
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 3947.983,
+     "printed": 3947.983,
+     "diff": 0.0,
+     "ok": true
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Student Loan Warehouse Facilities (group total)",
+       "evidence": "SoFi Funding XIII 481,731 SOFR + 55 bps April 2024 450,000 424,348 \u2014 Total, before unamortized debt issuance costs $ 1,198,692 $ 4,075,000 $ 1,074,915 $ 1,537,754",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/sofi-20211231.htm",
+       "accession": "0001818874-22-000031",
+       "form": "10-K",
+       "note": "2021 filing lists per-facility; group total row used. Label from group header \"Student Loan Warehouse Facilities\" is not within evidence span. Dec 31, 2021 column = first outstanding amount"
+      },
+      {
+       "label": "Personal Loan Warehouse Facilities (group total)",
+       "evidence": "SoFi Funding PL XIV (15) 168,624 1ML + 90 bps October 2024 300,000 144,662 \u2014 Total, before unamortized debt issuance costs $ 272,116 $ 2,700,000 $ 228,145 $ 858,402",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/sofi-20211231.htm",
+       "accession": "0001818874-22-000031",
+       "form": "10-K",
+       "note": "Group total row; header label not in evidence span; Dec 31, 2021 = first outstanding amount"
+      },
+      {
+       "label": "Credit Card Warehouse Facilities",
+       "evidence": "Credit Card Warehouse Facilities SoFi Funding CC I LLC (16) $ 14,471 CP + 175 bps October 2022 $ 100,000 $ 11,810 $ \u2014 Total, before unamortized debt issuance costs $ 14,471 $ 100,000 $ 11,810",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/sofi-20211231.htm",
+       "accession": "0001818874-22-000031",
+       "form": "10-K",
+       "note": "Dec 31, 2021 = first outstanding amount (11,810); Dec 31, 2020 nil"
+      },
+      {
+       "label": "Risk Retention Warehouse Facilities (17) (group total)",
+       "evidence": "SoFi RR Funding V 54,791 298 bps December 2025 29,453 \u2014 Total, before unamortized debt issuance costs $ 401,773 $ 325,648 $ 431,243",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/sofi-20211231.htm",
+       "accession": "0001818874-22-000031",
+       "form": "10-K",
+       "note": "Group total row; header label not in evidence span; columns: capacity 401,773, Dec 31, 2021 = 325,648, Dec 31, 2020 = 431,243"
+      }
+     ],
+     "securitization": [
+      {
+       "label": "Student Loan Securitizations (group total)",
+       "evidence": "SoFi PLP 2017-C LLC 113,022 1ML + ( 60 - 421 bps) July 2040 102,814 161,897 Total, before unamortized debt issuance costs and discount $ 558,479 $ 503,470 $ 800,139",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/sofi-20211231.htm",
+       "accession": "0001818874-22-000031",
+       "form": "10-K",
+       "note": "Group total row; header label not in evidence span; columns: capacity 558,479, Dec 31, 2021 = 503,470, Dec 31, 2020 = 800,139"
+      },
+      {
+       "label": "Personal Loan Securitizations (group total)",
+       "evidence": "SoFi CLP 2018-4 Repack LLC \u2014 200 bps June 2021 \u2014 5,853 Total, before unamortized debt issuance costs, premiums and discount $ 176,114 $ 163,370 $ 462,224",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/sofi-20211231.htm",
+       "accession": "0001818874-22-000031",
+       "form": "10-K",
+       "note": "Group total row; header label not in evidence span; Dec 31, 2021 = 163,370"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "Convertible senior notes (20)",
+       "evidence": "Convertible senior notes (20) n/a 0.00 % October 2026 $ 1,200,000 $ \u2014",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/sofi-20211231.htm",
+       "accession": "0001818874-22-000031",
+       "form": "10-K",
+       "note": "Principal; Dec 31, 2021 = first amount"
+      }
+     ],
+     "other_debt": [
+      {
+       "label": "Residual interests classified as debt",
+       "evidence": "Residual interests classified as debt (1) 93,682 118,298 Total liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/sofi-20211231.htm",
+       "accession": "0001818874-22-000031",
+       "form": "10-K",
+       "note": "Separate balance-sheet line from Debt, counted as other_debt consistent with 2025 snapshot; first column = Dec 31, 2021"
+      },
+      {
+       "label": "Revolving Credit Facility - SoFi Corporate Revolver",
+       "evidence": "Revolving Credit Facility SoFi Corporate Revolver (18)(19) n/a 1ML + 100 bps September 2023 $ 560,000 $ 486,000 $ 486,000",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/sofi-20211231.htm",
+       "accession": "0001818874-22-000031",
+       "form": "10-K",
+       "note": "Columns capacity 560,000, Dec 31, 2021 486,000, Dec 31, 2020 486,000; label does not say secured/unsecured"
+      }
+     ],
+     "debt_adjustment": [
+      {
+       "label": "Less: unamortized debt issuance costs, premiums and discounts",
+       "evidence": "Less: unamortized debt issuance costs, premiums and discounts ( 45,375 ) ( 31,212 ) Total reported debt $ 3,947,983",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/sofi-20211231.htm",
+       "accession": "0001818874-22-000031",
+       "form": "10-K",
+       "note": "first column = Dec 31, 2021; entered negative"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total permanent equity",
+       "evidence": "Total permanent equity (deficit) 4,377,329 ( 120,115 ) Total liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887422000031/sofi-20211231.htm",
+       "accession": "0001818874-22-000031",
+       "form": "10-K",
+       "note": "Permanent equity only (temporary equity excluded); first column = Dec 31, 2021"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2022-12-31",
+    "usable": true,
+    "values": {
+     "deposits": 7342.296,
+     "secured_debt": 3058.975,
+     "securitization": 775.988,
+     "convertible_notes": 1200.0,
+     "other_debt": 503.048,
+     "debt_adjustment": -35.081,
+     "total_equity": 5208.102
+    },
+    "debt": 5502.93,
+    "total": 18053.328,
+    "mix_pct": {
+     "deposits": 40.67004155688081,
+     "secured_debt": 16.944105818051938,
+     "securitization": 4.298309984729685,
+     "convertible_notes": 6.646973898662894,
+     "other_debt": 2.78645577147881,
+     "total_equity": 28.848431712978346
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 5485.882,
+     "printed": 5485.882,
+     "diff": 0.0,
+     "ok": true,
+     "deposits_ok": true
+    },
+    "sources": {
+     "deposits": [
+      {
+       "label": "Total deposits",
+       "evidence": "Total deposits 7,342,296 \u2014 Accounts payable",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/sofi-20221231.htm",
+       "accession": "0001818874-23-000018",
+       "form": "10-K",
+       "note": "Balance-sheet total deposits; first column = Dec 31, 2022"
+      }
+     ],
+     "secured_debt": [
+      {
+       "label": "Student loan warehouse facilities",
+       "evidence": "Student loan warehouse facilities $ 2,530,021 4.85 % \u2013 6.40 % 5.70 % April 2023 \u2013 May 2025 $ 4,300,000 $ 1,504,926 $ 1,074,915",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/sofi-20221231.htm",
+       "accession": "0001818874-23-000018",
+       "form": "10-K",
+       "note": "Outstanding first column = Dec 31, 2022"
+      },
+      {
+       "label": "Personal loan warehouse facilities",
+       "evidence": "Personal loan warehouse facilities 1,679,414 4.60 % \u2013 6.41 % 5.82 % January 2023 \u2013 January 2032 3,800,000 1,452,085 228,145",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/sofi-20221231.htm",
+       "accession": "0001818874-23-000018",
+       "form": "10-K",
+       "note": "Outstanding first column = Dec 31, 2022"
+      },
+      {
+       "label": "Risk retention warehouse facilities (6)",
+       "evidence": "Risk retention warehouse facilities (6) 125,184 5.80 % \u2013 6.77 % 6.55 % January 2024 \u2013 October 2027 200,000 101,964 325,648",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/sofi-20221231.htm",
+       "accession": "0001818874-23-000018",
+       "form": "10-K",
+       "note": "Outstanding first column = Dec 31, 2022"
+      }
+     ],
+     "securitization": [
+      {
+       "label": "Personal loan securitizations",
+       "evidence": "Personal loan securitizations 660,998 0.49 % \u2013 6.21 % 5.80 % September 2030 \u2013 April 2031 529,132 163,370",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/sofi-20221231.htm",
+       "accession": "0001818874-23-000018",
+       "form": "10-K",
+       "note": "first amount = Dec 31, 2022 outstanding"
+      },
+      {
+       "label": "Student loan securitizations",
+       "evidence": "Student loan securitizations 276,170 2.74 % \u2013 8.82 % 7.09 % January 2039 \u2013 July 2040 246,856 503,470",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/sofi-20221231.htm",
+       "accession": "0001818874-23-000018",
+       "form": "10-K",
+       "note": "first amount = Dec 31, 2022 outstanding"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "Convertible senior notes",
+       "evidence": "Convertible senior notes \u2014 % 0.42 % October 2026 1,200,000 1,200,000",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/sofi-20221231.htm",
+       "accession": "0001818874-23-000018",
+       "form": "10-K",
+       "note": "first of two amounts = Dec 31, 2022"
+      }
+     ],
+     "other_debt": [
+      {
+       "label": "Residual interests classified as debt",
+       "evidence": "Residual interests classified as debt 17,048 93,682 Total liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/sofi-20221231.htm",
+       "accession": "0001818874-23-000018",
+       "form": "10-K",
+       "note": "Separate balance-sheet line from Debt, counted as other_debt consistent with 2025 snapshot; first column = Dec 31, 2022; start text occurs more than once, first occurrence used"
+      },
+      {
+       "label": "Revolving credit facility (7)",
+       "evidence": "Revolving credit facility (7) 5.39 % 5.47 % September 2023 560,000 486,000 486,000",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/sofi-20221231.htm",
+       "accession": "0001818874-23-000018",
+       "form": "10-K",
+       "note": "Outstanding columns Dec 31, 2022 then Dec 31, 2021; label does not say secured/unsecured"
+      }
+     ],
+     "debt_adjustment": [
+      {
+       "label": "Less: unamortized debt issuance costs, premiums and discounts",
+       "evidence": "Less: unamortized debt issuance costs, premiums and discounts ( 35,081 ) ( 45,375 )",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/sofi-20221231.htm",
+       "accession": "0001818874-23-000018",
+       "form": "10-K",
+       "note": "first column = Dec 31, 2022; entered negative"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total permanent equity",
+       "evidence": "Total permanent equity 5,208,102 4,377,329 Total liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000018/sofi-20221231.htm",
+       "accession": "0001818874-23-000018",
+       "form": "10-K",
+       "note": "Permanent equity only (temporary equity excluded); first column = Dec 31, 2022; start text occurs more than once, first occurrence used"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2023-12-31",
+    "usable": true,
+    "values": {
+     "deposits": 18620.663,
+     "secured_debt": 3239.528,
+     "securitization": 422.084,
+     "convertible_notes": 1111.972,
+     "other_debt": 493.396,
+     "debt_adjustment": -26.168,
+     "total_equity": 5234.612
+    },
+    "debt": 5240.812,
+    "total": 29096.087,
+    "mix_pct": {
+     "deposits": 63.99713817187858,
+     "secured_debt": 11.133895770933046,
+     "securitization": 1.4506555469125455,
+     "convertible_notes": 3.8217235190422683,
+     "other_debt": 1.695746922945343,
+     "total_equity": 17.990776560435773
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 5233.416,
+     "printed": 5233.416,
+     "diff": 0.0,
+     "ok": true,
+     "deposits_ok": true
+    },
+    "sources": {
+     "deposits": [
+      {
+       "label": "Total deposits",
+       "evidence": "Total deposits 18,620,663 7,342,296 Accounts payable",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/sofi-20231231.htm",
+       "accession": "0001818874-24-000026",
+       "form": "10-K",
+       "note": "Balance-sheet total deposits; first column = Dec 31, 2023"
+      }
+     ],
+     "secured_debt": [
+      {
+       "label": "Personal loan warehouse facilities",
+       "evidence": "Personal loan warehouse facilities $ 1,271,233 5.61 % \u2013 7.30 % 6.20 % January 2024 \u2013 January 2032 $ 4,925,000 $ 1,077,444 $ 1,452,085",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/sofi-20231231.htm",
+       "accession": "0001818874-24-000026",
+       "form": "10-K",
+       "note": "Outstanding first column = Dec 31, 2023"
+      },
+      {
+       "label": "Student loan warehouse facilities",
+       "evidence": "Student loan warehouse facilities 2,530,122 6.13 % \u2013 7.16 % 6.72 % April 2024 \u2013 December 2026 3,945,000 2,095,046 1,504,926",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/sofi-20231231.htm",
+       "accession": "0001818874-24-000026",
+       "form": "10-K",
+       "note": "Outstanding first column = Dec 31, 2023"
+      },
+      {
+       "label": "Risk retention warehouse facilities (6)",
+       "evidence": "Risk retention warehouse facilities (6) 74,043 5.47 % \u2013 8.72 % 7.03 % January 2024 \u2013 October 2027 200,000 67,038 101,964",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/sofi-20231231.htm",
+       "accession": "0001818874-24-000026",
+       "form": "10-K",
+       "note": "Outstanding first column = Dec 31, 2023"
+      }
+     ],
+     "securitization": [
+      {
+       "label": "Personal loan securitizations",
+       "evidence": "Personal loan securitizations 494,643 1.30 % \u2013 6.21 % 5.94 % September 2030 \u2013 May 2031 239,340 529,132",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/sofi-20231231.htm",
+       "accession": "0001818874-24-000026",
+       "form": "10-K",
+       "note": "first amount = Dec 31, 2023 outstanding"
+      },
+      {
+       "label": "Student loan securitizations",
+       "evidence": "Student loan securitizations 212,140 3.09 % \u2013 4.44 % 3.83 % May 2040 \u2013 August 2048 182,744 246,856",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/sofi-20231231.htm",
+       "accession": "0001818874-24-000026",
+       "form": "10-K",
+       "note": "first amount = Dec 31, 2023 outstanding"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "Convertible senior notes (8)",
+       "evidence": "Convertible senior notes (8) \u2014 % 0.43 % October 2026 1,111,972 1,200,000",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/sofi-20231231.htm",
+       "accession": "0001818874-24-000026",
+       "form": "10-K",
+       "note": "first amount = Dec 31, 2023 (principal after partial repurchase; label lacks \"due 2026\" in this year)"
+      }
+     ],
+     "other_debt": [
+      {
+       "label": "Residual interests classified as debt",
+       "evidence": "Residual interests classified as debt 7,396 17,048 Total liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/sofi-20231231.htm",
+       "accession": "0001818874-24-000026",
+       "form": "10-K",
+       "note": "Separate balance-sheet line from Debt, counted as other_debt consistent with 2025 snapshot; first column = Dec 31, 2023; start text occurs more than once, first occurrence used"
+      },
+      {
+       "label": "Revolving credit facility (7)",
+       "evidence": "Revolving credit facility (7) 6.95 % 7.07 % April 2028 645,000 486,000 486,000",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/sofi-20231231.htm",
+       "accession": "0001818874-24-000026",
+       "form": "10-K",
+       "note": "Outstanding columns Dec 31, 2023 then Dec 31, 2022; label does not say secured/unsecured"
+      }
+     ],
+     "debt_adjustment": [
+      {
+       "label": "Less: unamortized debt issuance costs, premiums and discounts",
+       "evidence": "Less: unamortized debt issuance costs, premiums and discounts ( 26,168 ) ( 35,081 )",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/sofi-20231231.htm",
+       "accession": "0001818874-24-000026",
+       "form": "10-K",
+       "note": "first column = Dec 31, 2023; entered negative"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total permanent equity",
+       "evidence": "Total permanent equity 5,234,612 5,208,102 Total liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000026/sofi-20231231.htm",
+       "accession": "0001818874-24-000026",
+       "form": "10-K",
+       "note": "Permanent equity only (temporary equity excluded); first column = Dec 31, 2023; start text occurs more than once, first occurrence used"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2024-12-31",
+    "usable": true,
+    "values": {
+     "deposits": 25978.204,
+     "secured_debt": 1256.883,
+     "securitization": 80.878,
+     "convertible_notes": 1290.522,
+     "other_debt": 486.609,
+     "debt_adjustment": -21.591,
+     "total_equity": 6525.134
+    },
+    "debt": 3093.301,
+    "total": 35596.639,
+    "mix_pct": {
+     "deposits": 72.9793731368852,
+     "secured_debt": 3.5309035777226043,
+     "securitization": 0.22720684388208673,
+     "convertible_notes": 3.6254040725586476,
+     "other_debt": 1.3670082728877857,
+     "total_equity": 18.330758698876036
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 3092.692,
+     "printed": 3092.692,
+     "diff": 0.0,
+     "ok": true,
+     "deposits_ok": true
+    },
+    "sources": {
+     "deposits": [
+      {
+       "label": "Total deposits",
+       "evidence": "Total deposits 25,978,204 18,620,663 Accounts payable",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+       "accession": "0001818874-25-000016",
+       "form": "10-K",
+       "note": "Balance-sheet total deposits; first column = Dec 31, 2024"
+      }
+     ],
+     "secured_debt": [
+      {
+       "label": "Personal loan warehouse facilities",
+       "evidence": "Personal loan warehouse facilities $ 238,263 5.09 % \u2013 6.49 % 5.73 % January 2025 \u2013 November 2027 $ 2,968,750 $ 205,367 $ 1,077,444",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+       "accession": "0001818874-25-000016",
+       "form": "10-K",
+       "note": "Outstanding first column = Dec 31, 2024"
+      },
+      {
+       "label": "Student loan warehouse facilities",
+       "evidence": "Student loan warehouse facilities 1,269,479 4.99 % \u2013 6.24 % 5.59 % May 2025 \u2013 January 2027 3,730,000 1,044,682 2,095,046",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+       "accession": "0001818874-25-000016",
+       "form": "10-K",
+       "note": "Outstanding first column = Dec 31, 2024"
+      },
+      {
+       "label": "Risk retention warehouse facilities (6)",
+       "evidence": "Risk retention warehouse facilities (6) 18,423 5.99 % \u2013 5.99 % 7.20 % October 2027 \u2013 October 2027 100,000 6,834 67,038",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+       "accession": "0001818874-25-000016",
+       "form": "10-K",
+       "note": "Outstanding first column = Dec 31, 2024"
+      }
+     ],
+     "securitization": [
+      {
+       "label": "Personal loan securitizations",
+       "evidence": "Personal loan securitizations 170,588 2.04 % \u2013 2.04 % 5.71 % September 2030 \u2013 May 2031 14,377 239,340",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+       "accession": "0001818874-25-000016",
+       "form": "10-K",
+       "note": "first amount = Dec 31, 2024 outstanding"
+      },
+      {
+       "label": "Student loan securitizations",
+       "evidence": "Student loan securitizations 78,622 3.09 % \u2013 3.73 % 3.64 % August 2048 \u2013 August 2048 66,501 182,744",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+       "accession": "0001818874-25-000016",
+       "form": "10-K",
+       "note": "first amount = Dec 31, 2024 outstanding"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "Convertible senior notes, due 2026 (8)",
+       "evidence": "Convertible senior notes, due 2026 (8) \u2014 % 0.43 % October 2026 428,022 1,111,972",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+       "accession": "0001818874-25-000016",
+       "form": "10-K",
+       "note": "first amount = Dec 31, 2024"
+      },
+      {
+       "label": "Convertible senior notes, due 2029 (9)",
+       "evidence": "Convertible senior notes, due 2029 (9) 1.25 % 1.75 % March 2029 862,500 \u2014",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+       "accession": "0001818874-25-000016",
+       "form": "10-K",
+       "note": "first amount = Dec 31, 2024; second (2023) is nil"
+      }
+     ],
+     "other_debt": [
+      {
+       "label": "Residual interests classified as debt",
+       "evidence": "Residual interests classified as debt 609 7,396 Total liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+       "accession": "0001818874-25-000016",
+       "form": "10-K",
+       "note": "Separate balance-sheet line from Debt, counted as other_debt consistent with 2025 snapshot; first column = Dec 31, 2024; start text occurs more than once, first occurrence used"
+      },
+      {
+       "label": "Revolving credit facility (7)",
+       "evidence": "Revolving credit facility (7) 5.93 % 6.02 % April 2028 645,000 486,000 486,000",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+       "accession": "0001818874-25-000016",
+       "form": "10-K",
+       "note": "Outstanding columns Dec 31, 2024 then Dec 31, 2023; label does not say secured/unsecured"
+      }
+     ],
+     "debt_adjustment": [
+      {
+       "label": "Less: unamortized debt issuance costs, premiums and discounts",
+       "evidence": "Less: unamortized debt issuance costs, premiums and discounts (11) ( 21,591 ) ( 26,168 )",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+       "accession": "0001818874-25-000016",
+       "form": "10-K",
+       "note": "first column = Dec 31, 2024; entered negative"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total permanent equity",
+       "evidence": "Total permanent equity 6,525,134 5,234,612 Total liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000016/sofi-20241231.htm",
+       "accession": "0001818874-25-000016",
+       "form": "10-K",
+       "note": "Permanent equity only (temporary equity excluded); first column = Dec 31, 2024; start text occurs more than once, first occurrence used"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2025-12-31",
+    "usable": true,
+    "values": {
+     "deposits": 37505.395,
+     "securitization": 54.107,
+     "convertible_notes": 1290.522,
+     "other_debt": 486.52,
+     "debt_adjustment": -15.467,
+     "total_equity": 10489.495
+    },
+    "debt": 1815.682,
+    "total": 49810.572,
+    "mix_pct": {
+     "deposits": 75.2960536168908,
+     "securitization": 0.10862553435443383,
+     "convertible_notes": 2.590859627149032,
+     "other_debt": 0.9767404397604589,
+     "total_equity": 21.058772422850314
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 1815.162,
+     "printed": 1815.162,
+     "diff": 0.0,
+     "ok": true,
+     "deposits_ok": true
+    },
+    "sources": {
+     "deposits": [
+      {
+       "label": "Total deposits",
+       "evidence": "Total deposits 37,505,395 25,978,204 Accounts payable",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
+       "accession": "0001818874-26-000013",
+       "form": "10-K",
+       "note": "Balance-sheet total deposits; first column = Dec 31, 2025"
+      }
+     ],
+     "securitization": [
+      {
+       "label": "Student loan securitizations",
+       "evidence": "Student loan securitizations 63,173 3.09 % \u2013 3.73 % 3.40 % August 2048 54,107 66,501",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
+       "accession": "0001818874-26-000013",
+       "form": "10-K",
+       "note": "Dec 31, 2025 outstanding = 54,107 (63,173 is collateral); second amount is Dec 31, 2024"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "Convertible senior notes, due 2026 (8)",
+       "evidence": "Convertible senior notes, due 2026 (8) \u2014 % 0.43 % October 2026 428,022 428,022",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
+       "accession": "0001818874-26-000013",
+       "form": "10-K",
+       "note": "first of two amounts = Dec 31, 2025"
+      },
+      {
+       "label": "Convertible senior notes, due 2029 (9)",
+       "evidence": "Convertible senior notes, due 2029 (9) 1.25 % 1.75 % March 2029 862,500 862,500",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
+       "accession": "0001818874-26-000013",
+       "form": "10-K",
+       "note": "first of two amounts = Dec 31, 2025"
+      }
+     ],
+     "other_debt": [
+      {
+       "label": "Residual interests classified as debt",
+       "evidence": "Residual interests classified as debt 520 609 Total liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
+       "accession": "0001818874-26-000013",
+       "form": "10-K",
+       "note": "Separate balance-sheet line from Debt, counted as other_debt consistent with 2025 snapshot; first column = Dec 31, 2025; start text occurs more than once, first occurrence used"
+      },
+      {
+       "label": "Revolving credit facility (7)",
+       "evidence": "Revolving credit facility (7) 5.29 % 5.38 % April 2028 645,000 486,000 486,000",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
+       "accession": "0001818874-26-000013",
+       "form": "10-K",
+       "note": "Outstanding columns: Dec 31, 2025 then Dec 31, 2024 (both 486,000); label does not say secured/unsecured"
+      }
+     ],
+     "debt_adjustment": [
+      {
+       "label": "Less: unamortized debt issuance costs, premiums and discounts",
+       "evidence": "Less: unamortized debt issuance costs, premiums and discounts (11) ( 15,467 ) ( 21,591 )",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
+       "accession": "0001818874-26-000013",
+       "form": "10-K",
+       "note": "first column = Dec 31, 2025; entered negative"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total permanent equity",
+       "evidence": "Total permanent equity 10,489,495 6,525,134 Total liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000013/sofi-20251231.htm",
+       "accession": "0001818874-26-000013",
+       "form": "10-K",
+       "note": "Permanent equity only (temporary equity excluded); first column = Dec 31, 2025; start text occurs more than once, first occurrence used"
+      }
+     ]
+    }
+   }
+  ],
+  "AFRM": [
+   {
+    "fy_end": "2021-06-30",
+    "usable": true,
+    "values": {
+     "secured_debt": 680.602,
+     "securitization": 1176.673,
+     "total_equity": 2581.153
+    },
+    "debt": 1857.275,
+    "total": 4438.428,
+    "mix_pct": {
+     "secured_debt": 15.334303046033416,
+     "securitization": 26.511030481963434,
+     "total_equity": 58.15466647200315
+    },
+    "tie": {
+     "kind": "none",
+     "note": "No debt total is printed; the figures are the balance sheet lines themselves."
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Funding debt",
+       "evidence": "Convertible debt \u2014 74,222 Notes issued by securitization trusts 1,176,673 \u2014 Funding debt 680,602 817,926",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095321000102/afrm-20210630.htm",
+       "accession": "0001820953-21-000102",
+       "form": "10-K",
+       "note": "first column = June 30, 2021"
+      }
+     ],
+     "securitization": [
+      {
+       "label": "Notes issued by securitization trusts",
+       "evidence": "Convertible debt \u2014 74,222 Notes issued by securitization trusts 1,176,673 \u2014 Funding debt 680,602 817,926",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095321000102/afrm-20210630.htm",
+       "accession": "0001820953-21-000102",
+       "form": "10-K",
+       "note": "first column = June 30, 2021"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity (deficit)",
+       "evidence": "Total stockholders\u2019 equity (deficit) 2,581,153 (367,096)",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095321000102/afrm-20210630.htm",
+       "accession": "0001820953-21-000102",
+       "form": "10-K",
+       "note": "selected-data table first column = June 30, 2021; later filing restates to 2,575,527 (ASU adoption), original used"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2022-06-30",
+    "usable": true,
+    "values": {
+     "secured_debt": 672.577,
+     "securitization": 1627.58,
+     "convertible_notes": 1706.668,
+     "total_equity": 2618.255
+    },
+    "debt": 4006.825,
+    "total": 6625.08,
+    "mix_pct": {
+     "secured_debt": 10.151983070393111,
+     "securitization": 24.56694862552603,
+     "convertible_notes": 25.7607153423053,
+     "total_equity": 39.52035296177556
+    },
+    "tie": {
+     "kind": "none",
+     "note": "No debt total is printed; the figures are the balance sheet lines themselves."
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Funding debt",
+       "evidence": "Convertible senior notes, net 1,706,668 \u2014 Notes issued by securitization trusts 1,627,580 1,176,673 Funding debt 672,577 680,602",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828022023828/afrm-20220630.htm",
+       "accession": "0001628280-22-023828",
+       "form": "10-K",
+       "note": "first column = June 30, 2022"
+      }
+     ],
+     "securitization": [
+      {
+       "label": "Notes issued by securitization trusts",
+       "evidence": "Convertible senior notes, net 1,706,668 \u2014 Notes issued by securitization trusts 1,627,580 1,176,673 Funding debt 672,577 680,602",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828022023828/afrm-20220630.htm",
+       "accession": "0001628280-22-023828",
+       "form": "10-K",
+       "note": "first column = June 30, 2022"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "Convertible senior notes, net",
+       "evidence": "Convertible senior notes, net 1,706,668 \u2014 Notes issued by securitization trusts 1,627,580 1,176,673 Funding debt 672,577 680,602",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828022023828/afrm-20220630.htm",
+       "accession": "0001628280-22-023828",
+       "form": "10-K",
+       "note": "first column = June 30, 2022"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Total stockholders\u2019 equity 2,618,255 2,575,527",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828022023828/afrm-20220630.htm",
+       "accession": "0001628280-22-023828",
+       "form": "10-K",
+       "note": "first column = June 30, 2022"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2023-06-30",
+    "usable": true,
+    "values": {
+     "secured_debt": 1764.812,
+     "securitization": 2165.577,
+     "convertible_notes": 1414.208,
+     "total_equity": 2534.183
+    },
+    "debt": 5344.597,
+    "total": 7878.78,
+    "mix_pct": {
+     "secured_debt": 22.399559322636243,
+     "securitization": 27.48619710158172,
+     "convertible_notes": 17.949581026504106,
+     "total_equity": 32.164662549277935
+    },
+    "tie": {
+     "kind": "none",
+     "note": "No debt total is printed; the figures are the balance sheet lines themselves."
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Funding debt",
+       "evidence": "Convertible senior notes, net 1,414,208 1,706,668 Notes issued by securitization trusts 2,165,577 1,627,580 Funding debt 1,764,812 672,577",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095323000016/afrm-20230630.htm",
+       "accession": "0001820953-23-000016",
+       "form": "10-K",
+       "note": "first column = June 30, 2023"
+      }
+     ],
+     "securitization": [
+      {
+       "label": "Notes issued by securitization trusts",
+       "evidence": "Convertible senior notes, net 1,414,208 1,706,668 Notes issued by securitization trusts 2,165,577 1,627,580 Funding debt 1,764,812 672,577",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095323000016/afrm-20230630.htm",
+       "accession": "0001820953-23-000016",
+       "form": "10-K",
+       "note": "first column = June 30, 2023"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "Convertible senior notes, net",
+       "evidence": "Convertible senior notes, net 1,414,208 1,706,668 Notes issued by securitization trusts 2,165,577 1,627,580 Funding debt 1,764,812 672,577",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095323000016/afrm-20230630.htm",
+       "accession": "0001820953-23-000016",
+       "form": "10-K",
+       "note": "first column = June 30, 2023"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Total stockholders\u2019 equity 2,534,183 2,618,255",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095323000016/afrm-20230630.htm",
+       "accession": "0001820953-23-000016",
+       "form": "10-K",
+       "note": "first column = June 30, 2023"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2024-06-30",
+    "usable": true,
+    "values": {
+     "secured_debt": 1836.909,
+     "securitization": 3236.873,
+     "convertible_notes": 1341.43,
+     "total_equity": 2731.989
+    },
+    "debt": 6415.212,
+    "total": 9147.201,
+    "mix_pct": {
+     "secured_debt": 20.081651206746194,
+     "securitization": 35.386485986259615,
+     "convertible_notes": 14.664923182512332,
+     "total_equity": 29.866939624481848
+    },
+    "tie": {
+     "kind": "none",
+     "note": "No debt total is printed; the figures are the balance sheet lines themselves."
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Funding debt",
+       "evidence": "Convertible senior notes, net 1,341,430 1,414,208 Notes issued by securitization trusts 3,236,873 2,165,577 Funding debt 1,836,909 1,764,812",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095324000035/afrm-20240630.htm",
+       "accession": "0001820953-24-000035",
+       "form": "10-K",
+       "note": "first column = June 30, 2024"
+      }
+     ],
+     "securitization": [
+      {
+       "label": "Notes issued by securitization trusts",
+       "evidence": "Convertible senior notes, net 1,341,430 1,414,208 Notes issued by securitization trusts 3,236,873 2,165,577 Funding debt 1,836,909 1,764,812",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095324000035/afrm-20240630.htm",
+       "accession": "0001820953-24-000035",
+       "form": "10-K",
+       "note": "first column = June 30, 2024"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "Convertible senior notes, net",
+       "evidence": "Convertible senior notes, net 1,341,430 1,414,208 Notes issued by securitization trusts 3,236,873 2,165,577 Funding debt 1,836,909 1,764,812",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095324000035/afrm-20240630.htm",
+       "accession": "0001820953-24-000035",
+       "form": "10-K",
+       "note": "first column = June 30, 2024"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Total stockholders\u2019 equity 2,731,989 2,534,183",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095324000035/afrm-20240630.htm",
+       "accession": "0001820953-24-000035",
+       "form": "10-K",
+       "note": "first column = June 30, 2024"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2025-06-30",
+    "usable": true,
+    "values": {
+     "secured_debt": 1622.808,
+     "securitization": 4833.855,
+     "convertible_notes": 1153.0,
+     "total_equity": 3069.009
+    },
+    "debt": 7609.663,
+    "total": 10678.672,
+    "mix_pct": {
+     "secured_debt": 15.19672109041274,
+     "securitization": 45.26644324312986,
+     "convertible_notes": 10.797222725822088,
+     "total_equity": 28.739612940635322
+    },
+    "tie": {
+     "kind": "none",
+     "note": "No debt total is printed; the figures are the balance sheet lines themselves."
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Funding debt",
+       "evidence": "Convertible senior notes, net 1,153,000 1,341,430 Notes issued by securitization trusts 4,833,855 3,236,873 Funding debt 1,622,808 1,836,909",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095325000080/afrm-20250630.htm",
+       "accession": "0001820953-25-000080",
+       "form": "10-K",
+       "note": "first column = June 30, 2025"
+      }
+     ],
+     "securitization": [
+      {
+       "label": "Notes issued by securitization trusts",
+       "evidence": "Convertible senior notes, net 1,153,000 1,341,430 Notes issued by securitization trusts 4,833,855 3,236,873 Funding debt 1,622,808 1,836,909",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095325000080/afrm-20250630.htm",
+       "accession": "0001820953-25-000080",
+       "form": "10-K",
+       "note": "first column = June 30, 2025"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "Convertible senior notes, net",
+       "evidence": "Convertible senior notes, net 1,153,000 1,341,430 Notes issued by securitization trusts 4,833,855 3,236,873 Funding debt 1,622,808 1,836,909",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095325000080/afrm-20250630.htm",
+       "accession": "0001820953-25-000080",
+       "form": "10-K",
+       "note": "first column = June 30, 2025"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Total stockholders\u2019 equity 3,069,009 2,731,989",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000182095325000080/afrm-20250630.htm",
+       "accession": "0001820953-25-000080",
+       "form": "10-K",
+       "note": "first column = June 30, 2025"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2026-06-30",
+    "usable": true,
+    "values": {
+     "secured_debt": 3333.248,
+     "securitization": 5331.229,
+     "convertible_notes": 1129.581,
+     "total_equity": 5483.824
+    },
+    "debt": 9794.058,
+    "total": 15277.882,
+    "mix_pct": {
+     "secured_debt": 21.81747443788347,
+     "securitization": 34.89507904302442,
+     "convertible_notes": 7.393570653314378,
+     "total_equity": 35.89387586577772
+    },
+    "tie": {
+     "kind": "none",
+     "note": "No debt total is printed; the figures are the balance sheet lines themselves."
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Funding debt",
+       "evidence": "Convertible senior notes, net 1,129,581 1,153,000 Notes issued by securitization trusts 5,331,229 4,833,855 Funding debt 3,333,248 1,622,808",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
+       "accession": "0001628280-26-059279",
+       "form": "10-K",
+       "note": "first column = June 30, 2026"
+      }
+     ],
+     "securitization": [
+      {
+       "label": "Notes issued by securitization trusts",
+       "evidence": "Convertible senior notes, net 1,129,581 1,153,000 Notes issued by securitization trusts 5,331,229 4,833,855 Funding debt 3,333,248 1,622,808",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
+       "accession": "0001628280-26-059279",
+       "form": "10-K",
+       "note": "first column = June 30, 2026"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "Convertible senior notes, net",
+       "evidence": "Convertible senior notes, net 1,129,581 1,153,000 Notes issued by securitization trusts 5,331,229 4,833,855 Funding debt 3,333,248 1,622,808",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
+       "accession": "0001628280-26-059279",
+       "form": "10-K",
+       "note": "first column = June 30, 2026"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Total stockholders\u2019 equity 5,483,824 3,069,009",
+       "link": "https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm",
+       "accession": "0001628280-26-059279",
+       "form": "10-K",
+       "note": "first column = June 30, 2026"
+      }
+     ]
+    }
+   }
+  ],
+  "COIN": [
+   {
+    "fy_end": "2021-12-31",
+    "usable": false,
+    "why": "Not enough reported to build a split that matches the balance sheet (pieces 0.0 vs printed 3,384.8 $M)",
+    "tie": {
+     "kind": "exact",
+     "pieces": 0,
+     "printed": 3384.795,
+     "diff": -3384.795,
+     "ok": false
+    }
+   },
+   {
+    "fy_end": "2022-12-31",
+    "usable": true,
+    "values": {
+     "convertible_notes": 1414.161,
+     "unsecured_notes_other_debt": 1979.287,
+     "other_debt": 172.024,
+     "total_equity": 5454.557
+    },
+    "debt": 3565.472,
+    "total": 9020.029,
+    "mix_pct": {
+     "convertible_notes": 15.678009460945193,
+     "unsecured_notes_other_debt": 21.943244306642473,
+     "other_debt": 1.9071335579963213,
+     "total_equity": 60.47161267441601
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 3393.448,
+     "printed": 3393.448,
+     "diff": 0.0,
+     "ok": true
+    },
+    "sources": {
+     "convertible_notes": [
+      {
+       "label": "0.50 % 2026 Convertible Notes due on June 1, 2026",
+       "evidence": "0.50 % 2026 Convertible Notes due on June 1, 2026 0.98 % $ 1,437,500 $ ( 23,339 ) $ 1,414,161",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978823000031/coin-20221231.htm",
+       "accession": "0001679788-23-000031",
+       "form": "10-K",
+       "note": "first column of indebtedness table = Dec 31, 2022; net carrying amount"
+      }
+     ],
+     "unsecured_notes_other_debt": [
+      {
+       "label": "3.38 % 2028 Senior Notes due on October 1, 2028",
+       "evidence": "3.38 % 2028 Senior Notes due on October 1, 2028 3.57 % 1,000,000 ( 10,022 ) 989,978",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978823000031/coin-20221231.htm",
+       "accession": "0001679788-23-000031",
+       "form": "10-K",
+       "note": "first column of indebtedness table = Dec 31, 2022; net carrying amount"
+      },
+      {
+       "label": "3.63 % 2031 Senior Notes due on October 1, 2031",
+       "evidence": "3.63 % 2031 Senior Notes due on October 1, 2031 3.77 % 1,000,000 ( 10,691 ) 989,309",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978823000031/coin-20221231.htm",
+       "accession": "0001679788-23-000031",
+       "form": "10-K",
+       "note": "first column of indebtedness table = Dec 31, 2022; net carrying amount"
+      }
+     ],
+     "other_debt": [
+      {
+       "label": "Crypto asset borrowings",
+       "evidence": "Crypto asset borrowings 151,505 426,665 Lease liabilities,",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978823000031/coin-20221231.htm",
+       "accession": "0001679788-23-000031",
+       "form": "10-K",
+       "note": "balance sheet line; first column = Dec 31, 2022"
+      },
+      {
+       "label": "Short-term borrowings",
+       "evidence": "Short-term borrowings 20,519 20,060 Obligation to return",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978823000031/coin-20221231.htm",
+       "accession": "0001679788-23-000031",
+       "form": "10-K",
+       "note": "within Accrued expenses and other current liabilities note; first column = Dec 31, 2022; cash short-term borrowings, kind not stated; not a separate balance-sheet line"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Total stockholders\u2019 equity 5,454,557 6,381,689",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978823000031/coin-20221231.htm",
+       "accession": "0001679788-23-000031",
+       "form": "10-K",
+       "note": "first column = Dec 31, 2022"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2023-12-31",
+    "usable": true,
+    "values": {
+     "convertible_notes": 1257.635,
+     "unsecured_notes_other_debt": 1722.322,
+     "other_debt": 62.98,
+     "total_equity": 6281.649
+    },
+    "debt": 3042.937,
+    "total": 9324.586,
+    "mix_pct": {
+     "convertible_notes": 13.487301205651383,
+     "unsecured_notes_other_debt": 18.47076106113451,
+     "other_debt": 0.6754187263649025,
+     "total_equity": 67.36651900684922
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 2979.957,
+     "printed": 2979.957,
+     "diff": 0.0,
+     "ok": true
+    },
+    "sources": {
+     "convertible_notes": [
+      {
+       "label": "0.50 % 2026 Convertible Notes due on June 1, 2026",
+       "evidence": "0.50 % 2026 Convertible Notes due on June 1, 2026 0.98 % $ 1,273,013 $ ( 15,378 ) $ 1,257,635",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978824000022/coin-20231231.htm",
+       "accession": "0001679788-24-000022",
+       "form": "10-K",
+       "note": "first Dec 31, 2023 indebtedness table; net carrying amount"
+      }
+     ],
+     "unsecured_notes_other_debt": [
+      {
+       "label": "3.38 % 2028 Senior Notes due on October 1, 2028",
+       "evidence": "3.38 % 2028 Senior Notes due on October 1, 2028 3.57 % 1,000,000 ( 8,218 ) 991,782",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978824000022/coin-20231231.htm",
+       "accession": "0001679788-24-000022",
+       "form": "10-K",
+       "note": "first Dec 31, 2023 indebtedness table; net carrying amount"
+      },
+      {
+       "label": "3.63 % 2031 Senior Notes due on October 1, 2031",
+       "evidence": "3.63 % 2031 Senior Notes due on October 1, 2031 3.77 % 737,457 ( 6,917 ) 730,540",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978824000022/coin-20231231.htm",
+       "accession": "0001679788-24-000022",
+       "form": "10-K",
+       "note": "first Dec 31, 2023 indebtedness table; net carrying amount"
+      }
+     ],
+     "other_debt": [
+      {
+       "label": "Crypto asset borrowings",
+       "evidence": "Crypto asset borrowings 62,980 151,505 Lease liabilities,",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978824000022/coin-20231231.htm",
+       "accession": "0001679788-24-000022",
+       "form": "10-K",
+       "note": "balance sheet line; first column = Dec 31, 2023"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Total stockholders\u2019 equity 6,281,649 5,454,557",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978824000022/coin-20231231.htm",
+       "accession": "0001679788-24-000022",
+       "form": "10-K",
+       "note": "first column = Dec 31, 2023"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2024-12-31",
+    "usable": true,
+    "values": {
+     "convertible_notes": 2509.296,
+     "unsecured_notes_other_debt": 1724.785,
+     "other_debt": 300.11,
+     "total_equity": 10276.842
+    },
+    "debt": 4534.191,
+    "total": 14811.033,
+    "mix_pct": {
+     "convertible_notes": 16.942072845290397,
+     "unsecured_notes_other_debt": 11.645271467560704,
+     "other_debt": 2.0262597483916216,
+     "total_equity": 69.38639593875729
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 4234.081,
+     "printed": 4234.081,
+     "diff": 0.0,
+     "ok": true
+    },
+    "sources": {
+     "convertible_notes": [
+      {
+       "label": "0.50 % 2026 Convertible Notes due on June 1, 2026",
+       "evidence": "0.50 % 2026 Convertible Notes due on June 1, 2026 0.98 % $ 1,273,013 $ ( 9,395 ) $ 1,263,618",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000022/coin-20241231.htm",
+       "accession": "0001679788-25-000022",
+       "form": "10-K",
+       "note": "table block headed December 31, 2024; net carrying amount"
+      },
+      {
+       "label": "0.25 % 2030 Convertible Notes due on April 1, 2030",
+       "evidence": "0.25 % 2030 Convertible Notes due on April 1, 2030 0.55 % 1,265,000 ( 19,322 ) 1,245,678",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000022/coin-20241231.htm",
+       "accession": "0001679788-25-000022",
+       "form": "10-K",
+       "note": "table block headed December 31, 2024; net carrying amount"
+      }
+     ],
+     "unsecured_notes_other_debt": [
+      {
+       "label": "3.38 % 2028 Senior Notes due on October 1, 2028",
+       "evidence": "3.38 % 2028 Senior Notes due on October 1, 2028 3.57 % 1,000,000 ( 6,562 ) 993,438",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000022/coin-20241231.htm",
+       "accession": "0001679788-25-000022",
+       "form": "10-K",
+       "note": "table block headed December 31, 2024; net carrying amount"
+      },
+      {
+       "label": "3.63 % 2031 Senior Notes due on October 1, 2031",
+       "evidence": "3.63 % 2031 Senior Notes due on October 1, 2031 3.77 % 737,457 ( 6,110 ) 731,347",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000022/coin-20241231.htm",
+       "accession": "0001679788-25-000022",
+       "form": "10-K",
+       "note": "table block headed December 31, 2024; net carrying amount"
+      }
+     ],
+     "other_debt": [
+      {
+       "label": "Crypto asset borrowings",
+       "evidence": "Crypto asset borrowings 300,110 62,980 Obligation to",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000022/coin-20241231.htm",
+       "accession": "0001679788-25-000022",
+       "form": "10-K",
+       "note": "balance sheet line (2025 filing relabels this kind of line Short-term borrowings); first column = Dec 31, 2024"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Total stockholders\u2019 equity 10,276,842 6,281,649",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000022/coin-20241231.htm",
+       "accession": "0001679788-25-000022",
+       "form": "10-K",
+       "note": "first column = Dec 31, 2024"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2025-12-31",
+    "usable": true,
+    "values": {
+     "convertible_notes": 5479.28,
+     "unsecured_notes_other_debt": 1727.339,
+     "other_debt": 452.105,
+     "total_equity": 14793.058
+    },
+    "debt": 7658.724,
+    "total": 22451.782,
+    "mix_pct": {
+     "convertible_notes": 24.4046552741337,
+     "unsecured_notes_other_debt": 7.693549670133088,
+     "other_debt": 2.013670897036146,
+     "total_equity": 65.88812415869707
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 7206.619,
+     "printed": 7206.619,
+     "diff": 0.0,
+     "ok": true
+    },
+    "sources": {
+     "convertible_notes": [
+      {
+       "label": "0.50 % 2026 Convertible Notes due June 1, 2026",
+       "evidence": "0.50 % 2026 Convertible Notes due June 1, 2026 0.98 % $ 1,273,013 $ ( 3,428 ) $ 1,269,585",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
+       "accession": "0001679788-26-000015",
+       "form": "10-K",
+       "note": "table block headed December 31, 2025; net carrying amount (first of the value columns, before fair value)"
+      },
+      {
+       "label": "0.00 % 2029 Convertible Notes due October 1, 2029",
+       "evidence": "0.00 % 2029 Convertible Notes due October 1, 2029 0.35 % 1,500,000 ( 19,380 ) 1,480,620",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
+       "accession": "0001679788-26-000015",
+       "form": "10-K",
+       "note": "table block headed December 31, 2025; net carrying amount (first of the value columns, before fair value)"
+      },
+      {
+       "label": "0.25 % 2030 Convertible Notes due April 1, 2030",
+       "evidence": "0.25 % 2030 Convertible Notes due April 1, 2030 0.55 % 1,265,000 ( 15,684 ) 1,249,316",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
+       "accession": "0001679788-26-000015",
+       "form": "10-K",
+       "note": "table block headed December 31, 2025; net carrying amount (first of the value columns, before fair value)"
+      },
+      {
+       "label": "0.00 % 2032 Convertible Notes due October 1, 2032",
+       "evidence": "0.00 % 2032 Convertible Notes due October 1, 2032 0.20 % 1,500,000 ( 20,241 ) 1,479,759",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
+       "accession": "0001679788-26-000015",
+       "form": "10-K",
+       "note": "table block headed December 31, 2025; net carrying amount (first of the value columns, before fair value)"
+      }
+     ],
+     "unsecured_notes_other_debt": [
+      {
+       "label": "3.38 % 2028 Senior Notes due October 1, 2028",
+       "evidence": "3.38 % 2028 Senior Notes due October 1, 2028 3.57 % 1,000,000 ( 4,845 ) 995,155",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
+       "accession": "0001679788-26-000015",
+       "form": "10-K",
+       "note": "table block headed December 31, 2025; net carrying amount (first of the value columns, before fair value)"
+      },
+      {
+       "label": "3.63 % 2031 Senior Notes due October 1, 2031",
+       "evidence": "3.63 % 2031 Senior Notes due October 1, 2031 3.77 % 737,457 ( 5,273 ) 732,184",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
+       "accession": "0001679788-26-000015",
+       "form": "10-K",
+       "note": "table block headed December 31, 2025; net carrying amount (first of the value columns, before fair value)"
+      }
+     ],
+     "other_debt": [
+      {
+       "label": "Short-term borrowings",
+       "evidence": "Short-term borrowings 452,105 374,268 Obligation to return",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
+       "accession": "0001679788-26-000015",
+       "form": "10-K",
+       "note": "balance sheet line; first column = Dec 31, 2025"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total shareholders\u2019 equity",
+       "evidence": "Total shareholders\u2019 equity 14,793,058 10,276,842",
+       "link": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
+       "accession": "0001679788-26-000015",
+       "form": "10-K",
+       "note": "first column = Dec 31, 2025"
+      }
+     ]
+    }
+   }
+  ],
+  "UPST": [
+   {
+    "fy_end": "2021-12-31",
+    "usable": true,
+    "values": {
+     "secured_debt": 48.03,
+     "convertible_notes": 661.25,
+     "other_debt": 0.507,
+     "debt_adjustment": -14.355,
+     "total_equity": 807.078
+    },
+    "debt": 695.432,
+    "total": 1502.51,
+    "mix_pct": {
+     "secured_debt": 3.196650937431365,
+     "convertible_notes": 44.00969045131147,
+     "other_debt": 0.03374353581673333,
+     "total_equity": 53.71531637060652
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 695.432,
+     "printed": 695.432,
+     "diff": 0.0,
+     "ok": true
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Warehouse credit facilities",
+       "evidence": "Warehouse credit facilities 34,994 48,030 Risk retention funding loans 7,187 507",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763922000009/upst-20211231.htm",
+       "accession": "0001647639-22-000009",
+       "form": "10-K",
+       "note": "Note 8 Borrowings table; second column = Dec 31, 2021"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "Convertible senior notes",
+       "evidence": "Convertible senior notes \u2014 661,250 Total payments due 62,681 709,787",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763922000009/upst-20211231.htm",
+       "accession": "0001647639-22-000009",
+       "form": "10-K",
+       "note": "Note 8 Borrowings table; second column = Dec 31, 2021; principal (snapshot uses principal, discount separate)"
+      }
+     ],
+     "other_debt": [
+      {
+       "label": "Risk retention funding loans",
+       "evidence": "Warehouse credit facilities 34,994 48,030 Risk retention funding loans 7,187 507",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763922000009/upst-20211231.htm",
+       "accession": "0001647639-22-000009",
+       "form": "10-K",
+       "note": "Note 8 Borrowings table; second column = Dec 31, 2021; label does not say secured/unsecured, mapped as snapshot does for risk retention"
+      }
+     ],
+     "debt_adjustment": [
+      {
+       "label": "Unamortized debt discount",
+       "evidence": "Unamortized debt discount ( 55 ) ( 14,355 ) Total borrowings $ 62,626 $ 695,432",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763922000009/upst-20211231.htm",
+       "accession": "0001647639-22-000009",
+       "form": "10-K",
+       "note": "Note 8 Borrowings table; second column = Dec 31, 2021"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Total stockholders\u2019 equity 300,252 807,078 Total liabilities and stockholders\u2019 equity",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763922000009/upst-20211231.htm",
+       "accession": "0001647639-22-000009",
+       "form": "10-K",
+       "note": "second column = Dec 31, 2021"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2022-12-31",
+    "usable": true,
+    "values": {
+     "secured_debt": 336.452,
+     "convertible_notes": 661.25,
+     "debt_adjustment": -11.308,
+     "total_equity": 672.435
+    },
+    "debt": 986.394,
+    "total": 1658.829,
+    "mix_pct": {
+     "secured_debt": 20.282500486789175,
+     "convertible_notes": 39.862457191187275,
+     "total_equity": 40.53672801717356
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 986.394,
+     "printed": 986.394,
+     "diff": 0.0,
+     "ok": true
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Warehouse credit facilities",
+       "evidence": "Warehouse credit facilities $ 48,030 $ 336,452 Risk retention funding loan 507 \u2014",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763923000021/upst-20221231.htm",
+       "accession": "0001647639-23-000021",
+       "form": "10-K",
+       "note": "Note 8 Borrowings table; second column = Dec 31, 2022"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "Convertible senior notes",
+       "evidence": "Convertible senior notes 661,250 661,250 Total payments due 709,787 997,702",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763923000021/upst-20221231.htm",
+       "accession": "0001647639-23-000021",
+       "form": "10-K",
+       "note": "Note 8 Borrowings table; second column = Dec 31, 2022; principal; both columns equal, took second"
+      }
+     ],
+     "debt_adjustment": [
+      {
+       "label": "Unamortized debt discount",
+       "evidence": "Unamortized debt discount ( 14,355 ) ( 11,308 ) Total borrowings $ 695,432 $ 986,394",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763923000021/upst-20221231.htm",
+       "accession": "0001647639-23-000021",
+       "form": "10-K",
+       "note": "Note 8 Borrowings table; second column = Dec 31, 2022"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Total stockholders\u2019 equity 807,078 672,435 Total liabilities and stockholders\u2019 equity",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763923000021/upst-20221231.htm",
+       "accession": "0001647639-23-000021",
+       "form": "10-K",
+       "note": "second column = Dec 31, 2022"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2023-12-31",
+    "usable": true,
+    "values": {
+     "secured_debt": 387.425,
+     "securitization": 141.416,
+     "convertible_notes": 661.25,
+     "debt_adjustment": -8.251,
+     "total_equity": 635.305
+    },
+    "debt": 1181.84,
+    "total": 1817.145,
+    "mix_pct": {
+     "secured_debt": 21.32053303396262,
+     "securitization": 7.782317866763522,
+     "convertible_notes": 36.38950111300969,
+     "total_equity": 34.961711916220224
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 1040.424,
+     "printed": 1040.424,
+     "diff": 0.0,
+     "ok": true
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Warehouse credit facilities",
+       "evidence": "Warehouse credit facilities $ 336,452 $ 387,425 Convertible senior notes 661,250 661,250",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763924000009/upst-20231231.htm",
+       "accession": "0001647639-24-000009",
+       "form": "10-K",
+       "note": "Note 10 Borrowings table; second column = Dec 31, 2023"
+      }
+     ],
+     "securitization": [
+      {
+       "label": "Payable to securitization note holders (at fair value)",
+       "evidence": "Borrowings 986,394 1,040,424 Payable to securitization note holders (at fair value) \u2014 141,416",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763924000009/upst-20231231.htm",
+       "accession": "0001647639-24-000009",
+       "form": "10-K",
+       "note": "Balance sheet line; second column = Dec 31, 2023"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "Convertible senior notes",
+       "evidence": "Convertible senior notes 661,250 661,250 Total payments due 997,702 1,048,675",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763924000009/upst-20231231.htm",
+       "accession": "0001647639-24-000009",
+       "form": "10-K",
+       "note": "Note 10 Borrowings table; second column = Dec 31, 2023; principal; both columns equal, took second"
+      }
+     ],
+     "debt_adjustment": [
+      {
+       "label": "Unamortized debt discount",
+       "evidence": "Unamortized debt discount ( 11,308 ) ( 8,251 ) Total borrowings $ 986,394 $ 1,040,424",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763924000009/upst-20231231.htm",
+       "accession": "0001647639-24-000009",
+       "form": "10-K",
+       "note": "Note 10 Borrowings table; second column = Dec 31, 2023"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Total stockholders\u2019 equity 672,435 635,305 Total liabilities and stockholders\u2019 equity",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763924000009/upst-20231231.htm",
+       "accession": "0001647639-24-000009",
+       "form": "10-K",
+       "note": "second column = Dec 31, 2023"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2024-12-31",
+    "usable": true,
+    "values": {
+     "secured_debt": 195.605,
+     "securitization": 87.321,
+     "convertible_notes": 1230.379,
+     "debt_adjustment": -23.816,
+     "total_equity": 633.218
+    },
+    "debt": 1489.489,
+    "total": 2122.707,
+    "mix_pct": {
+     "secured_debt": 9.214884578983346,
+     "securitization": 4.11366241313568,
+     "convertible_notes": 57.96273343424222,
+     "total_equity": 29.830683179543854
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 1402.168,
+     "printed": 1402.168,
+     "diff": 0.0,
+     "ok": true
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Warehouse credit facilities",
+       "evidence": "Warehouse credit facilities $ 387,425 $ 195,605 Convertible senior notes 661,250 1,230,379",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763925000018/upst-20241231.htm",
+       "accession": "0001647639-25-000018",
+       "form": "10-K",
+       "note": "Note 8 Borrowings table; second column = Dec 31, 2024"
+      }
+     ],
+     "securitization": [
+      {
+       "label": "Payable to securitization note holders (at fair value)",
+       "evidence": "Borrowings 1,040,424 1,402,168 Payable to securitization note holders (at fair value) 141,416 87,321",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763925000018/upst-20241231.htm",
+       "accession": "0001647639-25-000018",
+       "form": "10-K",
+       "note": "Balance sheet line; second column = Dec 31, 2024"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "Convertible senior notes",
+       "evidence": "Convertible senior notes 661,250 1,230,379 Total payments due 1,048,675 1,425,984",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763925000018/upst-20241231.htm",
+       "accession": "0001647639-25-000018",
+       "form": "10-K",
+       "note": "Note 8 Borrowings table; second column = Dec 31, 2024; principal"
+      }
+     ],
+     "debt_adjustment": [
+      {
+       "label": "Unamortized debt discount",
+       "evidence": "Unamortized debt discount ( 8,251 ) ( 23,816 ) Total borrowings $ 1,040,424 $ 1,402,168",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763925000018/upst-20241231.htm",
+       "accession": "0001647639-25-000018",
+       "form": "10-K",
+       "note": "Note 8 Borrowings table; second column = Dec 31, 2024"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Total stockholders\u2019 equity 635,305 633,218 Total liabilities and stockholders\u2019 equity",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763925000018/upst-20241231.htm",
+       "accession": "0001647639-25-000018",
+       "form": "10-K",
+       "note": "second column = Dec 31, 2024"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2025-12-31",
+    "usable": true,
+    "values": {
+     "secured_debt": 97.333,
+     "securitization": 46.542,
+     "convertible_notes": 1687.794,
+     "other_debt": 75.647,
+     "debt_adjustment": -31.629,
+     "total_equity": 798.815
+    },
+    "debt": 1875.687,
+    "total": 2674.502,
+    "mix_pct": {
+     "secured_debt": 3.6392943433955174,
+     "securitization": 1.7402118226122094,
+     "convertible_notes": 63.106851294184864,
+     "other_debt": 2.8284518014942592,
+     "total_equity": 29.86780342658184
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 1829.145,
+     "printed": 1829.145,
+     "diff": 0.0,
+     "ok": true
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Warehouse credit facilities",
+       "evidence": "Warehouse credit facilities $ 195,605 $ 97,333 Risk retention financing facility \u2014 75,647",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/upst-20251231.htm",
+       "accession": "0001647639-26-000027",
+       "form": "10-K",
+       "note": "Note 8 Borrowings table; second column = Dec 31, 2025"
+      }
+     ],
+     "securitization": [
+      {
+       "label": "Payable to securitization note holders (at fair value)",
+       "evidence": "Borrowings 1,402,168 1,829,145 Payable to securitization note holders (at fair value) 87,321 46,542",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/upst-20251231.htm",
+       "accession": "0001647639-26-000027",
+       "form": "10-K",
+       "note": "Balance sheet line; second column = Dec 31, 2025"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "Convertible senior notes",
+       "evidence": "Convertible senior notes 1,230,379 1,687,794 Total payments due 1,425,984 1,860,774",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/upst-20251231.htm",
+       "accession": "0001647639-26-000027",
+       "form": "10-K",
+       "note": "Note 8 Borrowings table; second column = Dec 31, 2025; principal"
+      }
+     ],
+     "other_debt": [
+      {
+       "label": "Risk retention financing facility",
+       "evidence": "Risk retention financing facility \u2014 75,647 Convertible senior notes 1,230,379 1,687,794",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/upst-20251231.htm",
+       "accession": "0001647639-26-000027",
+       "form": "10-K",
+       "note": "Note 8 Borrowings table; second column = Dec 31, 2025; label does not say secured/unsecured (snapshot: other_debt)"
+      }
+     ],
+     "debt_adjustment": [
+      {
+       "label": "Unamortized debt discount",
+       "evidence": "Unamortized debt discount ( 23,816 ) ( 31,629 ) Total borrowings $ 1,402,168 $ 1,829,145",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/upst-20251231.htm",
+       "accession": "0001647639-26-000027",
+       "form": "10-K",
+       "note": "Note 8 Borrowings table; second column = Dec 31, 2025"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Total stockholders\u2019 equity 633,218 798,815 Total liabilities and stockholders\u2019 equity",
+       "link": "https://www.sec.gov/Archives/edgar/data/1647639/000164763926000027/upst-20251231.htm",
+       "accession": "0001647639-26-000027",
+       "form": "10-K",
+       "note": "second column = Dec 31, 2025"
+      }
+     ]
+    }
+   }
+  ],
+  "XYZ": [
+   {
+    "fy_end": "2021-12-31",
+    "usable": true,
+    "values": {
+     "secured_debt": 497.533,
+     "convertible_notes": 2585.263,
+     "unsecured_notes_other_debt": 1974.4,
+     "total_equity": 3313.589
+    },
+    "debt": 5057.196,
+    "total": 8370.785,
+    "mix_pct": {
+     "secured_debt": 5.9436838958353375,
+     "convertible_notes": 30.88435552937986,
+     "unsecured_notes_other_debt": 23.586796220426162,
+     "total_equity": 39.585164354358646
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 4559.663,
+     "printed": 4559.208,
+     "diff": 0.455,
+     "ok": true
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "PPP Liquidity Facility advances",
+       "evidence": "Operating lease liabilities, current 64,027 52,747 PPP Liquidity Facility advances 497,533 464,094 Total current liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828022003825/sq-20211231.htm",
+       "accession": "0001628280-22-003825",
+       "form": "10-K",
+       "note": "Closest category: facility secured by PPP loans (Fed PPPLF). First column = Dec 31, 2021. Not present in the 2025 snapshot; treatment uncertain."
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "2027 Convertible Notes",
+       "evidence": "2027 Convertible Notes 575,000 ( 7,792 ) 567,208",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828022003825/sq-20211231.htm",
+       "accession": "0001628280-22-003825",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2026 Convertible Notes",
+       "evidence": "2026 Convertible Notes 575,000 ( 7,379 ) 567,621",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828022003825/sq-20211231.htm",
+       "accession": "0001628280-22-003825",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2025 Convertible Notes",
+       "evidence": "2025 Convertible Notes 1,000,000 ( 9,639 ) 990,361",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828022003825/sq-20211231.htm",
+       "accession": "0001628280-22-003825",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2023 Convertible Notes",
+       "evidence": "2023 Convertible Notes 460,630 ( 1,012 ) 459,618",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828022003825/sq-20211231.htm",
+       "accession": "0001628280-22-003825",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2022 Convertible Notes",
+       "evidence": "2022 Convertible Notes 455 \u2014 455 Total $ 4,611,085",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828022003825/sq-20211231.htm",
+       "accession": "0001628280-22-003825",
+       "form": "10-K",
+       "note": "Net carrying value; not on a separate balance sheet debt line in the 2021 filing (note total 4,559,663 vs balance sheet Long-term debt 4,559,208; difference = this 455)"
+      }
+     ],
+     "unsecured_notes_other_debt": [
+      {
+       "label": "2031 Senior Notes",
+       "evidence": "2031 Senior Notes $ 1,000,000 $ ( 13,226 ) $ 986,774",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828022003825/sq-20211231.htm",
+       "accession": "0001628280-22-003825",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2026 Senior Notes",
+       "evidence": "2026 Senior Notes 1,000,000 ( 12,374 ) 987,626",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828022003825/sq-20211231.htm",
+       "accession": "0001628280-22-003825",
+       "form": "10-K",
+       "note": "Net carrying value"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Noncontrolling interests 40,734 \u2014 Total stockholders\u2019 equity 3,313,589 2,681,569",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828022003825/sq-20211231.htm",
+       "accession": "0001628280-22-003825",
+       "form": "10-K",
+       "note": "First column = Dec 31, 2021. Includes noncontrolling interests of 40,734."
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2022-12-31",
+    "usable": true,
+    "values": {
+     "secured_debt": 1355.146,
+     "convertible_notes": 2591.6,
+     "unsecured_notes_other_debt": 1978.585,
+     "total_equity": 17251.355
+    },
+    "debt": 5925.331,
+    "total": 23176.686,
+    "mix_pct": {
+     "secured_debt": 5.847022305087103,
+     "convertible_notes": 11.181926527373239,
+     "unsecured_notes_other_debt": 8.536962532089358,
+     "total_equity": 74.4340886354503
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 4570.185,
+     "printed": 4570.185,
+     "diff": 0.0,
+     "ok": true
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Warehouse funding facilities, current",
+       "evidence": "Warehouse funding facilities, current 461,240 \u2014 Safeguarding obligation",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828023004840/sq-20221231.htm",
+       "accession": "0001628280-23-004840",
+       "form": "10-K",
+       "note": "First column = Dec 31, 2022"
+      },
+      {
+       "label": "Warehouse funding facilities, non-current",
+       "evidence": "Warehouse funding facilities, non-current 877,066 \u2014 Long-term debt (Note 15)",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828023004840/sq-20221231.htm",
+       "accession": "0001628280-23-004840",
+       "form": "10-K",
+       "note": "First column = Dec 31, 2022"
+      },
+      {
+       "label": "PPP Liquidity Facility advances",
+       "evidence": "PPP Liquidity Facility advances 16,840 497,533 Total current liabilities",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828023004840/sq-20221231.htm",
+       "accession": "0001628280-23-004840",
+       "form": "10-K",
+       "note": "Closest category: facility secured by PPP loans. First column = Dec 31, 2022. Not in 2025 snapshot; treatment uncertain."
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "2027 Convertible Notes",
+       "evidence": "2027 Convertible Notes 575,000 ( 6,465 ) 568,535",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828023004840/sq-20221231.htm",
+       "accession": "0001628280-23-004840",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2026 Convertible Notes",
+       "evidence": "2026 Convertible Notes 575,000 ( 5,685 ) 569,315",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828023004840/sq-20221231.htm",
+       "accession": "0001628280-23-004840",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2025 Convertible Notes",
+       "evidence": "2025 Convertible Notes 1,000,000 ( 6,606 ) 993,394",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828023004840/sq-20221231.htm",
+       "accession": "0001628280-23-004840",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2023 Convertible Notes (i)",
+       "evidence": "2023 Convertible Notes (i) 460,630 ( 274 ) 460,356",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828023004840/sq-20221231.htm",
+       "accession": "0001628280-23-004840",
+       "form": "10-K",
+       "note": "Net carrying value; shown as current portion of long-term debt on balance sheet"
+      }
+     ],
+     "unsecured_notes_other_debt": [
+      {
+       "label": "2031 Senior Notes",
+       "evidence": "2031 Senior Notes $ 1,000,000 $ ( 11,829 ) $ 988,171",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828023004840/sq-20221231.htm",
+       "accession": "0001628280-23-004840",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2026 Senior Notes",
+       "evidence": "2026 Senior Notes 1,000,000 ( 9,586 ) 990,414",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828023004840/sq-20221231.htm",
+       "accession": "0001628280-23-004840",
+       "form": "10-K",
+       "note": "Net carrying value"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Noncontrolling interests 28,476 40,734 Total stockholders\u2019 equity 17,251,355 3,313,589",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828023004840/sq-20221231.htm",
+       "accession": "0001628280-23-004840",
+       "form": "10-K",
+       "note": "First column = Dec 31, 2022. Includes noncontrolling interests of 28,476."
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2023-12-31",
+    "usable": true,
+    "values": {
+     "secured_debt": 1607.917,
+     "convertible_notes": 2137.316,
+     "unsecured_notes_other_debt": 1982.775,
+     "total_equity": 18692.836
+    },
+    "debt": 5728.008,
+    "total": 24420.844,
+    "mix_pct": {
+     "secured_debt": 6.584199137425389,
+     "convertible_notes": 8.752015286613354,
+     "unsecured_notes_other_debt": 8.119191130331123,
+     "total_equity": 76.54459444563014
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 4120.091,
+     "printed": 4120.091,
+     "diff": 0.0,
+     "ok": true
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Warehouse funding facilities, current",
+       "evidence": "Current portion of long-term debt (Note 15) \u2014 460,356 Warehouse funding facilities, current 753,035 461,240",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828024006354/sq-20231231.htm",
+       "accession": "0001628280-24-006354",
+       "form": "10-K",
+       "note": "First column = Dec 31, 2023"
+      },
+      {
+       "label": "Warehouse funding facilities, non-current",
+       "evidence": "Warehouse funding facilities, non-current 854,882 877,066 Long-term debt (Note 15) 4,120,091",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828024006354/sq-20231231.htm",
+       "accession": "0001628280-24-006354",
+       "form": "10-K",
+       "note": "First column = Dec 31, 2023"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "2027 Convertible Notes",
+       "evidence": "2027 Convertible Notes 575,000 ( 5,135 ) 569,865",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828024006354/sq-20231231.htm",
+       "accession": "0001628280-24-006354",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2026 Convertible Notes",
+       "evidence": "2026 Convertible Notes 575,000 ( 3,986 ) 571,014",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828024006354/sq-20231231.htm",
+       "accession": "0001628280-24-006354",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2025 Convertible Notes",
+       "evidence": "2025 Convertible Notes 1,000,000 ( 3,563 ) 996,437",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828024006354/sq-20231231.htm",
+       "accession": "0001628280-24-006354",
+       "form": "10-K",
+       "note": "Net carrying value"
+      }
+     ],
+     "unsecured_notes_other_debt": [
+      {
+       "label": "2031 Senior Notes",
+       "evidence": "2031 Senior Notes $ 1,000,000 $ ( 10,433 ) $ 989,567",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828024006354/sq-20231231.htm",
+       "accession": "0001628280-24-006354",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2026 Senior Notes",
+       "evidence": "2026 Senior Notes 1,000,000 ( 6,792 ) 993,208",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828024006354/sq-20231231.htm",
+       "accession": "0001628280-24-006354",
+       "form": "10-K",
+       "note": "Net carrying value"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Noncontrolling interests ( 2,420 ) 28,476 Total stockholders\u2019 equity 18,692,836 17,251,355",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828024006354/sq-20231231.htm",
+       "accession": "0001628280-24-006354",
+       "form": "10-K",
+       "note": "First column = Dec 31, 2023. Includes noncontrolling interests of (2,420)."
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2024-12-31",
+    "usable": true,
+    "values": {
+     "secured_debt": 1481.68,
+     "convertible_notes": 2143.422,
+     "unsecured_notes_other_debt": 3962.014,
+     "total_equity": 21234.962
+    },
+    "debt": 7587.116,
+    "total": 28822.078,
+    "mix_pct": {
+     "secured_debt": 5.140781313547205,
+     "convertible_notes": 7.436736518442563,
+     "unsecured_notes_other_debt": 13.746455061290169,
+     "total_equity": 73.67602710672007
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 6105.436,
+     "printed": 6105.436,
+     "diff": -0.0,
+     "ok": true
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Warehouse funding facilities, current",
+       "evidence": "Current portion of long-term debt (Note 14) 999,497 \u2014 Warehouse funding facilities, current 185,000 753,035",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828025007376/sq-20241231.htm",
+       "accession": "0001628280-25-007376",
+       "form": "10-K",
+       "note": "First column = Dec 31, 2024"
+      },
+      {
+       "label": "Warehouse funding facilities, non-current",
+       "evidence": "Warehouse funding facilities, non-current 1,296,680 854,882",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828025007376/sq-20241231.htm",
+       "accession": "0001628280-25-007376",
+       "form": "10-K",
+       "note": "First column = Dec 31, 2024"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "2025 Convertible Notes (i)",
+       "evidence": "2025 Convertible Notes (i) 1,000,000 ( 503 ) 999,497",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828025007376/sq-20241231.htm",
+       "accession": "0001628280-25-007376",
+       "form": "10-K",
+       "note": "Net carrying value; current portion of long-term debt on balance sheet"
+      },
+      {
+       "label": "2026 Convertible Notes",
+       "evidence": "2026 Convertible Notes 575,000 ( 2,277 ) 572,723",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828025007376/sq-20241231.htm",
+       "accession": "0001628280-25-007376",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2027 Convertible Notes",
+       "evidence": "2027 Convertible Notes 575,000 ( 3,798 ) 571,202",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828025007376/sq-20241231.htm",
+       "accession": "0001628280-25-007376",
+       "form": "10-K",
+       "note": "Net carrying value"
+      }
+     ],
+     "unsecured_notes_other_debt": [
+      {
+       "label": "2026 Senior Notes",
+       "evidence": "2026 Senior Notes $ 1,000,000 $ ( 3,983 ) $ 996,017",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828025007376/sq-20241231.htm",
+       "accession": "0001628280-25-007376",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2031 Senior Notes",
+       "evidence": "2031 Senior Notes 1,000,000 ( 9,029 ) 990,971",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828025007376/sq-20241231.htm",
+       "accession": "0001628280-25-007376",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2032 Senior Notes",
+       "evidence": "2032 Senior Notes 2,000,000 ( 24,974 ) 1,975,026",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828025007376/sq-20241231.htm",
+       "accession": "0001628280-25-007376",
+       "form": "10-K",
+       "note": "Net carrying value"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Noncontrolling interests ( 32,970 ) ( 2,420 ) Total stockholders\u2019 equity 21,234,962 18,692,836",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828025007376/sq-20241231.htm",
+       "accession": "0001628280-25-007376",
+       "form": "10-K",
+       "note": "First column = Dec 31, 2024. Includes noncontrolling interests of (32,970)."
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2025-12-31",
+    "usable": true,
+    "values": {
+     "secured_debt": 1364.883,
+     "convertible_notes": 1146.971,
+     "unsecured_notes_other_debt": 6142.047,
+     "total_equity": 22169.882
+    },
+    "debt": 8653.901,
+    "total": 30823.783,
+    "mix_pct": {
+     "secured_debt": 4.42801910459855,
+     "convertible_notes": 3.7210585086197887,
+     "unsecured_notes_other_debt": 19.926324422930172,
+     "total_equity": 71.92459796385148
+    },
+    "tie": {
+     "kind": "exact",
+     "pieces": 7289.018,
+     "printed": 7289.018,
+     "diff": 0.0,
+     "ok": true
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Warehouse funding facilities, current",
+       "evidence": "Current portion of long-term debt (Note 14) 1,573,259 999,497 Warehouse funding facilities, current 466,942 185,000",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
+       "accession": "0001628280-26-012254",
+       "form": "10-K",
+       "note": "First column = Dec 31, 2025"
+      },
+      {
+       "label": "Warehouse funding facilities, non-current",
+       "evidence": "Warehouse funding facilities, non-current 897,941 1,296,680",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
+       "accession": "0001628280-26-012254",
+       "form": "10-K",
+       "note": "First column = Dec 31, 2025"
+      }
+     ],
+     "convertible_notes": [
+      {
+       "label": "2026 Convertible Notes (i)",
+       "evidence": "2026 Convertible Notes (i) 575,000 ( 568 ) 574,432",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
+       "accession": "0001628280-26-012254",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2027 Convertible Notes",
+       "evidence": "2027 Convertible Notes 575,000 ( 2,461 ) 572,539",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
+       "accession": "0001628280-26-012254",
+       "form": "10-K",
+       "note": "Net carrying value; first table = Dec 31, 2025"
+      }
+     ],
+     "unsecured_notes_other_debt": [
+      {
+       "label": "2026 Senior Notes (i)",
+       "evidence": "2026 Senior Notes (i) $ 1,000,000 $ ( 1,173 ) $ 998,827",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
+       "accession": "0001628280-26-012254",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2030 Senior Notes",
+       "evidence": "2030 Senior Notes 1,200,000 ( 14,467 ) 1,185,533",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
+       "accession": "0001628280-26-012254",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2031 Senior Notes",
+       "evidence": "2031 Senior Notes 1,000,000 ( 7,628 ) 992,372",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
+       "accession": "0001628280-26-012254",
+       "form": "10-K",
+       "note": "Net carrying value; first table = Dec 31, 2025"
+      },
+      {
+       "label": "2032 Senior Notes",
+       "evidence": "2032 Senior Notes 2,000,000 ( 22,266 ) 1,977,734",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
+       "accession": "0001628280-26-012254",
+       "form": "10-K",
+       "note": "Net carrying value"
+      },
+      {
+       "label": "2033 Senior Notes",
+       "evidence": "2033 Senior Notes 1,000,000 ( 12,419 ) 987,581",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
+       "accession": "0001628280-26-012254",
+       "form": "10-K",
+       "note": "Net carrying value"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total stockholders\u2019 equity",
+       "evidence": "Noncontrolling interests ( 34,396 ) ( 32,970 ) Total stockholders\u2019 equity 22,169,882 21,234,962",
+       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026012254/xyz-20251231.htm",
+       "accession": "0001628280-26-012254",
+       "form": "10-K",
+       "note": "First column = Dec 31, 2025. Includes noncontrolling interests of (34,396)."
+      }
+     ]
+    }
+   }
+  ],
+  "PYPL": [
+   {
+    "fy_end": "2021-12-31",
+    "usable": true,
+    "values": {
+     "secured_debt": 98.0,
+     "unsecured_notes_other_debt": 9000.0,
+     "debt_adjustment": -50.0,
+     "total_equity": 21727.0
+    },
+    "debt": 9048.0,
+    "total": 30775.0,
+    "mix_pct": {
+     "secured_debt": 0.31844029244516653,
+     "unsecured_notes_other_debt": 29.244516653127537,
+     "total_equity": 70.59951259138911
+    },
+    "tie": {
+     "kind": "partial",
+     "note": "PayPal does not print the current part of its term debt on the balance sheet, so the total cannot be tied exactly."
+    },
+    "sources": {
+     "secured_debt": [
+      {
+       "label": "Paidy Credit Agreement (secured revolving facility)",
+       "evidence": "As of December 31, 2021, approximately $98 million was outstanding under the Paidy Credit Agreement",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391722000027/pypl-20211231.htm",
+       "accession": "0001633917-22-000027",
+       "form": "10-K",
+       "note": "Text figure; filing calls the facility secured (2022+ filings call the renewed Paidy agreement unsecured, so later years are other_debt as in snapshot). Equals balance-sheet LTD 8,049 minus term-debt noncurrent 7,951"
+      }
+     ],
+     "unsecured_notes_other_debt": [
+      {
+       "label": "Total term debt",
+       "evidence": "Total term debt $ 9,000 $ 9,000 Unamortized premium (discount) and issuance costs, net ( 50 ) ( 61 )",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391722000027/pypl-20211231.htm",
+       "accession": "0001633917-22-000027",
+       "form": "10-K",
+       "note": "Principal of fixed/floating-rate notes, first column = Dec 31 of that year; current portion (in accrued expenses) included, as in snapshot"
+      }
+     ],
+     "debt_adjustment": [
+      {
+       "label": "Unamortized premium (discount) and issuance costs, net",
+       "evidence": "Total term debt $ 9,000 $ 9,000 Unamortized premium (discount) and issuance costs, net ( 50 ) ( 61 )",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391722000027/pypl-20211231.htm",
+       "accession": "0001633917-22-000027",
+       "form": "10-K",
+       "note": "Principal of fixed/floating-rate notes, first column = Dec 31 of that year; current portion (in accrued expenses) included, as in snapshot"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total equity",
+       "evidence": "Total equity 21,727 20,063 Total liabilities and equity",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391722000027/pypl-20211231.htm",
+       "accession": "0001633917-22-000027",
+       "form": "10-K",
+       "note": "first column = Dec 31 of that year"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2022-12-31",
+    "usable": true,
+    "values": {
+     "unsecured_notes_other_debt": 10418.0,
+     "other_debt": 491.0,
+     "debt_adjustment": -74.0,
+     "total_equity": 20274.0
+    },
+    "debt": 10835.0,
+    "total": 31109.0,
+    "mix_pct": {
+     "unsecured_notes_other_debt": 33.488701018997716,
+     "other_debt": 1.5783213860940564,
+     "total_equity": 65.1708508791668
+    },
+    "tie": {
+     "kind": "partial",
+     "note": "PayPal does not print the current part of its term debt on the balance sheet, so the total cannot be tied exactly."
+    },
+    "sources": {
+     "unsecured_notes_other_debt": [
+      {
+       "label": "Total term debt",
+       "evidence": "Total term debt $ 10,418 $ 9,000 Unamortized premium (discount) and issuance costs, net ( 74 ) ( 50 )",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391723000033/pypl-20221231.htm",
+       "accession": "0001633917-23-000033",
+       "form": "10-K",
+       "note": "Principal of fixed/floating-rate notes, first column = Dec 31 of that year; current portion (in accrued expenses) included, as in snapshot"
+      }
+     ],
+     "other_debt": [
+      {
+       "label": "Paidy Credit Agreement drawn",
+       "evidence": "\u00a564.3 billion (approximately $491 million) was drawn down under the Paidy Credit Agreement",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391723000033/pypl-20221231.htm",
+       "accession": "0001633917-23-000033",
+       "form": "10-K",
+       "note": "Approximate USD from filing text (JPY drawn), recorded in long-term debt; equals balance-sheet LTD minus term-debt noncurrent carrying amount (filing says drawn in year ended Dec 31, 2022)"
+      }
+     ],
+     "debt_adjustment": [
+      {
+       "label": "Unamortized premium (discount) and issuance costs, net",
+       "evidence": "Total term debt $ 10,418 $ 9,000 Unamortized premium (discount) and issuance costs, net ( 74 ) ( 50 )",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391723000033/pypl-20221231.htm",
+       "accession": "0001633917-23-000033",
+       "form": "10-K",
+       "note": "Principal of fixed/floating-rate notes, first column = Dec 31 of that year; current portion (in accrued expenses) included, as in snapshot"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total equity",
+       "evidence": "Total equity 20,274 21,727 Total liabilities and equity",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391723000033/pypl-20221231.htm",
+       "accession": "0001633917-23-000033",
+       "form": "10-K",
+       "note": "first column = Dec 31 of that year"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2023-12-31",
+    "usable": true,
+    "values": {
+     "unsecured_notes_other_debt": 10638.0,
+     "other_debt": 355.0,
+     "debt_adjustment": -68.0,
+     "total_equity": 21051.0
+    },
+    "debt": 10925.0,
+    "total": 31976.0,
+    "mix_pct": {
+     "unsecured_notes_other_debt": 33.26870152614461,
+     "other_debt": 1.1102076557418064,
+     "total_equity": 65.83375031273455
+    },
+    "tie": {
+     "kind": "partial",
+     "note": "PayPal does not print the current part of its term debt on the balance sheet, so the total cannot be tied exactly."
+    },
+    "sources": {
+     "unsecured_notes_other_debt": [
+      {
+       "label": "Total term debt",
+       "evidence": "Total term debt $ 10,638 $ 10,418 Unamortized premium (discount) and issuance costs, net ( 68 ) ( 74 )",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391724000024/pypl-20231231.htm",
+       "accession": "0001633917-24-000024",
+       "form": "10-K",
+       "note": "Principal of fixed/floating-rate notes, first column = Dec 31 of that year; current portion (in accrued expenses) included, as in snapshot"
+      }
+     ],
+     "other_debt": [
+      {
+       "label": "Paidy Credit Agreement drawn",
+       "evidence": "\u00a5 50.0 billion (approximately $ 355 million) and \u00a5 64.3 billion (approximately $ 491 million) was drawn down",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391724000024/pypl-20231231.htm",
+       "accession": "0001633917-24-000024",
+       "form": "10-K",
+       "note": "Approximate USD from filing text (JPY drawn), recorded in long-term debt; equals balance-sheet LTD minus term-debt noncurrent carrying amount; first amount = Dec 31, 2023"
+      }
+     ],
+     "debt_adjustment": [
+      {
+       "label": "Unamortized premium (discount) and issuance costs, net",
+       "evidence": "Total term debt $ 10,638 $ 10,418 Unamortized premium (discount) and issuance costs, net ( 68 ) ( 74 )",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391724000024/pypl-20231231.htm",
+       "accession": "0001633917-24-000024",
+       "form": "10-K",
+       "note": "Principal of fixed/floating-rate notes, first column = Dec 31 of that year; current portion (in accrued expenses) included, as in snapshot"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total equity",
+       "evidence": "Total equity 21,051 20,274 Total liabilities and equity",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391724000024/pypl-20231231.htm",
+       "accession": "0001633917-24-000024",
+       "form": "10-K",
+       "note": "first column = Dec 31 of that year"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2024-12-31",
+    "usable": true,
+    "values": {
+     "unsecured_notes_other_debt": 10574.0,
+     "other_debt": 574.0,
+     "debt_adjustment": -78.0,
+     "total_equity": 20417.0
+    },
+    "debt": 11070.0,
+    "total": 31487.0,
+    "mix_pct": {
+     "unsecured_notes_other_debt": 33.58211325308858,
+     "other_debt": 1.8229745609299075,
+     "total_equity": 64.84263346778036
+    },
+    "tie": {
+     "kind": "partial",
+     "note": "PayPal does not print the current part of its term debt on the balance sheet, so the total cannot be tied exactly."
+    },
+    "sources": {
+     "unsecured_notes_other_debt": [
+      {
+       "label": "Total term debt",
+       "evidence": "Total term debt $ 10,574 $ 10,638 Unamortized premium (discount) and issuance costs, net ( 78 ) ( 68 )",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391725000019/pypl-20241231.htm",
+       "accession": "0001633917-25-000019",
+       "form": "10-K",
+       "note": "Principal of fixed/floating-rate notes, first column = Dec 31 of that year; current portion (in accrued expenses) included, as in snapshot"
+      }
+     ],
+     "other_debt": [
+      {
+       "label": "Paidy Credit Agreement drawn",
+       "evidence": "\u00a590.0 billion (approximately $574 million) was drawn down under the Paidy Credit Agreement",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391725000019/pypl-20241231.htm",
+       "accession": "0001633917-25-000019",
+       "form": "10-K",
+       "note": "Approximate USD from filing text (JPY drawn), recorded in long-term debt; equals balance-sheet LTD minus term-debt noncurrent carrying amount"
+      }
+     ],
+     "debt_adjustment": [
+      {
+       "label": "Unamortized premium (discount) and issuance costs, net",
+       "evidence": "Total term debt $ 10,574 $ 10,638 Unamortized premium (discount) and issuance costs, net ( 78 ) ( 68 )",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391725000019/pypl-20241231.htm",
+       "accession": "0001633917-25-000019",
+       "form": "10-K",
+       "note": "Principal of fixed/floating-rate notes, first column = Dec 31 of that year; current portion (in accrued expenses) included, as in snapshot"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total equity",
+       "evidence": "Total equity 20,417 21,051 Total liabilities and equity",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391725000019/pypl-20241231.htm",
+       "accession": "0001633917-25-000019",
+       "form": "10-K",
+       "note": "first column = Dec 31 of that year"
+      }
+     ]
+    }
+   },
+   {
+    "fy_end": "2025-12-31",
+    "usable": true,
+    "values": {
+     "unsecured_notes_other_debt": 10884.0,
+     "other_debt": 575.0,
+     "debt_adjustment": -76.0,
+     "total_equity": 20256.0
+    },
+    "debt": 11383.0,
+    "total": 31639.0,
+    "mix_pct": {
+     "unsecured_notes_other_debt": 34.40058156073201,
+     "other_debt": 1.8173772875248901,
+     "total_equity": 64.02225101931161
+    },
+    "tie": {
+     "kind": "partial",
+     "note": "PayPal does not print the current part of its term debt on the balance sheet, so the total cannot be tied exactly."
+    },
+    "sources": {
+     "unsecured_notes_other_debt": [
+      {
+       "label": "Total term debt",
+       "evidence": "Total term debt $ 10,884 $ 10,574 Unamortized premium (discount) and issuance costs, net ( 76 ) ( 78 )",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
+       "accession": "0001633917-26-000024",
+       "form": "10-K",
+       "note": "Principal of fixed/floating-rate notes, first column = Dec 31 of that year; current portion (in accrued expenses) included, as in snapshot"
+      }
+     ],
+     "other_debt": [
+      {
+       "label": "Paidy Credit Agreement drawn",
+       "evidence": "\u00a590.0 billion (approximately $575 million) was drawn down under the Paidy Credit Agreement",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
+       "accession": "0001633917-26-000024",
+       "form": "10-K",
+       "note": "Approximate USD from filing text (JPY drawn), recorded in long-term debt; equals balance-sheet LTD minus term-debt noncurrent carrying amount"
+      }
+     ],
+     "debt_adjustment": [
+      {
+       "label": "Unamortized premium (discount) and issuance costs, net",
+       "evidence": "Total term debt $ 10,884 $ 10,574 Unamortized premium (discount) and issuance costs, net ( 76 ) ( 78 )",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
+       "accession": "0001633917-26-000024",
+       "form": "10-K",
+       "note": "Principal of fixed/floating-rate notes, first column = Dec 31 of that year; current portion (in accrued expenses) included, as in snapshot"
+      }
+     ],
+     "total_equity": [
+      {
+       "label": "Total equity",
+       "evidence": "Total equity 20,256 20,417 Total liabilities and equity",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
+       "accession": "0001633917-26-000024",
+       "form": "10-K",
+       "note": "first column = Dec 31 of that year"
+      }
+     ]
+    }
    }
   ]
  }

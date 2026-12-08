@@ -9,6 +9,8 @@ EX = ROOT / "data" / "raw" / "extract"
 Q3 = ROOT / "data" / "raw" / "extract_q3"
 A = ROOT / "data" / "raw" / "extract_a"
 A_SECTIONS = ["spread"]
+H = ROOT / "data" / "raw" / "extract_h"
+H_SECTIONS = ["history"]
 Q3_SECTIONS = ["due_2026", "debt_now", "cash_now", "undrawn_now", "new_since_yearend", "capital_now"]
 SECTIONS = ["maturity", "cash", "undrawn", "cost", "credit", "capital", "deals", "balance_sheet"]
 TICKERS = ["HOOD", "SOFI", "AFRM", "COIN", "UPST", "XYZ", "PYPL"]
@@ -50,9 +52,9 @@ def main(EX=EX, SECTIONS=SECTIONS):
 
 if __name__ == "__main__":
     import sys
-    q3, qa = "--q3" in sys.argv, "--a" in sys.argv
-    out, total, bad = main(Q3, Q3_SECTIONS) if q3 else main(A, A_SECTIONS) if qa else main()
-    SECTIONS = Q3_SECTIONS if q3 else A_SECTIONS if qa else SECTIONS
+    q3, qa, qh = "--q3" in sys.argv, "--a" in sys.argv, "--h" in sys.argv
+    out, total, bad = main(Q3, Q3_SECTIONS) if q3 else main(A, A_SECTIONS) if qa else main(H, H_SECTIONS) if qh else main()
+    SECTIONS = Q3_SECTIONS if q3 else A_SECTIONS if qa else H_SECTIONS if qh else SECTIONS
     print("checked", total, "failed", len(bad))
     for b in bad[:25]:
         print("  ", b)

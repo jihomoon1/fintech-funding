@@ -20,6 +20,9 @@ def urls():
     for t, lst in json.loads((RAW / "8k_index.json").read_text()).items():
         for k in lst:
             u[f"{t}_{k['accession']}.txt"] = (k["url"], k["accession"], "8-K")
+    for t, lst in json.loads((RAW / "10k_hist" / "index.json").read_text()).items():
+        for k in lst:
+            u[f"{t}_10k_{k['period_end']}.txt"] = (k["url"], k["accession"], "10-K")
     return u
 
 
@@ -37,7 +40,7 @@ def build(out, sections, bad):
 
 
 def main():
-    for name, ex, sec in (("risk_extract.json", v.EX, v.SECTIONS), ("risk_extract_q3.json", v.Q3, v.Q3_SECTIONS), ("risk_extract_a.json", v.A, v.A_SECTIONS)):
+    for name, ex, sec in (("risk_extract.json", v.EX, v.SECTIONS), ("risk_extract_q3.json", v.Q3, v.Q3_SECTIONS), ("risk_extract_a.json", v.A, v.A_SECTIONS), ("funding_history_extract.json", v.H, v.H_SECTIONS)):
         out, total, bad = v.main(ex, sec)
         res = build(out, sec, bad)
         (ROOT / "data" / name).write_text(json.dumps(res, indent=1, ensure_ascii=False))

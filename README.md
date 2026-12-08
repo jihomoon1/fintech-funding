@@ -9,6 +9,7 @@ The output is a static website in `site/`. **Live site:** https://fintech-fundin
 ## Data source
 
 - **SEC EDGAR**, the SEC's free public database. Company ID numbers (CIKs) are looked up from `https://www.sec.gov/files/company_tickers.json`, never typed by hand.
+- **Yearly funding mix (fiscal 2021 on):** each company's own 10-Ks, downloaded by `scripts/fetch_10k_history.py`, read into `data/raw/extract_h` (every figure quoted word for word), checked by `scripts/verify_extract.py --h`, and kept in `data/funding_history_extract.json`. `scripts/history.py` adds the pieces and tests them against the balance-sheet debt total where one is printed. A year that does not match is left blank, never filled in.
 - **Quarterly series (2021 on):** the SEC's XBRL "company facts" API (`data.sec.gov/api/xbrl/companyfacts`).
 - **Latest fiscal-year snapshot:** each company's most recent 10-K, read line by line from the debt footnote and balance sheet.
 - The SEC requires every request to identify the sender with a User-Agent header (your name and email), and asks for fewer than 10 requests per second. `scripts/fetch.py` sends the header from `config/user_agent.txt` (git-ignored) and waits between requests. Downloads are cached in `data/raw/`, which is not committed.

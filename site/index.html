@@ -360,7 +360,7 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
 </section>
 
 <section id="company" data-page="funding" aria-labelledby="h-company">
-  <div class="head"><h2 id="h-company">One company over time</h2><p>Quarterly figures from the SEC's structured data. These cover total debt only for most companies, so the split into secured, convertible and other debt is in the snapshot above.</p></div>
+  <div class="head"><h2 id="h-company">One company over time</h2><p>Yearly funding mix from each year's 10-K, so every company is measured the same way. The debt, cash and buyback charts below use the SEC's quarterly data feed, which has gaps for some companies.</p></div>
   <div class="controls">
     <label class="sel" for="pick">Company</label>
     <select id="pick"></select>
@@ -370,10 +370,11 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
   <div class="notice" id="caveat" role="note"></div>
   <div class="grid">
     <div class="panel">
-      <h3>Funding mix over time</h3>
+      <h3>Funding mix by year</h3>
       <ul class="legend" id="legend-mix" aria-label="Legend"></ul>
-      <div class="chartbox" style="height:320px"><canvas id="chart-mix" role="img" aria-label="Stacked area chart of funding mix over time for the selected company"></canvas></div>
+      <div class="chartbox" style="height:320px"><canvas id="chart-mix" role="img" aria-label="Stacked bar chart of the funding mix at each fiscal year-end for the selected company"></canvas></div>
       <p class="note" id="note-mix"></p>
+      <details class="fold"><summary>Show the yearly numbers, math and filing links</summary><div class="foldbody"><div class="scroll"><table id="table-hist"></table></div></div></details>
     </div>
     <div class="grid two">
       <div class="panel">
@@ -591,10 +592,10 @@ var revealPlugin = { id:"reveal",
 function runReveal(ch, ms){
   if(reduce){ ch.$p = null; ch.render(); return; }
   var t0 = null; ch.$p = 0; ch.render();
-  (function step(ts){ if(!charts[ch.canvas.id.replace("chart-","")] || charts[ch.canvas.id.replace("chart-","")] !== ch) return;
+  (function step(ts){ if(!ch.canvas || !charts[ch.canvas.id.replace("chart-","")] || charts[ch.canvas.id.replace("chart-","")] !== ch) return;
     if(t0 === null) t0 = ts; var t = Math.min(1, (ts - t0)/ms); ch.$p = t < 1 ? ease(t) : null; ch.render(); if(t < 1) requestAnimationFrame(step); })(performance.now());
 }
-function playCompany(ms){ ["mix","debt","buy"].forEach(function(id){ if(charts[id]) runReveal(charts[id], ms || 2600); }); }
+function playCompany(ms){ ["debt","buy"].forEach(function(id){ if(charts[id]) runReveal(charts[id], ms || 2600); }); }
 function whenVisible(el, fn, thr){
   if(reduce || !("IntersectionObserver" in window)){ fn(); return; }
   var io = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); fn(); } }, {threshold:thr || .3}); io.observe(el);
@@ -673,28 +674,37 @@ function headline(){
 function company(t){
   var s = DATA.companies[t], q = s.quarters, labels = q.map(function(x){ return qLabel(x.period_end); });
   document.getElementById("split-pill").textContent = "Quarterly debt: "+s.split_status;
-  document.getElementById("caveat").textContent = s.caveat;
+  document.getElementById("caveat").textContent = "About the quarterly charts below. "+s.caveat;
 
-  // mix (stacked area)
-  var keys = MIX_ORDER.filter(function(k){ return q.some(function(x){ return x.complete && x.values[k] !== undefined; }); });
-  var surface = css("--surface");
-  var ds = keys.map(function(k){
-    return { label:CAT[k].label, key:k, fill:true, stack:"mix", borderColor:catColor(k), backgroundColor:catColor(k), borderWidth:1.5, pointRadius:2, pointHoverRadius:5, spanGaps:false, tension:0,
-             data:q.map(function(x){ return x.complete ? (x.mix_pct[k] || 0) : null; }) };
-  });
+  // mix by fiscal year-end, from each year's own 10-K
+  var H = (DATA.history && DATA.history[t]) || [], hu = H.filter(function(r){ return r.usable; });
+  var hkeys = HEAD_ORDER.filter(function(k){ return hu.some(function(r){ return r.mix_pct[k] !== undefined; }); });
+  var hlabels = H.map(function(r){ return "FY"+r.fy_end.slice(0,4); });
   kill("mix");
-  charts.mix = new Chart(document.getElementById("chart-mix"), { type:"line", data:{labels:labels, datasets:ds}, plugins:[revealPlugin],
-    options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
-      scales:{ x:{grid:{display:false}, ticks:{maxTicksLimit:12, autoSkip:true}}, y:{stacked:true, min:0, max:100, ticks:{callback:function(v){return v+"%";}}, grid:{color:css("--rule")}, border:{display:false}} },
+  charts.mix = new Chart(document.getElementById("chart-mix"), { type:"bar",
+    data:{labels:hlabels, datasets:hkeys.map(function(k){ return { label:CAT[k].label, key:k, backgroundColor:catColor(k), borderColor:css("--surface"), borderWidth:2, borderSkipped:false, maxBarThickness:70,
+      data:H.map(function(r){ return r.usable ? (r.mix_pct[k] || 0) : null; }) }; })},
+    options:{ animation:{duration:reduce ? 0 : 700}, responsive:true, maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
+      scales:{ x:{stacked:true, grid:{display:false}}, y:{stacked:true, min:0, max:100, ticks:{callback:function(v){return v+"%";}}, grid:{color:css("--rule")}, border:{display:false}} },
       plugins:{ legend:{display:false}, tooltip:{ callbacks:{
-        title:function(it){ return "Quarter ended "+q[it[0].dataIndex].period_end; },
-        label:function(it){ if(it.raw===null) return null; var x = q[it.dataIndex]; return it.dataset.label+": "+pct(it.raw)+" ($"+fmtM(x.values[it.dataset.key] || 0)+"M)"; },
-        footer:function(it){ var x = q[it[0].dataIndex]; return x.complete ? "Total funding $"+fmtM(x.total_funding)+"M" : "Not reported / incomplete"; } } } } } });
-  legend(document.getElementById("legend-mix"), keys);
-  var inc = q.filter(function(x){ return !x.complete; }).map(function(x){ return qLabel(x.period_end); });
-  document.getElementById("note-mix").textContent = inc.length
-    ? "Blank = not enough reported to compute a mix ("+inc.length+" of "+q.length+" quarters: "+inc.join(", ")+"). Blank does not mean zero."
-    : "All quarters in range have the required figures.";
+        title:function(it){ return "Fiscal year ended "+H[it[0].dataIndex].fy_end; },
+        label:function(it){ var r = H[it.dataIndex]; if(it.raw === null || !r.usable || !it.raw) return null; return it.dataset.label+": "+pct(it.raw)+" ($"+fmtM((r.values[it.dataset.key] || 0)*1e6)+"M)"; },
+        footer:function(it){ var r = H[it[0].dataIndex]; return r.usable ? "Total funding $"+fmtM(r.total*1e6)+"M" : "Not enough reported"; } } } } } });
+  legend(document.getElementById("legend-mix"), hkeys);
+  var bad = H.filter(function(r){ return !r.usable; });
+  var notes = [];
+  if(bad.length) notes.push(bad.map(function(r){ return "FY"+r.fy_end.slice(0,4)+" is left blank: "+r.why+"."; }).join(" "));
+  if(t === "HOOD") notes.push("Robinhood\u2019s balance sheet shows no debt line before 2024; the 2024 and 2025 bars use its credit card trust borrowing (2024 is principal plus interest from the contractual-obligations table, so approximate). Customer obligations are not counted.");
+  if(t === "PYPL") notes.push("PayPal\u2019s current debt is not on the balance sheet face, so the yearly total could not be tied exactly. Paidy figures are approximate, from filing text.");
+  if(t === "XYZ") notes.push("Block FY2021 and FY2022 include the PPP loan facility advances in secured debt.");
+  if(t === "AFRM") notes.push("Affirm\u2019s fiscal years end June 30.");
+  notes.push("Each bar is read from that year\u2019s own 10-K. Where the filing prints a debt total, the pieces match it to the dollar.");
+  document.getElementById("note-mix").textContent = notes.join(" ");
+  tbl("table-hist", ["Fiscal year end","Funding"].concat(hkeys.map(function(k){ return CAT[k].label+" ($M)"; })).concat(["Total ($M)","Math and sources"]), H.map(function(r){
+    if(!r.usable) return [esc(r.fy_end), '<span class="note">'+esc(r.why)+'</span>'].concat(hkeys.map(function(){ return ""; })).concat(["", ""]);
+    var srcs = []; Object.keys(r.sources).forEach(function(k){ r.sources[k].forEach(function(x){ srcs.push(x); }); });
+    var tie = r.tie && r.tie.kind === "exact" ? "Pieces add to the balance sheet total: "+fmt(r.tie.pieces)+" vs "+fmt(r.tie.printed)+" ($M)." : (r.tie ? r.tie.note : "");
+    return [esc(r.fy_end), esc(hkeys.filter(function(k){ return r.values[k] !== undefined; }).length+" lines")].concat(hkeys.map(function(k){ return r.values[k] === undefined ? "" : num(r.values[k]); })).concat([num(r.total), ms(tie+" Total = deposits + debt + equity.", srcs)]); }));
 
   // debt vs cash
   var ink = css("--ink"), muted = css("--muted");
@@ -744,7 +754,7 @@ function company(t){
   document.getElementById("table-company").innerHTML = h+'</tbody>';
   if(!reduce){
     if(revealed.company){ if(company.play !== false) playCompany(); }
-    else { ["mix","debt","buy"].forEach(function(id){ charts[id].$p = 0; charts[id].render(); }); }
+    else { ["debt","buy"].forEach(function(id){ charts[id].$p = 0; charts[id].render(); }); }
   }
 }
 

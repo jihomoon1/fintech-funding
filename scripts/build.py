@@ -26,6 +26,7 @@ import snapshot_10k  # noqa: E402
 import kpis  # noqa: E402
 import plain  # noqa: E402
 import risk  # noqa: E402
+import history  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
@@ -333,7 +334,7 @@ def main():
     kpi_rows = kpis.build()   # yearly KPIs from 10-K annual figures -> data/kpi_annual.csv
     out = dict(generated=datetime.now(timezone.utc).isoformat(timespec="seconds"), companies=summary,
                takeaways=make_takeaways(summary), methodology=make_methodology(cfg, ciks), analysis=make_analysis(summary), kpis=kpi_rows, plain=plain.make_plain(summary, kpi_rows),
-               risk=risk.build(summary, kpi_rows))
+               risk=risk.build(summary, kpi_rows), history=history.build())
     text = json.dumps(out, indent=1)
     (ROOT / "data" / "summary.json").write_text(text)
     (ROOT / "site" / "data").mkdir(parents=True, exist_ok=True)
