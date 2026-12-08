@@ -250,7 +250,7 @@ blockquote.q cite a{color:var(--muted)}
 .replay:hover{background:var(--card)}
 #chart-headline{opacity:0;transition:opacity .25s}
 #chart-headline.in{opacity:1}
-footer.dark{background:var(--foot);color:var(--foot-ink);padding:72px 0 0;overflow:hidden}
+footer.dark{background:var(--foot);color:var(--foot-ink);padding:72px 0 calc(36px + env(safe-area-inset-bottom));overflow:hidden}
 footer.dark a{color:var(--foot-ink)}
 .foot-grid{display:grid;gap:18px 56px;grid-template-columns:1fr}
 @media (min-width:880px){.foot-grid{grid-template-columns:5fr 6fr}}
