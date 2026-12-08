@@ -114,6 +114,12 @@ section.first{border-top:0;padding-top:36px}
 #table-board td{font-size:.92rem;padding:11px 8px}
 #table-board td:last-child{white-space:normal;min-width:190px}
 #table-repay td,#table-repay th{text-align:left}
+.co{display:inline-flex;align-items:center;gap:.5rem}
+.dot{width:.7rem;height:.7rem;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--surface)}
+details.grp summary{display:inline-block;padding:.15rem .55rem;border:1px solid var(--rule);border-radius:999px;cursor:pointer}
+details.grp[open] summary{border-color:var(--line);color:var(--ink)}
+details.grp .q{border-left:2px solid var(--line);padding-left:.6rem;color:var(--muted)}
+details.grp a{display:block;margin-bottom:6px}
 details.src{margin:0;font-size:.78rem}
 details.src summary{font-weight:400;color:var(--muted);padding:0}
 details.src span{display:block;white-space:normal;max-width:46ch;text-align:left;font-family:var(--serif);font-size:.85rem;margin:4px 0}
@@ -143,14 +149,52 @@ ol.take .t{margin:0;font-family:var(--sans);font-size:.93rem;line-height:1.5;max
 dl.gloss{display:grid;gap:10px 28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:14px 0 0;font-family:var(--sans);font-size:.92rem}
 dl.gloss dt{font-weight:500}
 dl.gloss dd{margin:0;color:var(--muted);line-height:1.45}
-.lens{display:grid;gap:22px 36px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:0 0 26px}
+.lens{display:grid;gap:22px 36px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:14px 0 8px}
 .lens div{border-top:1px solid var(--line);padding-top:14px}
 .lens h3{margin:0 0 6px;font-size:1.05rem;font-weight:500}
 .lens p{margin:0;font-family:var(--sans);font-size:.92rem;color:var(--muted);line-height:1.5}
-.firmnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+.firmnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:10px 0}
 .firmnav a{border:1px solid var(--line);border-radius:12px;padding:6px 14px;text-decoration:none;color:var(--ink);font-size:.9rem}
 .firmnav a:hover{background:var(--card)}
-article.firm{border-top:1px solid var(--rule);padding:44px 0 10px;scroll-margin-top:60px}
+.firmnav a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.firmnav a[aria-current] .dot{box-shadow:0 0 0 2px var(--bg)}
+details.fold{border:1px solid var(--rule);border-radius:12px;margin:10px 0;background:var(--surface)}
+details.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-size:1rem;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"+";font-size:1.3rem;font-weight:300;color:var(--muted);margin-left:auto}
+details.fold[open]>summary::after{content:"\2212"}
+details.fold[open]>summary{border-bottom:1px solid var(--rule)}
+details.fold .foldbody{padding:6px 18px 14px}
+details.fold>summary .tag{margin-left:0}
+details.howto{margin:0 0 18px}
+.stage{background:var(--ink);color:var(--bg);border-radius:18px;padding:30px 32px 26px;margin:10px 0 18px}
+.stage h3{margin:0 0 10px !important;color:var(--bg) !important;font-weight:400 !important;font-size:clamp(2rem,4.5vw,3.2rem) !important;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.stage h3 .co{gap:.8rem}.stage h3 .dot{width:1rem;height:1rem;box-shadow:0 0 0 3px var(--ink)}
+.tick{font-size:.9rem;border:1px solid currentColor;border-radius:999px;padding:2px 12px;opacity:.7;font-family:var(--sans)}
+.stage .tldr{color:var(--bg) !important;opacity:.92;max-width:70ch}
+.stage .tldr b{font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;margin-top:26px;border-top:1px solid rgba(127,127,127,.35)}
+.stat{padding:18px 18px 4px 0}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.05;letter-spacing:-.02em}
+.stat span{display:block;margin-top:6px;font-size:.85rem;opacity:.75;max-width:24ch}
+.viz{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:0 0 22px}
+.vpanel{border:1px solid var(--rule);border-radius:14px;padding:18px 20px;background:var(--surface)}
+.vpanel h4{margin:0 0 14px !important;font-size:1rem}
+.mixbar{display:flex;gap:2px;height:38px;border-radius:9px;overflow:hidden}
+.mixbar i{display:block;min-width:3px}
+.mixkey{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px;font-size:.9rem}
+.mixkey li{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center}
+.mixkey .dot{width:.7rem;height:.7rem;box-shadow:none}
+.hb{display:grid;grid-template-columns:104px 1fr auto;gap:10px;align-items:center;margin:11px 0;font-size:.9rem}
+.hb .track{background:var(--card);border-radius:6px;height:20px;overflow:hidden}
+.hb .track i{display:block;height:100%;background:var(--bar-ink);border-radius:6px;min-width:2px}
+.vpanel svg{width:100%;height:auto;display:block}
+.vpanel .bl{font-size:10px;fill:var(--ink);font-weight:600}.vpanel .bx{font-size:10px;fill:var(--muted)}
+.vpanel .note{margin:8px 0 0;font-size:.8rem}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:26px 0 8px}
+.pager a{border:1px solid var(--line);border-radius:12px;padding:10px 18px;text-decoration:none;color:var(--ink)}
+.pager a:hover{background:var(--card)}
+article.firm{padding:18px 0 10px;scroll-margin-top:60px}
 article.firm h3{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:300;letter-spacing:-.015em;color:var(--head);margin:0 0 8px}
 article.firm .tldr{font-family:var(--sans);font-size:1.18rem;line-height:1.45;font-weight:300;max-width:62ch;margin:0 0 22px}
 article.firm h4{font-size:.95rem;font-weight:500;margin:26px 0 8px}
@@ -291,7 +335,7 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
 
 <section id="why" data-page="companies" aria-labelledby="h-why">
   <div class="head"><h2 id="h-why">Why each firm funds itself this way</h2><p id="why-intro"></p></div>
-  <div class="lens" id="lens"></div>
+  <details class="fold howto"><summary>How to read these write-ups</summary><div class="foldbody"><div class="lens" id="lens"></div></div></details>
   <nav class="firmnav" id="firmnav" aria-label="Jump to a company"></nav>
   <div id="firms"></div>
 </section>
@@ -645,25 +689,61 @@ function takeaways(){
 }
 
 // ---- 3b. per-firm analysis ----
+function bold(h){ return h.replace(/(\$[\d.,]+(?: (?:billion|million|thousand))?|[\d.,]*\d%)/g, "<b>$1</b>"); }
 function quoteHtml(q){
-  return '<blockquote class="q"><p>\u201c'+esc(q.quote)+'\u201d</p><cite>10-K, '+esc(q.section)+' \u00b7 <a href="'+esc(q.link)+'" rel="noopener">'+esc(q.accession)+'</a></cite></blockquote>';
+  return '<blockquote class="q"><p>\u201c'+bold(esc(q.quote))+'\u201d</p><cite>10-K, '+esc(q.section)+' \u00b7 <a href="'+esc(q.link)+'" rel="noopener">'+esc(q.accession)+'</a></cite></blockquote>';
 }
 function analysis(){
   var A = DATA.analysis; if(!A) return;
   document.getElementById("why-intro").textContent = A.intro;
   document.getElementById("lens").innerHTML = A.lens.map(function(l){ return '<div><h3>'+esc(l.h)+'</h3><p>'+esc(l.p)+'</p></div>'; }).join("");
   var tks = Object.keys(A.firms);
-  document.getElementById("firmnav").innerHTML = tks.map(function(t){ return '<a href="#firm-'+t+'">'+esc(shortName(DATA.companies[t].name))+'</a>'; }).join("");
+  document.getElementById("firmnav").innerHTML = tks.map(function(t){ return '<a href="#firm-'+t+'">'+coCell(t)+'</a>'; }).join("");
+  function fold(title, tag, body, open){ return '<details class="fold"'+(open ? " open" : "")+'><summary>'+esc(title)+'<span class="tag">'+tag+'</span></summary><div class="foldbody">'+body+'</div></details>'; }
   document.getElementById("firms").innerHTML = tks.map(function(t){
     var a = A.firms[t], c = DATA.companies[t];
-    return '<article class="firm" id="firm-'+t+'"><h3>'+esc(shortName(c.name))+' ('+t+')</h3><p class="tldr">'+esc(a.tldr)+'</p>'+
-      '<h4>What it funds itself with<span class="tag">From the filing</span></h4>'+a.facts.map(quoteHtml).join("")+
-      '<h4>Why this structure<span class="tag">From the filing</span></h4>'+a.why_filing.map(quoteHtml).join("")+
-      '<div class="read"><h4>My read<span class="tag">Interpretation</span></h4>'+a.why_read.map(function(x){ return '<p>'+esc(x)+'</p>'; }).join("")+
-      '<h4>How much risk it can carry<span class="tag">Interpretation</span></h4><p>'+esc(a.risk_capacity)+'</p></div>'+
-      '<h4>What could go wrong<span class="tag">From the filing</span></h4>'+a.risks.map(function(r){ return '<div class="risk"><div class="rh">'+esc(r.h)+'</div><div>'+quoteHtml(r)+'</div></div>'; }).join("")+
-      '<h4>Cash returned to shareholders<span class="tag">From the filing</span></h4>'+a.capital_return.map(quoteHtml).join("")+'</article>';
+    return '<article class="firm" id="firm-'+t+'" hidden>'+firmStage(t, a, c)+
+      fold("What it funds itself with", "From the filing", a.facts.map(quoteHtml).join(""), true)+
+      fold("Why this structure", "From the filing", a.why_filing.map(quoteHtml).join(""))+
+      fold("My read and how much risk it can carry", "Interpretation", '<div class="read">'+a.why_read.map(function(x){ return '<p>'+bold(esc(x))+'</p>'; }).join("")+'<p><b>How much risk it can carry.</b> '+bold(esc(a.risk_capacity))+'</p></div>')+
+      fold("What could go wrong", "From the filing", a.risks.map(function(r){ return '<div class="risk"><div class="rh">'+esc(r.h)+'</div><div>'+quoteHtml(r)+'</div></div>'; }).join(""))+
+      fold("Cash returned to shareholders", "From the filing", a.capital_return.map(quoteHtml).join(""))+firmPager(t, tks)+'</article>';
   }).join("");
+}
+var MIXCOL = {deposits:"#2a8786", secured_debt:"#5b6fd6", securitization:"#8a5fb3", convertible_notes:"#d9822b", unsecured_notes_other_debt:"#c2517a", other_debt:"#9aa5a5", debt_unsplit:"#9aa5a5", total_equity:"var(--ink)"};
+function firmStage(t, a, c){
+  var ch = c.snapshot.chart, sc = DATA.risk.scorecard.filter(function(r){ return r.company === t; })[0] || {}, mat = DATA.risk.maturity[t];
+  var tot = ch.total_funding_usd / 1e9;
+  var stats = [[pc(ch.mix_pct.total_equity || 0), "of its funding is equity"],
+    ["$"+(tot >= 10 ? tot.toFixed(0) : tot.toFixed(1))+"B", "funding counted here (deposits, debt and equity)"],
+    [sc.due_next === null || sc.due_next === undefined ? "\u2013" : "$"+fmt(sc.due_next, 0)+"M", "debt due through 2027, as of September 30, 2026"],
+    [pc(sc.roe)+(t === "AFRM" ? " *" : ""), t === "AFRM" ? "return on equity (mostly a one-time tax benefit)" : "return on equity, latest year"]];
+  var stage = '<div class="stage"><div class="stagehead"><h3>'+coCell(t)+'<span class="tick">'+t+'</span></h3></div><p class="tldr">'+bold(esc(a.tldr))+'</p><div class="stats">'+
+    stats.map(function(x){ return '<div class="stat"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join("")+'</div></div>';
+  // 1. what the money is made of
+  var keys = MIX_ORDER.filter(function(k){ return ch.mix_pct[k] > 0.005; });
+  var mix = '<div class="vpanel"><h4>What its money is made of</h4><div class="mixbar" role="img" aria-label="Funding mix">'+keys.map(function(k){ return '<i style="flex:'+ch.mix_pct[k]+' 1 0;background:'+MIXCOL[k]+'" title="'+esc(CAT[k].label)+' '+ch.mix_pct[k].toFixed(1)+'%"></i>'; }).join("")+'</div><ul class="mixkey">'+
+    keys.map(function(k){ return '<li><i class="dot" style="background:'+MIXCOL[k]+'"></i><span>'+esc(CAT[k].label)+'</span><b>'+ch.mix_pct[k].toFixed(1)+'%</b></li>'; }).join("")+'</ul></div>';
+  // 2. when debt comes due
+  var g = mat.groups, rows = [["Through 2027", g.through2027], ["2028\u20132029", g.y2829], ["2030 and later", g.later]], mx = Math.max.apply(null, rows.map(function(r){ return r[1]; }).concat([1]));
+  var due = '<div class="vpanel"><h4>When its debt comes due</h4>'+rows.map(function(r){ return '<div class="hb"><span>'+r[0]+'</span><div class="track"><i style="width:'+(100*r[1]/mx)+'%"></i></div><b>$'+fmt(r[1], 0)+'M</b></div>'; }).join("")+'<p class="note">Scheduled debt only, as of September 30, 2026. '+(t === "SOFI" || t === "UPST" || t === "XYZ" ? "Warehouse and securitization lines that are not scheduled by year are left out." : "")+'</p></div>';
+  // 3. profit by year
+  var K = (DATA.kpis[t] || []).filter(function(r){ return r.net_income !== null && r.fy >= 2021; }), vals = K.map(function(r){ return r.net_income / 1e6; });
+  var hi = Math.max.apply(null, vals.concat([1])), lo = Math.min.apply(null, vals.concat([0])), H = 110, span = hi - lo, zero = 14 + (hi / span) * H, bw = 34, gap = 14, W = K.length * (bw + gap) + gap;
+  var bars = K.map(function(r, i){ var v = vals[i], h = Math.max(2, Math.abs(v) / span * H), y = v >= 0 ? zero - h : zero, x = gap + i * (bw + gap);
+    return '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="3" fill="'+(v >= 0 ? "var(--bar-ink)" : "#c2517a")+'"/><text x="'+(x + bw/2)+'" y="'+(v >= 0 ? y - 4 : y + h + 11)+'" text-anchor="middle" class="bl">'+(v < 0 ? "("+fmt(Math.abs(v), 0)+")" : fmt(v, 0))+'</text><text x="'+(x + bw/2)+'" y="'+(14 + H + 30)+'" text-anchor="middle" class="bx">'+String(r.fy).slice(2).replace(/^/, "FY")+'</text>'; }).join("");
+  var prof = '<div class="vpanel"><h4>Profit by year ($M)</h4><svg viewBox="0 0 '+W+' '+(H + 62)+'" role="img" aria-label="Net income by fiscal year">'+bars+'<line x1="0" x2="'+W+'" y1="'+zero+'" y2="'+zero+'" stroke="var(--rule)"/></svg><p class="note">Net income in $ millions. Red bars are losses.'+(t === "AFRM" ? " Affirm\u2019s fiscal years end in June; its latest year includes a one-time tax benefit." : "")+'</p></div>';
+  return stage+'<div class="viz">'+mix+due+prof+'</div>';
+}
+function firmPager(t, tks){ var i = tks.indexOf(t), pv = tks[(i + tks.length - 1) % tks.length], nx = tks[(i + 1) % tks.length];
+  return '<nav class="pager" aria-label="Other companies"><a href="#firm-'+pv+'">\u2190 '+coCell(pv)+'</a><a href="#firm-'+nx+'">'+coCell(nx)+' \u2192</a></nav>'; }
+var curFirm = null;
+function selectFirm(t){
+  var all = document.querySelectorAll("#firms article.firm"); if(!all.length) return;
+  if(!t || !document.getElementById("firm-"+t)) t = curFirm || all[0].id.slice(5);
+  curFirm = t;
+  Array.prototype.forEach.call(all, function(a){ a.hidden = a.id !== "firm-"+t; });
+  Array.prototype.forEach.call(document.querySelectorAll("#firmnav a"), function(a){ if(a.getAttribute("href") === "#firm-"+t) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); });
 }
 
 // ---- 3c. plain English ----
@@ -760,6 +840,9 @@ function compare(){
 
 // ---- 3e. scorecard, risk, deals ----
 var CO = function(t){ return shortName(DATA.companies[t].name); };
+var DOT = {HOOD:"#2a8786", SOFI:"#d9822b", AFRM:"#5b6fd6", COIN:"#c2517a", UPST:"#7a9a2e", XYZ:"#8a5fb3", PYPL:"#b8962e"};
+function coCell(t){ return '<span class="co"><i class="dot" style="background:'+DOT[t]+'" aria-hidden="true"></i>'+esc(CO(t))+'</span>'; }
+function ms(math, srcs){ return '<details class="src grp"><summary>math and sources ('+srcs.length+')</summary><span>'+esc(math)+'</span>'+srcs.map(function(x){ return '<span class="q">\u201c'+esc(x.evidence)+'\u201d</span><a href="'+esc(x.link)+'" rel="noopener">'+esc(x.form || "10-K")+' '+esc(x.accession)+'</a>'; }).join("")+'</details>'; }
 function srcCell(x){ return '<details class="src"><summary>source</summary><span>“'+esc(x.evidence)+'”</span><a href="'+esc(x.link)+'" rel="noopener">'+esc(x.form || "10-K")+' '+esc(x.accession)+'</a></details>'; }
 function num(v, d){ return v === null || v === undefined ? "" : fmt(v, d === undefined ? 2 : d); }
 function pc(v, d){ return v === null || v === undefined ? "–" : (v < 0 ? "("+Math.abs(v).toFixed(d === undefined ? 1 : d)+"%)" : v.toFixed(d === undefined ? 1 : d)+"%"); }
@@ -784,7 +867,7 @@ function board(){
     if(sortState.i >= 0){ var g = cols[sortState.i][1]; R.sort(function(a,b){ var x = g(a), y = g(b); if(x === null) return 1; if(y === null) return -1; return (x > y ? 1 : x < y ? -1 : 0)*sortState.dir; }); }
     var t = document.getElementById("table-board");
     t.innerHTML = '<thead><tr>'+cols.map(function(c,i){ var on = sortState.i === i; return '<th scope="col" tabindex="0" data-i="'+i+'"'+(i === 0 ? ' class="l"' : '')+(on ? ' aria-sort="'+(sortState.dir > 0 ? "ascending" : "descending")+'"' : '')+'>'+esc(c[0])+(on ? (sortState.dir > 0 ? " ▲" : " ▼") : "")+'</th>'; }).join("")+'</tr></thead><tbody>'+
-      R.map(function(r){ return '<tr>'+cols.map(function(c,i){ return '<td class="'+(i === 0 ? "l" : "")+'">'+(i === 0 ? '<a href="#firm-'+r.company+'">'+esc(c[2](r))+'</a>' : c[2](r))+'</td>'; }).join("")+'</tr>'; }).join("")+'</tbody>';
+      R.map(function(r){ return '<tr>'+cols.map(function(c,i){ return '<td class="'+(i === 0 ? "l" : "")+'">'+(i === 0 ? '<a href="#firm-'+r.company+'">'+coCell(r.company)+'</a>' : c[2](r))+'</td>'; }).join("")+'</tr>'; }).join("")+'</tbody>';
     Array.prototype.forEach.call(t.querySelectorAll("th"), function(th){ function go(){ var i = +th.getAttribute("data-i"); sortState = {i:i, dir: sortState.i === i ? -sortState.dir : (i === 0 ? 1 : -1)}; draw(); t.querySelector('th[data-i="'+i+'"]').focus(); }
       th.addEventListener("click", go); th.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } }); });
   }
@@ -827,12 +910,12 @@ function riskCharts(animate){
 }
 function riskTables(){
   var R = DATA.risk, tk = Object.keys(R.maturity), rows = [];
-  tk.forEach(function(t){ R.maturity[t].items.forEach(function(i){ rows.push([esc(CO(t)), esc(i.bucket), esc(i.instrument), num(i.value), srcCell(i)]); }); rows.push(['<b>'+esc(CO(t))+' total</b>', "", '<span class="note">'+esc(R.maturity[t].note)+'</span>', '<b>'+num(R.maturity[t].total)+'</b>', ""]); });
+  tk.forEach(function(t){ R.maturity[t].items.forEach(function(i){ rows.push([coCell(t), esc(i.bucket), esc(i.instrument), num(i.value), srcCell(i)]); }); rows.push(['<b>'+esc(CO(t))+' total</b>', "", '<span class="note">'+esc(R.maturity[t].note)+'</span>', '<b>'+num(R.maturity[t].total)+'</b>', ""]); });
   document.getElementById("mat-notes").innerHTML = tk.map(function(t){ return '<p class="note"><b>'+esc(CO(t))+'</b> ('+esc(R.maturity[t].as_of)+'): '+esc(R.maturity[t].note)+'</p>'; }).join("");
-  tbl("table-repay", ["Company","Debt","Was due","Amount ($M)","Status at September 30, 2026","Source"], R.repayments.map(function(r){ return [esc(CO(r.company)), '<div style="white-space:normal;min-width:200px">'+esc(r.instrument)+'</div>', esc(r.due), num(r.amount), '<b>'+esc(r.status)+'</b><div class="note" style="white-space:normal;min-width:240px;text-align:left">'+esc(r.detail)+'</div>', srcCell(r)]; }));
+  tbl("table-repay", ["Company","Debt","Was due","Amount ($M)","Status at September 30, 2026","Source"], R.repayments.map(function(r){ return [coCell(r.company), '<div style="white-space:normal;min-width:200px">'+esc(r.instrument)+'</div>', esc(r.due), num(r.amount), '<b>'+esc(r.status)+'</b><div class="note" style="white-space:normal;min-width:240px;text-align:left">'+esc(r.detail)+'</div>', srcCell(r)]; }));
   tbl("table-mat", ["Company","When","As filed","$M","Source"], rows);
   tbl("table-liq", ["Company","Cash and investments ($M)","Unused unsecured credit ($M)","Other capacity, not counted ($M)","Due through 2027 ($M)","Times covered"],
-    tk.map(function(t){ var q = R.liquidity[t]; return [esc(CO(t)), num(q.liquid), q.unsecured ? num(q.unsecured) : "\u2013", q.other ? num(q.other) : "\u2013", num(q.due_next), q.coverage === null ? "\u2013" : q.coverage.toFixed(1)+"x"]; }));
+    tk.map(function(t){ var q = R.liquidity[t]; return [coCell(t), num(q.liquid), q.unsecured ? num(q.unsecured) : "\u2013", q.other ? num(q.other) : "\u2013", num(q.due_next), q.coverage === null ? "\u2013" : q.coverage.toFixed(1)+"x"]; }));
   document.getElementById("liq-detail").innerHTML = tk.map(function(t){ var q = R.liquidity[t];
     var list = function(title, items){ return items.length ? '<p><b>'+title+'</b></p><ul class="plain">'+items.map(function(i){ return '<li>'+num(i.value)+' ($M): '+esc(i.label)+srcCell(i)+'</li>'; }).join("")+'</ul>' : ""; };
     return '<details><summary>'+esc(CO(t))+'</summary><p>'+esc(q.note)+'</p><p class="note">Math ($M): '+esc(q.math)+'</p>'+list("Cash and investments",q.liquid_items)+list("Unused unsecured credit",q.unsecured_items)+list("Other capacity, not counted",q.other_items)+'</details>'; }).join("");
@@ -844,9 +927,9 @@ function riskTables(){
   tbl("table-credit", ["Company","Loans","Measure","Latest","Prior year","Change","Source"], R.credit.map(function(r){
     var f = function(v){ return v === null ? "–" : r.unit === "usd" ? "$"+fmt(v)+"M" : v.toFixed(2)+"%"; };
     var d = r.prior === null ? "–" : r.unit === "usd" ? (r.latest >= r.prior ? "+" : "")+fmt(r.latest - r.prior) : (r.latest >= r.prior ? "▲ " : "▼ ")+Math.abs(r.latest - r.prior).toFixed(2)+" pts";
-    return [esc(CO(r.company)), esc(r.segment), esc(r.measure), f(r.latest), f(r.prior), d, '<details class="src"><summary>math</summary><span>'+esc(r.math)+'</span></details>'+srcCell(r)]; }));
-  tbl("table-tang", ["Company","Equity ($M)","Goodwill","Other intangibles","Tangible equity","Tangible share","Math"], R.capital.tangible.map(function(r){ return [esc(CO(r.company)), num(r.equity), num(r.goodwill), num(r.intangibles), num(r.tangible), pc(r.share), '<details class="src"><summary>math</summary><span>'+esc(r.math)+(r.note ? " "+esc(r.note) : "")+'</span><a href="'+esc(r.link)+'" rel="noopener">'+esc(r.accession)+'</a></details>']; }));
-  tbl("table-reg", ["Company","Entity","Measure","Latest","Previous","Required","As of","Source"], R.capital.regulatory.map(function(r){ var f = function(v){ return v === null || v === undefined ? "\u2013" : r.unit === "pct" ? v.toFixed(1)+"%" : "$"+fmt(v)+"M"; }; return [esc(CO(r.company)), esc(r.entity), esc(r.metric), f(r.value), f(r.prior)+(r.prior_period ? ' <span class="note">'+esc(r.prior_period)+"</span>" : ""), esc(r.required), esc(r.period), srcCell(r)]; }));
+    return [coCell(r.company), esc(r.segment), esc(r.measure), f(r.latest), f(r.prior), d, ms(r.math, [r])]; }));
+  tbl("table-tang", ["Company","Equity ($M)","Goodwill","Other intangibles","Tangible equity","Tangible share","Math"], R.capital.tangible.map(function(r){ return [coCell(r.company), num(r.equity), num(r.goodwill), num(r.intangibles), num(r.tangible), pc(r.share), '<details class="src"><summary>math</summary><span>'+esc(r.math)+(r.note ? " "+esc(r.note) : "")+'</span><a href="'+esc(r.link)+'" rel="noopener">'+esc(r.accession)+'</a></details>']; }));
+  tbl("table-reg", ["Company","Entity","Measure","Latest","Previous","Required","As of","Source"], R.capital.regulatory.map(function(r){ var f = function(v){ return v === null || v === undefined ? "\u2013" : r.unit === "pct" ? v.toFixed(1)+"%" : "$"+fmt(v)+"M"; }; return [coCell(r.company), esc(r.entity), esc(r.metric), f(r.value), f(r.prior)+(r.prior_period ? ' <span class="note">'+esc(r.prior_period)+"</span>" : ""), esc(r.required), esc(r.period), srcCell(r)]; }));
   document.getElementById("note-reg").textContent = R.capital.note;
   document.getElementById("hood-text").textContent = R.hood.text;
   document.getElementById("hood-math").textContent = R.hood.math;
@@ -859,14 +942,14 @@ function spreadView(){
   document.getElementById("spread-cards").innerHTML = ["SOFI","AFRM"].map(function(t){ var r = R.filter(function(x){ return x.company === t && x.period === latest[t]; })[0];
     return '<div class="card"><p><b>'+r.spread.toFixed(2)+' points</b>'+esc(CO(t))+': loans earn '+r.yield_pct.toFixed(2)+'%, funding costs '+r.cost_pct.toFixed(2)+'%</p><p class="note">'+esc(r.period)+'. '+esc(r.method)+'.</p></div>'; }).join("");
   tbl("table-spread", ["Company","Period","Loans earn","Funding costs","Spread (points)","Math and source"], R.map(function(r){
-    return [esc(CO(r.company)), esc(r.period), r.yield_pct.toFixed(2)+"%", r.cost_pct.toFixed(2)+"%", '<b>'+r.spread.toFixed(2)+'</b>', '<details class="src"><summary>math</summary><span>'+esc(r.math)+'</span></details>'+r.sources.map(srcCell).join("")]; }));
+    return [coCell(r.company), esc(r.period), r.yield_pct.toFixed(2)+"%", r.cost_pct.toFixed(2)+"%", '<b>'+r.spread.toFixed(2)+'</b>', ms(r.math, r.sources)]; }));
   document.getElementById("spread-na").innerHTML = S.unavailable.map(function(u){ return '<p><b>'+esc(CO(u.company))+'.</b> '+esc(u.why)+(u.evidence.length ? u.evidence.map(srcCell).join("") : "")+'</p>'; }).join("");
 }
 function ratesTable(){
   var T = DATA.risk.rates;
   tbl("table-rates", ["Company","Funding","Periods compared","Funding cost","Fed funds average","Share of the Fed move","Math and source"], T.rows.map(function(r){
-    return [esc(CO(r.company)), esc(r.series), esc(r.from_period)+" to "+esc(r.to_period), r.cost_from.toFixed(2)+"% \u2192 "+r.cost_to.toFixed(2)+"%", r.fed_from.toFixed(2)+"% \u2192 "+r.fed_to.toFixed(2)+"%",
-      r.share === null ? "\u2013" : '<b>'+Math.round(100*r.share)+'%</b>', '<details class="src"><summary>math</summary><span>'+esc(r.math)+'</span></details>'+r.sources.map(srcCell).join("")]; }));
+    return [coCell(r.company), esc(r.series), esc(r.from_period)+" to "+esc(r.to_period), r.cost_from.toFixed(2)+"% \u2192 "+r.cost_to.toFixed(2)+"%", r.fed_from.toFixed(2)+"% \u2192 "+r.fed_to.toFixed(2)+"%",
+      r.share === null ? "\u2013" : '<b>'+Math.round(100*r.share)+'%</b>', ms(r.math, r.sources)]; }));
   document.getElementById("rates-fixed").innerHTML = T.fixed.map(function(f){ return '<p><b>'+esc(CO(f.company))+'.</b> '+esc(f.text)+'</p>'; }).join("");
   document.getElementById("note-effr").textContent = "Monthly average of the daily effective federal funds rate, through "+T.last_date+". Source: "+T.source+".";
 }
@@ -884,10 +967,13 @@ function dealLog(){
 // ---- page tabs ----
 function route(){
   var h = location.hash.slice(1), pages = ["scorecard","funding","risk","performance","companies","deals","method"], page = h, target = null;
-  if(pages.indexOf(h) < 0){ target = h ? document.getElementById(h) : null; var host = target && target.closest("[data-page]"); page = host ? host.getAttribute("data-page") : "scorecard"; if(!host) target = null; }
+  var fm = /^firm-([A-Z]+)$/.exec(h);
+  if(fm){ page = "companies"; selectFirm(fm[1]); }
+  else if(pages.indexOf(h) < 0){ target = h ? document.getElementById(h) : null; var host = target && target.closest("[data-page]"); page = host ? host.getAttribute("data-page") : "scorecard"; if(!host) target = null; }
   var first = true;
   Array.prototype.forEach.call(document.querySelectorAll("[data-page]"), function(el){ var on = el.getAttribute("data-page") === page; el.hidden = !on; if(el.tagName === "SECTION"){ el.classList.toggle("first", on && first); if(on) first = false; } else if(on) first = false; });
   Array.prototype.forEach.call(document.querySelectorAll("#pages a"), function(a){ if(a.getAttribute("href") === "#"+page){ a.setAttribute("aria-current","page"); a.parentNode.scrollLeft = a.offsetLeft - 40; } else a.removeAttribute("aria-current"); });
+  if(page === "companies" && !fm) selectFirm(null);
   if(page === "risk" && !riskDrawn){ riskDrawn = true; riskCharts(true); }
   if(target) target.scrollIntoView(); else window.scrollTo(0,0);
 }
