@@ -94,7 +94,10 @@ thead th{position:sticky;top:0;background:var(--surface);font-weight:500}
 details{margin:12px 0}
 summary{cursor:pointer;font-weight:500;padding:4px 0;font-family:var(--sans)}
 
-ol.take{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px 36px}
+ol.take{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:34px 36px}
+ol.take li{grid-column:span 2}
+ol.take li:nth-last-child(2):nth-child(4),ol.take li:last-child:nth-child(5){grid-column:span 3}
+@media (max-width:760px){ol.take{grid-template-columns:1fr}ol.take li,ol.take li:nth-last-child(2):nth-child(4),ol.take li:last-child:nth-child(5){grid-column:auto}dl.gloss{grid-template-columns:1fr}}
 ol#plain-cards{grid-template-columns:repeat(2,1fr)}
 @media (max-width:700px){ol#plain-cards{grid-template-columns:1fr}}
 ol.take li{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:16px;font-family:var(--sans)}
@@ -148,7 +151,7 @@ ol.take .t{margin:0;font-family:var(--sans);font-size:.93rem;line-height:1.5;max
 .synth{margin:34px 0 10px;border-top:1px solid var(--line);padding-top:16px}
 .synth p{max-width:74ch}
 .synth p:first-child{color:var(--muted)}
-dl.gloss{display:grid;gap:10px 28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:14px 0 0;font-family:var(--sans);font-size:.92rem}
+dl.gloss{display:grid;gap:10px 28px;grid-template-columns:repeat(2,1fr);margin:14px 0 0;font-family:var(--sans);font-size:.92rem}
 dl.gloss dt{font-weight:500}
 dl.gloss dd{margin:0;color:var(--muted);line-height:1.45}
 .lens{display:grid;gap:22px 36px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:14px 0 8px}
@@ -160,6 +163,11 @@ dl.gloss dd{margin:0;color:var(--muted);line-height:1.45}
 .firmnav a:hover{background:var(--card)}
 .firmnav a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .firmnav a[aria-current] .dot{box-shadow:0 0 0 2px var(--bg)}
+#liq-detail{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin:8px 0}
+#liq-detail details{margin:0;grid-column:span 3;border:1px solid var(--rule);border-radius:12px;background:var(--surface);padding:6px 14px;align-self:start}
+#liq-detail details:nth-child(n+5){grid-column:span 4}
+#liq-detail details[open]{grid-column:1/-1}
+@media (max-width:700px){#liq-detail details,#liq-detail details:nth-child(n+5){grid-column:1/-1}}
 details.fold{border:1px solid var(--rule);border-radius:12px;margin:10px 0;background:var(--surface)}
 details.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-size:1rem;list-style:none}
 details.fold>summary::-webkit-details-marker{display:none}
