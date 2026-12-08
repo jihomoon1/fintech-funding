@@ -1,4 +1,4 @@
-"""Download and cache SEC EDGAR data for the Fintech Funding Tracker.
+"""Download and cache SEC EDGAR data for Fons.
 
 What this does, in plain English:
   1. Downloads the SEC's ticker -> CIK list (CIK = the SEC's ID number for a company).

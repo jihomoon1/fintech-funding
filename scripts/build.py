@@ -1,4 +1,4 @@
-"""Build the Fintech Funding Tracker data.   Run:  python scripts/build.py
+"""Build the Fons data.   Run:  python scripts/build.py
 
 Steps (plain English):
   1. Make sure the SEC data is downloaded (uses the local cache in data/raw/ if present).

@@ -1,8 +1,8 @@
-# Fintech Funding Tracker
+# Fons
 
 **The question:** how do fintech companies fund their growth, and how much cash do they hand back to shareholders?
 
-This project compares seven public companies: Robinhood (HOOD), SoFi (SOFI), Affirm (AFRM), Coinbase (COIN), Upstart (UPST), Block (XYZ) and PayPal (PYPL). The site is organised in tabs: **Scorecard** (all seven on one screen), **Funding** (deposits, debt and equity mix), **Risk** (debt coming due, liquidity, cost of funds, loan quality, capital), **Performance** (share count, profit, cash returned), **Companies** (analysis of each firm with filing quotes), **Deals** (financing since 2025) and **Method**. Everything comes from free SEC EDGAR filings, and every number links back to the filing it came from.
+Fons compares seven public companies: Robinhood (HOOD), SoFi (SOFI), Affirm (AFRM), Coinbase (COIN), Upstart (UPST), Block (XYZ) and PayPal (PYPL). The site is organised in tabs: **Scorecard** (all seven on one screen), **Funding** (deposits, debt and equity mix), **Risk** (debt coming due, liquidity, cost of funds, loan quality, capital), **Performance** (share count, profit, cash returned), **Companies** (analysis of each firm with filing quotes), **Deals** (financing since 2025) and **Method**. Everything comes from free SEC EDGAR filings, and every number links back to the filing it came from.
 
 The output is a static website in `site/`. **Live site:** https://fintech-funding-tracker.vercel.app
 
