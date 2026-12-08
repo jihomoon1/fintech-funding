@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a8786'/%3E%3Cpath d='M16 5c3.5 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6 6-11z' fill='%23f1fbfb'/%3E%3Cpath d='M7 26q9-5 18 0' fill='none' stroke='%23f1fbfb' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>Fons: how fintechs fund growth</title>
 <meta name="description" content="How seven public fintech companies fund themselves (deposits, secured and securitization debt, convertible notes, senior notes, equity) and how much they return through buybacks. Built from SEC EDGAR filings.">
 <style>
@@ -49,7 +49,10 @@ a:focus-visible,select:focus-visible,summary:focus-visible,button:focus-visible{
 code{font-size:.86em}
 
 nav.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
-.brand{font-weight:500;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand{display:inline-flex;align-items:center;gap:.6rem;font-weight:500;font-size:1.35rem;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.brand svg{width:30px;height:30px;color:var(--head);flex:none}
+.brand small{font-size:.8rem;font-weight:400;letter-spacing:0;color:var(--muted);padding-left:.7rem;border-left:1px solid var(--rule)}
+@media (max-width:640px){.brand small{display:none}}
 .links{display:flex;align-items:center;gap:26px;font-size:.92rem}
 .links a{color:var(--ink);text-decoration:none}
 .links a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -178,7 +181,7 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
 <body>
 <div class="wrap" id="top">
 <nav class="bar" aria-label="Site">
-  <a class="brand" href="#scorecard">Fons</a>
+  <a class="brand" href="#scorecard" aria-label="Fons, where fintech money comes from"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c3.5 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6 6-11z" fill="currentColor"/><path d="M5 24q11-6 22 0M9 28.5q7-3.4 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Fons<small>Where fintech money comes from</small></a>
   <div class="links"><a class="btn" href="https://github.com/jihomoon1/fintech-funding" rel="noopener">View code</a></div>
 </nav>
 <nav class="pages" aria-label="Sections" id="pages">
