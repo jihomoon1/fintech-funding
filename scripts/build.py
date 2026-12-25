@@ -30,6 +30,7 @@ import history  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
+PYPL_CP_START = "2025-11-30"   # PayPal began issuing commercial paper in November 2025 (FY2025 10-K)
 FORMS = ("10-K", "10-Q", "10-K/A", "10-Q/A")
 DEBT_CATS = ["secured_debt", "securitization", "convertible_notes", "unsecured_notes_other_debt", "debt_unsplit"]
 MIX_CATS = ["deposits"] + DEBT_CATS + ["total_equity"]
@@ -139,12 +140,13 @@ def make_takeaways(summary):
     fy = {tk: s["snapshot"]["fiscal_year_end"] for tk, s in summary.items()}
     out = []
 
-    tk = max(ch, key=lambda t: ch[t]["mix_pct"]["deposits"])
+    tk = max(ch, key=lambda t: ch[t]["mix_pct"].get("deposits", 0.0))
+    also_dep = [names[t] for t in ch if t != tk and ch[t]["mix_pct"].get("deposits", 0.0) > 0]
     out.append(dict(headline=f"{names[tk]} leans hardest on deposits.", number=f"{ch[tk]['mix_pct']['deposits']:.1f}%",
         math=f"{m(ch[tk]['values_usd']['deposits'])} deposits / {m(ch[tk]['total_funding_usd'])} total funding ($M)",
-        basis=f"10-K snapshot, fiscal year ended {fy[tk]}. No other company in this set has a deposits line in its funding."))
+        basis=f"10-K snapshot, fiscal year ended {fy[tk]}. " + ("No other company in this set has a deposits line in its funding." if not also_dep else f"Also has deposits: {', '.join(also_dep)}.")))
 
-    tk = max(ch, key=lambda t: ch[t]["mix_pct"]["convertible_notes"])
+    tk = max(ch, key=lambda t: ch[t]["mix_pct"].get("convertible_notes", 0.0))
     out.append(dict(headline=f"{names[tk]} relies most on convertible notes.", number=f"{ch[tk]['mix_pct']['convertible_notes']:.1f}%",
         math=f"{m(ch[tk]['values_usd']['convertible_notes'])} convertible notes / {m(ch[tk]['total_funding_usd'])} total funding ($M)",
         basis=f"10-K snapshot, fiscal year ended {fy[tk]}."))
@@ -175,18 +177,6 @@ def make_takeaways(summary):
             math=f"{parts} = {m(ttm[tk])} ($M, four quarters ending {latest})",
             basis=f"Quarterly series, cash paid to repurchase stock. Ranking: {ranked}. Not ranked (a quarter is missing): {', '.join(missing)}."))
 
-    netcash = []
-    for t, s in summary.items():
-        done = [q for q in s["quarters"] if q["complete"]]
-        q = done[-1]
-        if q.get("net_debt") is not None and q["net_debt"] < 0 and q["period_end"] == latest:
-            netcash.append((t, q["net_debt"], q["total_debt"], q["values"]["cash"]))
-    if netcash:
-        netcash.sort(key=lambda x: x[1])
-        out.append(dict(headline=f"{len(netcash)} of 7 hold more cash than debt: " + ", ".join(names[t] for t, *_ in netcash) + ".",
-            number=f"{len(netcash)} of 7",
-            math="; ".join(f"{names[t]}: {m(d)} debt - {m(c)} cash = {m(n)}" for t, n, d, c in netcash),
-            basis=f"Quarterly series at {latest} (net debt = total debt - cash; negative means net cash). Debt coverage differs by company, see caveats."))
     return out
 
 
@@ -237,11 +227,14 @@ def main():
     fetch.fetch_10ks(ciks)
     cfg = yaml.safe_load((ROOT / "config" / "tag_map.yaml").read_text())
     records, summary, gap_lines = [], {}, ["# Auto-generated gaps (scripts/build.py) - do not edit by hand\n"]
+    extra_debt = {}     # debt the quarterly tag map leaves out, needed for the net-cash takeaway
 
     for tk, info in ciks.items():
         cik = info["cik"]
         facts = json.loads((RAW / f"{tk}_CIK{cik:010d}.json").read_text())
         c = cfg[tk]
+        if tk == "COIN":
+            extra_debt["COIN"] = instants(facts, "ShortTermBorrowings")[0].get(risk.AS_OF)
         series = {}   # category -> {end: (value, entry, tag, derivation)}
         restatements = 0
         for cat in ["deposits"] + DEBT_CATS + ["total_equity", "cash"]:
@@ -255,7 +248,8 @@ def main():
             cur = json.loads((ROOT / "data" / "paypal_current_debt.json").read_text())
             for end, (val, e, tag, _) in list(series["debt_unsplit"].items()):
                 extra = cur.get(end)
-                if extra is None:
+                # after commercial paper began, only the balance-sheet short-term debt line (DebtCurrent) includes it
+                if extra is None or (end >= PYPL_CP_START and extra["tag"] != "DebtCurrent"):
                     del series["debt_unsplit"][end]          # missing is never treated as zero
                     continue
                 why = f"long-term {val:,.0f} (accession {e['accn']}) + current {extra['value']:,.0f} ({extra['tag']}, accession {extra['accession']})"
@@ -280,14 +274,15 @@ def main():
                     records.append(dict(company=tk, period_end=end, category=cat, value_usd=f"{v:.2f}",
                                         source_link=link(cik, e["accn"]), accession=e["accn"], form=e["form"],
                                         xbrl_tag=tag, derivation=why))
-            complete = all(any(cat in vals for cat in group) for group in c["required"])
+            complete = all(any(cat in vals for cat in group) for group in c["required"]) and not c.get("blank_debt", False)
             q = dict(period_end=end, complete=complete, values=vals, sources=srcs)
             if complete:
                 debt = sum(vals.get(k, 0.0) for k in DEBT_CATS)
                 funding = debt + vals.get("deposits", 0.0) + vals["total_equity"]
                 q["total_debt"] = debt
                 q["total_funding"] = funding
-                q["mix_pct"] = {k: 100.0 * vals[k] / funding for k in MIX_CATS if k in vals}
+                # with zero or negative equity the shares would add to more than 100%, so no mix is computed
+                q["mix_pct"] = {k: 100.0 * vals[k] / funding for k in MIX_CATS if k in vals} if vals["total_equity"] > 0 and funding > 0 else {}
                 if "cash" in vals:
                     q["net_debt"] = debt - vals["cash"]
             quarters.append(q)
@@ -333,7 +328,7 @@ def main():
     add_chart_mix(summary)
     kpi_rows = kpis.build()   # yearly KPIs from 10-K annual figures -> data/kpi_annual.csv
     out = dict(generated=datetime.now(timezone.utc).isoformat(timespec="seconds"), companies=summary,
-               takeaways=make_takeaways(summary), methodology=make_methodology(cfg, ciks), analysis=make_analysis(summary), kpis=kpi_rows, plain=plain.make_plain(summary, kpi_rows),
+               takeaways=make_takeaways(summary) + [risk.netcash_takeaway(extra_debt)], methodology=make_methodology(cfg, ciks), analysis=make_analysis(summary), kpis=kpi_rows, plain=plain.make_plain(summary, kpi_rows),
                risk=risk.build(summary, kpi_rows), history=history.build())
     text = json.dumps(out, indent=1)
     (ROOT / "data" / "summary.json").write_text(text)
@@ -350,6 +345,9 @@ def print_latest(summary):
     print(hdr)
     for tk, s in summary.items():
         done = [q for q in s["quarters"] if q["complete"]]
+        if not done:
+            print(f"{tk:5}no complete quarter")
+            continue
         q = done[-1]
         m = q["mix_pct"]
         f = lambda k: f"{m[k]:.1f}%" if k in m else "-"

@@ -11,6 +11,7 @@ RAW = fetch.RAW
 
 def main():
     ciks = fetch.fetch_all()
+    (RAW / "txt").mkdir(parents=True, exist_ok=True)
     out = {}
     for tk, info in ciks.items():
         sub = fetch._cached(RAW / f"{tk}_submissions.json", fetch.SUBMISSIONS_URL.format(cik=info["cik"]), refresh=True)

@@ -52,8 +52,13 @@ def _get(url, as_text=False):
     wait = MIN_SECONDS_BETWEEN_REQUESTS - (time.time() - _last_request)
     if wait > 0:
         time.sleep(wait)
-    resp = requests.get(url, headers={"User-Agent": _user_agent(), "Accept-Encoding": "gzip, deflate"}, timeout=60)
-    _last_request = time.time()
+    for attempt in range(4):                      # the SEC answers 429 or 503 when it is busy: wait, then try again
+        resp = requests.get(url, headers={"User-Agent": _user_agent(), "Accept-Encoding": "gzip, deflate"}, timeout=60)
+        _last_request = time.time()
+        if resp.status_code in (429, 500, 502, 503, 504) and attempt < 3:
+            time.sleep(2 * 2 ** attempt)
+            continue
+        break
     resp.raise_for_status()
     return resp.text if as_text else resp.json()
 

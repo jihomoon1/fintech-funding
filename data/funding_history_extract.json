@@ -3368,6 +3368,20 @@
     "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
     "accession": "0001633917-26-000024",
     "form": "10-K"
+   },
+   {
+    "fy_end": "2025-12-31",
+    "category": "unsecured_notes_other_debt",
+    "label": "Commercial Paper Notes outstanding",
+    "evidence": "There were $ 200 million outstanding in Commercial Paper Notes as of December 31, 2025",
+    "as_written": "$ 200 million",
+    "scale": 1,
+    "value": 200.0,
+    "note": "Commercial paper program began November 2025; recorded in accrued expenses and other current liabilities, so not in the balance-sheet debt lines",
+    "source_file": "PYPL_10k_2025-12-31.txt",
+    "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
+    "accession": "0001633917-26-000024",
+    "form": "10-K"
    }
   ],
   "definitions": [

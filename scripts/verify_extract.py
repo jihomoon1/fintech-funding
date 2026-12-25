@@ -13,6 +13,7 @@ H = ROOT / "data" / "raw" / "extract_h"
 H_SECTIONS = ["history"]
 Q3_SECTIONS = ["due_2026", "debt_now", "cash_now", "undrawn_now", "new_since_yearend", "capital_now"]
 SECTIONS = ["maturity", "cash", "undrawn", "cost", "credit", "capital", "deals", "balance_sheet"]
+CAPITAL_FIELDS = ("net_capital_usd_m", "net_capital_required_usd_m", "capital_surplus_usd_m")   # printed in the same table row, in millions
 TICKERS = ["HOOD", "SOFI", "AFRM", "COIN", "UPST", "XYZ", "PYPL"]
 
 
@@ -40,6 +41,12 @@ def main(EX=EX, SECTIONS=SECTIONS):
                         and abs(abs(it["value"]) - abs(num * it["scale"])) < max(1e-6, abs(it["value"]) * 1e-9)
                 except (ValueError, TypeError, KeyError):
                     ok = ev in text and aw in ev and it.get("value") in (None, 0)
+                # other dollar fields stored on the same line (for example Coinbase net capital, requirement and surplus)
+                # must also appear in the evidence, not just the one headline value
+                for k, v in it.items():
+                    if ok and k in CAPITAL_FIELDS and isinstance(v, (int, float)):
+                        shown = f"{v:,.0f}" if v == int(v) else f"{v:,}"
+                        ok = re.search(r"(?<![\d.,])" + re.escape(shown) + r"(?!\d|[.,]\d)", ev) is not None
                 if ok:
                     it["source_file"] = path.name
                     keep.append(it)
