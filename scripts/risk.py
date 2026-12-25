@@ -63,6 +63,20 @@ def load_q3():
     return json.loads((ROOT / "data" / "risk_extract_q3.json").read_text())
 
 
+def check_fresh():
+    """The text in this file (dates, notes, repayment status) is written for the 10-Qs dated AS_OF. If a newer 10-Q has been
+    downloaded, stop and say so instead of publishing old prose next to new data. Set FONS_ALLOW_STALE_RISK=1 to override."""
+    import os
+    p = ROOT / "data" / "raw" / "latest_10q.json"
+    if not p.exists() or os.environ.get("FONS_ALLOW_STALE_RISK"):
+        return                                          # raw downloads are not committed
+    stale = [f"{tk}: newest 10-Q is for {m['period_end']} ({m['accession']})" for tk, m in json.loads(p.read_text()).items()
+             if tk in TICKERS and m["period_end"] != AS_OF]
+    if stale:
+        raise SystemExit(f"risk.py text and data/risk_extract_q3.json are for {AS_OF}, but a newer 10-Q is downloaded:\n  " + "\n  ".join(stale) +
+                         "\nRe-extract the new 10-Q figures (see README, step 8), update the dates and notes in scripts/risk.py, then rebuild.")
+
+
 def pick(ex, tk, sec, value, used=None, has=None):
     """Find the extract item with this value. With `used` (a set), each item can be taken only once, so two
     items with the same amount (for example Block's two 1,000 notes) resolve to two different filing lines."""
@@ -294,6 +308,11 @@ def capital(ex, summary, q3):
                              link=summary[tk]["snapshot"]["source_link"], accession=m["accession"]))
     reg = []
 
+    # the prior-period figures typed below must each exist in the checked extract
+    for tk_, ent_, met_, val_ in [("SOFI", "SoFi Bank", "CET1", 16.4), ("SOFI", "SoFi Bank", "Total risk-based", 16.6), ("SOFI", "SoFi Bank", "leverage", 13.5),
+                                  ("SOFI", "bank holding company", "CET1", 16.0), ("COIN", "CB Inc", "net capital", 2795.0), ("COIN", "CCTC", "net capital", 745.0)]:
+        assert any(abs(x["value"] - val_) < 1e-6 and ent_.lower() in x.get("entity", "").lower() and met_.lower() in x.get("metric", "").lower() for x in ex[tk_]["capital"]), (tk_, ent_, met_, val_)
+
     def row(tk, entity, metric, value, required, unit):
         x = next(x for x in ex[tk]["capital"] if abs(x["value"] - value) < 1e-6 and entity.split()[-1].lower() in x.get("entity", "").lower())
         reg.append(dict(company=tk, entity=entity, metric=metric, value=value, required=required, unit=unit, period=x.get("period", ""), **ev(x)))
@@ -499,6 +518,7 @@ def scorecard(summary, kpis, mat, liq, cap, cred, spr):
 
 
 def build(summary, kpis):
+    check_fresh()
     ex, q3 = load(), load_q3()
     mat = maturity(ex, q3)
     liq = liquidity(q3, ex, mat)

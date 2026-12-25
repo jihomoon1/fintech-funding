@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T22:14:22+00:00",
+ "generated": "2026-12-25T23:00:58+00:00",
  "companies": {
   "HOOD": {
    "name": "Robinhood Markets, Inc.",
@@ -15707,8 +15707,8 @@
      "total_equity": 100.0
     },
     "tie": {
-     "kind": "none",
-     "note": "No debt total is printed; the figures are the balance sheet lines themselves."
+     "kind": "stated_zero",
+     "note": "The 10-K states there were no outstanding borrowings under its credit facilities, so debt is zero."
     },
     "sources": {
      "total_equity": [
@@ -15719,6 +15719,16 @@
        "accession": "0001783879-22-000044",
        "form": "10-K",
        "note": "in thousands; second column = Dec 31, 2021"
+      }
+     ],
+     "no_debt_statement": [
+      {
+       "label": "No outstanding borrowings under credit facilities",
+       "evidence": "there were no outstanding borrowings under our credit facilities as of December 31, 2020 and 2021",
+       "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387922000044/hood-20211231.htm",
+       "accession": "0001783879-22-000044",
+       "form": "10-K",
+       "note": "Stated in the 10-K's interest rate risk section"
       }
      ]
     }
@@ -15735,8 +15745,8 @@
      "total_equity": 100.0
     },
     "tie": {
-     "kind": "none",
-     "note": "No debt total is printed; the figures are the balance sheet lines themselves."
+     "kind": "stated_zero",
+     "note": "The 10-K states there were no outstanding borrowings under its credit facilities, so debt is zero."
     },
     "sources": {
      "total_equity": [
@@ -15747,6 +15757,16 @@
        "accession": "0001783879-23-000045",
        "form": "10-K",
        "note": "second column = Dec 31, 2022"
+      }
+     ],
+     "no_debt_statement": [
+      {
+       "label": "No outstanding borrowings under credit facilities",
+       "evidence": "there were no outstanding borrowings under our credit facilities as of December 31, 2022 and 2021",
+       "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387923000045/hood-20221231.htm",
+       "accession": "0001783879-23-000045",
+       "form": "10-K",
+       "note": "Stated in the 10-K's interest rate risk section"
       }
      ]
     }
@@ -15763,8 +15783,8 @@
      "total_equity": 100.0
     },
     "tie": {
-     "kind": "none",
-     "note": "No debt total is printed; the figures are the balance sheet lines themselves."
+     "kind": "stated_zero",
+     "note": "The 10-K states there were no outstanding borrowings under its credit facilities, so debt is zero."
     },
     "sources": {
      "total_equity": [
@@ -15775,6 +15795,16 @@
        "accession": "0001783879-24-000054",
        "form": "10-K",
        "note": "second column = Dec 31, 2023"
+      }
+     ],
+     "no_debt_statement": [
+      {
+       "label": "No outstanding borrowings under credit facilities",
+       "evidence": "there were no outstanding borrowings under our credit facilities as of December 31, 2023 and 2022",
+       "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387924000054/hood-20231231.htm",
+       "accession": "0001783879-24-000054",
+       "form": "10-K",
+       "note": "Stated in the 10-K's interest rate risk section"
       }
      ]
     }
