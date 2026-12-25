@@ -6,6 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a8786'/%3E%3Cpath d='M16 5c3.5 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6 6-11z' fill='%23f1fbfb'/%3E%3Cpath d='M7 26q9-5 18 0' fill='none' stroke='%23f1fbfb' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>Fons: how fintechs fund growth</title>
 <meta name="description" content="How seven public fintech companies fund themselves (deposits, secured and securitization debt, convertible notes, senior notes, equity) and how much they return through buybacks. Built from SEC EDGAR filings.">
+<script>try{var t=localStorage.getItem("fons-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 @font-face{font-family:"DM Sans";font-weight:300;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/dm-sans@latest/latin-300-normal.woff2) format("woff2")}
 @font-face{font-family:"DM Sans";font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.jsdelivr.net/fontsource/fonts/dm-sans@latest/latin-400-normal.woff2) format("woff2")}
@@ -23,7 +24,7 @@
   --c-unsecured_notes_other_debt:#ee7fac; --c-other_debt:#008a17; --c-debt_unsplit:#008a17; --c-total_equity:#6a4ce2;
 }
 @media (prefers-color-scheme: dark){
-  :root{
+  :root:not([data-theme="light"]){
     color-scheme: dark;
     --bg:#2f2d28; --surface:#262520; --card:#2a2924; --ink:#fcfaf3; --muted:#b3af9d;
     --rule:#4a4840; --line:#6f6c5d; --head:#d0cec8; --link:#d0cec8; --focus:#fcfaf3; --bar-ink:#d0cec8;
@@ -33,10 +34,20 @@
     --c-unsecured_notes_other_debt:#e24d8b; --c-other_debt:#0aac23; --c-debt_unsplit:#0aac23; --c-total_equity:#9887ef;
   }
 }
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{
+    color-scheme: dark;
+    --bg:#2f2d28; --surface:#262520; --card:#2a2924; --ink:#fcfaf3; --muted:#b3af9d;
+    --rule:#4a4840; --line:#6f6c5d; --head:#d0cec8; --link:#d0cec8; --focus:#fcfaf3; --bar-ink:#d0cec8;
+    --o1:#fcfaf3; --o2:#c4bfa9; --o3:#8f8a75; --o4:#5c594c;
+    --foot:#232220; --foot-ink:#fcfaf3; --foot-muted:#a9a590; --mark:rgba(152,148,134,.22);
+    --c-deposits:#338ced; --c-secured_debt:#e76624; --c-securitization:#00a888; --c-convertible_notes:#d28e05;
+    --c-unsecured_notes_other_debt:#e24d8b; --c-other_debt:#0aac23; --c-debt_unsplit:#0aac23; --c-total_equity:#9887ef;
+}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:clip}
 .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
 h1,h2,h3{font-family:var(--sans);font-weight:300;line-height:1.12;margin:0}
 h1{font-size:clamp(2.5rem,7.4vw,5.6rem);letter-spacing:-.025em}
@@ -74,6 +85,7 @@ section{padding:64px 0;border-top:1px solid var(--rule)}
 .legend li{display:flex;align-items:center;gap:7px}
 .sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
 .chartbox{position:relative;width:100%}
+.chartbox canvas{max-width:100%}
 .note{color:var(--muted);font-size:.86rem;margin:.7rem 0 0;font-family:var(--sans);line-height:1.5}
 .notice{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0;font-family:var(--serif);font-size:1rem}
 .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
@@ -134,12 +146,13 @@ ol.deals li{display:grid;gap:4px 24px;grid-template-columns:1fr;border-top:1px s
 ol.deals .when{color:var(--muted);font-size:.88rem}
 ol.deals .who{font-weight:500}
 ol.deals p{margin:0;font-family:var(--sans);font-size:.95rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:12px 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin:12px 0 20px}
 .cards .card{border:1px solid var(--line);border-radius:14px;padding:18px;font-family:var(--sans)}
 .cards .card b{display:block;font-size:2rem;font-weight:400;color:var(--accent,var(--ink))}
 .cards .card p{margin:6px 0;font-size:.92rem}
 .hl h3{margin-top:0}
-.bars{display:grid;grid-template-columns:200px minmax(0,1fr) 60px;gap:8px 12px;align-items:center;font-family:var(--sans);font-size:.9rem;margin:10px 0}
+.bars{display:grid;grid-template-columns:minmax(110px,200px) minmax(0,1fr) 60px;gap:8px 12px;align-items:center;font-family:var(--sans);font-size:.9rem;margin:10px 0}
+@media (max-width:600px){.bars{grid-template-columns:minmax(0,1fr) auto}.bars>span:nth-child(3n+1){grid-column:1/-1}}
 .bars i{display:block;height:18px;border-radius:3px;background:var(--bar-ink)}
 .tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
 .tabs button{font:inherit;font-family:var(--sans);font-size:.95rem;padding:9px 18px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer}
@@ -154,11 +167,11 @@ ol.take .t{margin:0;font-family:var(--sans);font-size:.93rem;line-height:1.5;max
 dl.gloss{display:grid;gap:10px 28px;grid-template-columns:repeat(2,1fr);margin:14px 0 0;font-family:var(--sans);font-size:.92rem}
 dl.gloss dt{font-weight:500}
 dl.gloss dd{margin:0;color:var(--muted);line-height:1.45}
-.lens{display:grid;gap:22px 36px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:14px 0 8px}
+.lens{display:grid;gap:22px 36px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));margin:14px 0 8px}
 .lens div{border-top:1px solid var(--line);padding-top:14px}
 .lens h3{margin:0 0 6px;font-size:1.05rem;font-weight:500}
 .lens p{margin:0;font-family:var(--sans);font-size:.92rem;color:var(--muted);line-height:1.5}
-.firmnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:10px 0}
+.firmnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:10px 0;scroll-margin-top:60px}
 .firmnav a{border:1px solid var(--line);border-radius:12px;padding:6px 14px;text-decoration:none;color:var(--ink);font-size:.9rem}
 .firmnav a:hover{background:var(--card)}
 .firmnav a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -191,7 +204,7 @@ details.howto{margin:0 0 18px}
 .hbar i{display:block;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--n)*110ms)}
 .go .hbar i{width:var(--w)}
 .hrow:hover .hbar{outline:1px solid var(--bg)}
-.hcap{margin:6px 0 0;font-size:.78rem;opacity:.6}
+.hcap{margin:6px 0 0;font-size:.78rem;opacity:.8}
 .hkey{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 0;padding:0 0 0 124px;font-size:.78rem;opacity:.8}
 .hkey li{display:flex;align-items:center;gap:6px}.hkey i{width:.65rem;height:.65rem;border-radius:2px}
 .ripples{position:absolute;right:-120px;bottom:-160px;width:560px;height:560px;pointer-events:none}
@@ -202,9 +215,9 @@ details.howto{margin:0 0 18px}
 .tickrack{display:inline-flex;gap:46px;padding-left:46px;animation:tick 48s linear infinite;font-size:.9rem;opacity:.75}
 .ticker:hover .tickrack{animation-play-state:paused}
 @keyframes tick{to{transform:translateX(-50%)}}
-@media (max-width:860px){.homein{grid-template-columns:1fr}.hrow{grid-template-columns:96px 1fr}}
+@media (max-width:860px){.homein{grid-template-columns:1fr}.hrow{grid-template-columns:96px 1fr}.hkey{padding-left:108px}}
 @media (prefers-reduced-motion:reduce){.ripples i,.tickrack{animation:none}.ripples i{opacity:.12}.hbar i{transition:none}}
-.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px}
 .mcard{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:16px;padding:24px;background:var(--surface);transition:border-color .15s,transform .15s}
 .mcard:hover{border-color:var(--head);transform:translateY(-2px)}
 .mcard h3{font-size:1rem;font-weight:500;margin:0 0 14px}
@@ -227,7 +240,7 @@ details.howto{margin:0 0 18px}
 .stat{padding:18px 18px 4px 0}
 .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.05;letter-spacing:-.02em}
 .stat span{display:block;margin-top:6px;font-size:.85rem;opacity:.75;max-width:24ch}
-.viz{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:0 0 22px}
+.viz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px;margin:0 0 22px}
 .vpanel{border:1px solid var(--rule);border-radius:14px;padding:18px 20px;background:var(--surface)}
 .vpanel h4{margin:0 0 14px !important;font-size:1rem}
 .mixbar{display:flex;gap:2px;height:38px;border-radius:9px;overflow:hidden}
@@ -271,13 +284,40 @@ footer.dark p.byline{font-size:1.05rem;color:var(--foot-ink)}
 footer.dark p.small{font-family:var(--sans);font-size:.82rem}
 .ulink{font-size:1.15rem;text-underline-offset:6px;text-decoration-thickness:1px}
 .wordmark{font:300 min(10.4vw,8.4rem)/1 var(--sans);letter-spacing:-.04em;color:var(--mark);white-space:nowrap;margin-top:56px;padding-bottom:10px;user-select:none}
+
+@keyframes pagein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+[data-page]:not([hidden]){animation:pagein .35s ease both}
+@media (prefers-reduced-motion:reduce){[data-page]:not([hidden]){animation:none}}
+h1:focus,h2:focus{outline:none}
+.iconbtn{font:inherit;font-family:var(--sans);font-size:.88rem;padding:7px 14px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer}
+.iconbtn:hover{background:var(--card)}
+.legend button{font:inherit;display:flex;align-items:center;gap:7px;background:none;border:0;padding:3px 6px;color:var(--ink);cursor:pointer;border-radius:8px}
+.legend button:hover{background:var(--card)}
+.legend button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.tbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px;font-family:var(--sans);font-size:.88rem}
+.tbar input{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-width:200px;margin-left:6px}
+.tbar .cnt{color:var(--muted)}
+th .thbtn{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+thead th[aria-sort] .thbtn::after{content:" \25B2"}
+thead th[aria-sort="descending"] .thbtn::after{content:" \25BC"}
+#table-board thead th[aria-sort] .thbtn::after{content:""}
+tr{transition:opacity .15s}
+tr.row-dim{opacity:.3}
+.scrubrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
+.scrubrow input[type=range]{flex:1;min-width:180px;accent-color:var(--head)}
+.scrubrow output{font-weight:500;min-width:7ch;font-family:var(--sans)}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:10px 0 24px}
+@media (max-width:900px){.cmp{grid-template-columns:1fr}}
+.cmp .stage{padding:22px}
+.cmp .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+#firms.vs-on article.firm .stage,#firms.vs-on article.firm .viz{display:none}
 </style>
 </head>
 <body>
 <div class="wrap" id="top">
 <nav class="bar" aria-label="Site">
   <a class="brand" href="#overview" aria-label="Fons, where fintech money comes from"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c3.5 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6 6-11z" fill="currentColor"/><path d="M5 24q11-6 22 0M9 28.5q7-3.4 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Fons<small>Where fintech money comes from</small></a>
-  <div class="links"><a class="btn" href="https://github.com/jihomoon1/fintech-funding" rel="noopener">View code</a></div>
+  <div class="links"><button type="button" class="iconbtn" id="theme" aria-label="Switch color theme">Theme</button><a class="btn" href="https://github.com/jihomoon1/fintech-funding" rel="noopener">View code</a></div>
 </nav>
 <nav class="pages" aria-label="Sections" id="pages">
   <a href="#overview">Overview</a><a href="#scorecard">Scorecard</a><a href="#funding">Funding</a><a href="#risk">Risk</a><a href="#performance">Performance</a><a href="#companies">Companies</a><a href="#deals">Deals</a><a href="#method">Method</a>
@@ -291,7 +331,7 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
       <p class="lede">Fons analyzes the funding mix of seven public fintechs because it decides how fast cash can leave, what it costs, and when it is due.</p>
       <div class="cta"><a class="btn solid" href="#scorecard">See the scorecard</a><a class="btn ghost" href="#method">How we know</a></div>
     </div>
-    <div class="heroviz" id="heroviz" role="img" aria-label="Funding mix of the seven companies"></div>
+    <div class="heroviz" id="heroviz" role="group" aria-label="Funding mix of the seven companies"></div>
   </div>
   <div class="ticker" aria-hidden="true"><div class="tickrack" id="ticker"></div></div>
 </header>
@@ -337,6 +377,16 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
   </details>
 </section>
 
+<section id="timeline" data-page="funding" aria-labelledby="h-timeline">
+  <div class="head"><h2 id="h-timeline">Funding mix, year by year</h2><p>Drag the slider or press play to watch each company's mix change. Each year is read from that year's 10-K. A blank bar means the filing did not report enough to tie the pieces together.</p></div>
+  <div class="panel">
+    <div class="scrubrow"><button type="button" class="replay" id="scrub-play">Play</button><label class="sel" for="scrub">Fiscal year</label><input type="range" id="scrub" min="0" max="0" step="1" value="0"><output id="scrub-out" for="scrub" aria-live="polite"></output></div>
+    <ul class="legend" id="legend-scrub" aria-label="Legend. Click to hide or show a funding type."></ul>
+    <div class="chartbox" style="height:420px"><canvas id="chart-scrub" role="img" aria-label="Stacked bar chart of the funding mix of each company in the chosen fiscal year"></canvas></div>
+    <p class="note" id="note-scrub"></p>
+  </div>
+</section>
+
 <section id="compare" data-page="performance" aria-labelledby="h-compare">
   <div class="head"><h2 id="h-compare">Compare the companies three ways</h2><p>Yearly figures from each company’s 10-Ks, 2021 on. Yearly data is much more complete than the quarterly series, so these views have few gaps. Pick a view.</p></div>
   <div class="tabs" role="tablist" aria-label="Choose a comparison">
@@ -345,13 +395,13 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
     <button type="button" role="tab" id="tab-c" aria-selected="false" aria-controls="panel-c" data-v="c" tabindex="-1">Cash returned</button>
   </div>
 
-  <div role="tabpanel" id="panel-a" aria-labelledby="tab-a">
+  <div role="tabpanel" tabindex="0" id="panel-a" aria-labelledby="tab-a">
     <p class="lead">Are shareholders’ slices getting bigger or smaller? New shares make each slice smaller. Buybacks make them bigger.</p>
     <div class="panel"><h3>Change in average share count since fiscal 2022</h3><div class="chartbox" style="height:350px"><canvas id="chart-ka" role="img" aria-label="Bar chart of the change in share count since fiscal 2022 for each company"></canvas></div><p class="note" id="note-ka"></p></div>
     <details><summary>Show the data table, with filing links</summary><div class="scroll"><table id="table-ka"></table></div></details>
   </div>
 
-  <div role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden>
+  <div role="tabpanel" tabindex="0" id="panel-b" aria-labelledby="tab-b" hidden>
     <p class="lead">Can the business fund itself? A company that keeps earning more than it spends needs less outside money.</p>
     <div class="grid two">
       <div class="panel"><h3>Return on equity</h3><div class="chartbox" style="height:350px"><canvas id="chart-kb1" role="img" aria-label="Bar chart of return on equity for each company"></canvas></div><p class="note" id="note-kb1"></p></div>
@@ -360,7 +410,7 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
     <details><summary>Show the data table, with filing links</summary><div class="scroll"><table id="table-kb"></table></div></details>
   </div>
 
-  <div role="tabpanel" id="panel-c" aria-labelledby="tab-c" hidden>
+  <div role="tabpanel" tabindex="0" id="panel-c" aria-labelledby="tab-c" hidden>
     <p class="lead">How much of the cash a business generates goes back to shareholders through buybacks?</p>
     <div class="panel"><h3>Buybacks as a share of operating cash flow</h3><div class="chartbox" style="height:300px"><canvas id="chart-kc" role="img" aria-label="Bar chart of buybacks as a percent of operating cash flow for each company"></canvas></div><p class="note" id="note-kc"></p></div>
     <details><summary>Show the data table, with filing links</summary><div class="scroll"><table id="table-kc"></table></div></details>
@@ -413,6 +463,8 @@ footer.dark p.small{font-family:var(--sans);font-size:.82rem}
   <div class="head"><h2 id="h-why">Why each firm funds itself this way</h2><p id="why-intro"></p></div>
   <details class="fold howto"><summary>How to read these write-ups</summary><div class="foldbody"><div class="lens" id="lens"></div></div></details>
   <nav class="firmnav" id="firmnav" aria-label="Jump to a company"></nav>
+  <div class="controls"><label class="sel" for="pick-vs">Compare side by side with</label><select id="pick-vs"></select></div>
+  <div id="cmp"></div>
   <div id="firms"></div>
 </section>
 
@@ -566,25 +618,50 @@ var HEAD_ORDER = ["deposits","secured_debt","securitization","convertible_notes"
 var MIX_ORDER  = ["deposits","secured_debt","securitization","convertible_notes","unsecured_notes_other_debt","debt_unsplit","total_equity"];
 
 var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-var DATA = null, charts = {};
+var DATA = null, charts = {}, UI = {};
 
 function css(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-function fmt(n, d){ d = d == null ? 2 : d; var a = Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}); return n < 0 ? "("+a+")" : a; }
+function fmt(n, d){ if(n === null || n === undefined || isNaN(n)) return ""; d = d == null ? 2 : d; var a = Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}); return (n < 0 && /[1-9]/.test(a)) ? "("+a+")" : a; }
+function n2(v){ return v === null || v === undefined || isNaN(v) ? "" : v.toFixed(2); }
+function dateLong(iso){ if(!iso) return ""; var s = String(iso).slice(0,10), d = new Date(s+"T00:00:00Z"); if(isNaN(d.getTime())) return String(iso); return d.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"}); }
 function fmtM(usd){ return fmt(usd/1e6); }
 function pct(x){ return x.toFixed(1)+"%"; }
 function shortName(n){ return n.replace(/,? Inc\.?$/,"").replace(/ (Holdings|Technologies|Markets|Global)$/,"").replace(/ (Holdings|Technologies|Markets|Global)$/,""); }
 function monthYear(iso){ var d = new Date(iso+"T00:00:00Z"); return d.toLocaleString("en-US",{month:"short",year:"numeric",timeZone:"UTC"}); }
 function qLabel(iso){ var d = new Date(iso+"T00:00:00Z"); return d.toLocaleString("en-US",{month:"short",timeZone:"UTC"})+" '"+String(d.getUTCFullYear()).slice(2); }
-function textOn(hex){ // readable label color on a colored segment
-  var c = hex.replace("#",""); var r=parseInt(c.substr(0,2),16), g=parseInt(c.substr(2,2),16), b=parseInt(c.substr(4,2),16);
-  return (0.299*r+0.587*g+0.114*b) > 150 ? "#14202e" : "#ffffff";
+function lum(hex){ var c = hex.replace("#",""), w = [.2126,.7152,.0722]; return [0,2,4].reduce(function(a,i,k){ var v = parseInt(c.substr(i,2),16)/255; v = v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055,2.4); return a + v*w[k]; }, 0); }
+function textOn(hex){ // pick the label color with the higher WCAG contrast against the segment
+  var L = lum(hex), dark = "#14202e", cw = 1.05/(L+.05), cd = (L+.05)/(lum(dark)+.05);
+  return cd >= cw ? dark : "#ffffff";
 }
 function catColor(k){ return css("--c-"+k); }
-function legend(el, keys){
-  el.innerHTML = keys.map(function(k){ return '<li><span class="sw" style="background:'+catColor(k)+'"></span>'+esc(CAT[k].label)+'</li>'; }).join("");
+var HID = {};   // legend items the reader has switched off, per chart id
+function legend(el, keys, chartId){
+  el.innerHTML = keys.map(function(k){ var off = chartId && HID[chartId] && HID[chartId][k], inner = '<span class="sw" style="background:'+catColor(k)+'"></span>'+esc(CAT[k].label);
+    return chartId ? '<li><button type="button" data-k="'+k+'" aria-pressed="'+(off ? "false" : "true")+'">'+inner+'</button></li>' : '<li>'+inner+'</li>'; }).join("");
+  if(!chartId) return;
+  Array.prototype.forEach.call(el.querySelectorAll("button"), function(b){ b.addEventListener("click", function(){
+    var k = b.getAttribute("data-k"); HID[chartId] = HID[chartId] || {}; HID[chartId][k] = !HID[chartId][k]; b.setAttribute("aria-pressed", HID[chartId][k] ? "false" : "true");
+    var ch = charts[chartId]; if(!ch) return; ch.data.datasets.forEach(function(d,i){ if(d.key === k) ch.setDatasetVisibility(i, !HID[chartId][k]); }); ch.update(); }); });
 }
 function kill(id){ if(charts[id]){ charts[id].destroy(); delete charts[id]; } }
+// Linked highlighting: point at a company in one chart or table and every other chart and table dims the rest.
+var focusCo = null;
+var focusPlugin = { id:"focusco", afterDatasetsDraw:function(ch){
+  if(!focusCo || !ch.$tk) return; var i0 = ch.$tk.indexOf(focusCo); if(i0 < 0) return;
+  var vis = -1; for(var d = 0; d < ch.data.datasets.length; d++){ if(ch.isDatasetVisible(d)){ vis = d; break; } } if(vis < 0) return;
+  var a = ch.chartArea, ctx = ch.ctx; ctx.save(); ctx.globalAlpha = .62; ctx.fillStyle = css("--surface");
+  ch.getDatasetMeta(vis).data.forEach(function(b,i){ if(i === i0) return; var h = (b.height || 20) + 10; ctx.fillRect(a.left-2, b.y - h/2, a.right-a.left+4, h); });
+  ctx.restore(); } };
+function setFocus(t){
+  if(t === focusCo) return; focusCo = t;
+  Object.keys(charts).forEach(function(id){ var ch = charts[id]; if(ch && ch.$tk){ try{ ch.draw(); }catch(e){} } });
+  Array.prototype.forEach.call(document.querySelectorAll("tr"), function(tr){ var c = tr.querySelector(".co[data-co]"); tr.classList.toggle("row-dim", !!(t && c && c.getAttribute("data-co") !== t)); });
+}
+function hoverCo(e, els, ch){ setFocus(els && els.length ? ch.$tk[els[0].index] : null); }
+function linkCo(ch, tk){ ch.$tk = tk; ch.options.onHover = hoverCo; return ch; }
+document.addEventListener("mouseover", function(e){ var el = e.target.closest ? e.target.closest("tr, .hrow, .firmnav a") : null, c = el && el.querySelector(".co[data-co]"); setFocus(c ? c.getAttribute("data-co") : null); });
 var revealed = {headline:false, company:false};
 function ease(t){ return 1 - Math.pow(1 - t, 3); }
 // Draws a chart left-to-right (clips it) with a moving line and quarter label, so the history "plays" in time order.
@@ -615,7 +692,9 @@ function countUp(el){
     el.textContent = t < 1 ? pre + v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec}) + post : txt;
     if(t < 1) requestAnimationFrame(step); })(performance.now());
 }
+var focusRegistered = false;
 function baseOpts(){
+  if(!focusRegistered){ Chart.register(focusPlugin); focusRegistered = true; }
   Chart.defaults.font.family = '"DM Sans","Helvetica Neue",Helvetica,Arial,sans-serif';
   Chart.defaults.color = css("--muted");
   Chart.defaults.animation = false;
@@ -630,11 +709,12 @@ function headline(){
   var ds = HEAD_ORDER.map(function(k){
     return { label:CAT[k].label, key:k, data:cos.map(function(c){ return c.snap.chart.mix_pct[k]; }),
              usd:cos.map(function(c){ return c.snap.chart.values_usd[k]; }),
-             backgroundColor:catColor(k), borderColor:surface, borderWidth:2, borderRadius:3, borderSkipped:false };
+             backgroundColor:catColor(k), borderColor:surface, borderWidth:2, borderRadius:3, borderSkipped:false, hidden:!!(HID.headline && HID.headline[k]) };
   });
   var labelPlugin = { id:"segLabels", afterDatasetsDraw:function(ch){
     var ctx = ch.ctx; ctx.save(); ctx.font = "600 12px system-ui,sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
     ch.data.datasets.forEach(function(d,i){
+      if(!ch.isDatasetVisible(i)) return;
       ch.getDatasetMeta(i).data.forEach(function(bar,j){
         var v = d.data[j]; if(ch.$grown === false || !(v > 0) || Math.abs(bar.x - bar.base) < 38) return;   // skip segments too narrow to hold a label
         ctx.fillStyle = textOn(css("--c-"+d.key)); ctx.fillText(Math.round(v)+"%", (bar.x + bar.base) / 2, bar.y);
@@ -651,11 +731,12 @@ function headline(){
                y:{stacked:true, grid:{display:false}, ticks:{color:css("--ink"), font:{size:13}}} },
       plugins:{ legend:{display:false},
         tooltip:{ callbacks:{
-          title:function(it){ var c = cos[it[0].dataIndex]; return c.name+" (FY ended "+c.snap.fiscal_year_end+")"; },
+          title:function(it){ var c = cos[it[0].dataIndex]; return c.name+" (fiscal year ended "+dateLong(c.snap.fiscal_year_end)+")"; },
           label:function(it){ var d = it.dataset; var usd = d.usd[it.dataIndex]; return d.label+": "+pct(it.parsed.x)+" ($"+fmtM(usd)+"M)"; },
           footer:function(it){ var c = cos[it[0].dataIndex]; return "Total funding $"+fmtM(c.snap.chart.total_funding_usd)+"M"; } } } } }
   });
-  legend(document.getElementById("legend-headline"), HEAD_ORDER);
+  legend(document.getElementById("legend-headline"), HEAD_ORDER, "headline");
+  linkCo(charts.headline, cos.map(function(c){ return c.t; }));
   if(!revealed.headline && !reduce){
     whenVisible(hc, function(){ revealed.headline = true; var ch = charts.headline; if(!ch) return; ch.$grown = false; hc.classList.add("in");
       ch.options.animation = {duration:1100, easing:"easeOutCubic", delay:function(c){ return c.type === "data" ? c.dataIndex*110 + c.datasetIndex*40 : 0; },
@@ -672,7 +753,7 @@ function headline(){
   // table
   var h = '<thead><tr><th>Company</th><th>Fiscal year end</th>'+HEAD_ORDER.map(function(k){return '<th>'+esc(CAT[k].label)+'</th>';}).join("")+'<th>Total funding</th><th class="l">10-K</th></tr></thead><tbody>';
   cos.forEach(function(c){
-    h += '<tr><td>'+esc(c.name)+' ('+c.t+')</td><td>'+c.snap.fiscal_year_end+'</td>'+HEAD_ORDER.map(function(k){ return '<td>'+fmtM(c.snap.chart.values_usd[k])+'</td>'; }).join("")+
+    h += '<tr><td>'+esc(c.name)+' ('+c.t+')</td><td>'+dateLong(c.snap.fiscal_year_end)+'</td>'+HEAD_ORDER.map(function(k){ return '<td>'+fmtM(c.snap.chart.values_usd[k])+'</td>'; }).join("")+
          '<td>'+fmtM(c.snap.chart.total_funding_usd)+'</td><td class="l"><a href="'+esc(c.snap.source_link)+'" rel="noopener">'+esc(c.snap.accession)+'</a></td></tr>';
   });
   document.getElementById("table-headline").innerHTML = h+'</tbody>';
@@ -690,15 +771,15 @@ function company(t){
   var hlabels = H.map(function(r){ return "FY"+r.fy_end.slice(0,4); });
   kill("mix");
   charts.mix = new Chart(document.getElementById("chart-mix"), { type:"bar",
-    data:{labels:hlabels, datasets:hkeys.map(function(k){ return { label:CAT[k].label, key:k, backgroundColor:catColor(k), borderColor:css("--surface"), borderWidth:2, borderSkipped:false, maxBarThickness:70,
+    data:{labels:hlabels, datasets:hkeys.map(function(k){ return { label:CAT[k].label, key:k, backgroundColor:catColor(k), borderColor:css("--surface"), borderWidth:2, borderSkipped:false, maxBarThickness:70, hidden:!!(HID.mix && HID.mix[k]),
       data:H.map(function(r){ return r.usable ? (r.mix_pct[k] || 0) : null; }) }; })},
     options:{ animation:{duration:reduce ? 0 : 700}, responsive:true, maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
       scales:{ x:{stacked:true, grid:{display:false}}, y:{stacked:true, min:0, max:100, ticks:{callback:function(v){return v+"%";}}, grid:{color:css("--rule")}, border:{display:false}} },
       plugins:{ legend:{display:false}, tooltip:{ callbacks:{
-        title:function(it){ return "Fiscal year ended "+H[it[0].dataIndex].fy_end; },
+        title:function(it){ return "Fiscal year ended "+dateLong(H[it[0].dataIndex].fy_end); },
         label:function(it){ var r = H[it.dataIndex]; if(it.raw === null || !r.usable || !it.raw) return null; return it.dataset.label+": "+pct(it.raw)+" ($"+fmtM((r.values[it.dataset.key] || 0)*1e6)+"M)"; },
         footer:function(it){ var r = H[it[0].dataIndex]; return r.usable ? "Total funding $"+fmtM(r.total*1e6)+"M" : "Not enough reported"; } } } } } });
-  legend(document.getElementById("legend-mix"), hkeys);
+  legend(document.getElementById("legend-mix"), hkeys, "mix");
   var bad = H.filter(function(r){ return !r.usable; });
   var notes = [];
   if(bad.length) notes.push(bad.map(function(r){ return "FY"+r.fy_end.slice(0,4)+" is left blank: "+r.why+"."; }).join(" "));
@@ -709,10 +790,10 @@ function company(t){
   notes.push("Each bar is read from that year\u2019s own 10-K. Where the filing prints a debt total, the pieces match it to the dollar.");
   document.getElementById("note-mix").textContent = notes.join(" ");
   tbl("table-hist", ["Fiscal year end","Funding"].concat(hkeys.map(function(k){ return CAT[k].label+" ($M)"; })).concat(["Total ($M)","Math and sources"]), H.map(function(r){
-    if(!r.usable) return [esc(r.fy_end), '<span class="note">'+esc(r.why)+'</span>'].concat(hkeys.map(function(){ return ""; })).concat(["", ""]);
+    if(!r.usable) return [esc(dateLong(r.fy_end)), '<span class="note">'+esc(r.why)+'</span>'].concat(hkeys.map(function(){ return ""; })).concat(["", ""]);
     var srcs = []; Object.keys(r.sources).forEach(function(k){ r.sources[k].forEach(function(x){ srcs.push(x); }); });
     var tie = r.tie && r.tie.kind === "exact" ? "Pieces add to the balance sheet total: "+fmt(r.tie.pieces)+" vs "+fmt(r.tie.printed)+" ($M)." : (r.tie ? r.tie.note : "");
-    return [esc(r.fy_end), esc(hkeys.filter(function(k){ return r.values[k] !== undefined; }).length+" lines")].concat(hkeys.map(function(k){ return r.values[k] === undefined ? "" : num(r.values[k]); })).concat([num(r.total), ms(tie+" Total = deposits + debt + equity.", srcs)]); }));
+    return [esc(dateLong(r.fy_end)), esc(hkeys.filter(function(k){ return r.values[k] !== undefined; }).length+" lines")].concat(hkeys.map(function(k){ return r.values[k] === undefined ? "" : num(r.values[k]); })).concat([num(r.total), ms(tie+" Total = deposits + debt + equity.", srcs)]); }));
 
   // debt vs cash
   var ink = css("--ink"), muted = css("--muted");
@@ -722,9 +803,9 @@ function company(t){
       {label:"Total debt", data:q.map(function(x){ return x.complete ? x.total_debt/1e9 : null; }), borderColor:ink, backgroundColor:ink, borderWidth:2.5, pointRadius:2.5, pointHoverRadius:5, spanGaps:false, tension:0},
       {label:"Cash", data:q.map(function(x){ return x.values.cash !== undefined ? x.values.cash/1e9 : null; }), borderColor:muted, backgroundColor:muted, borderWidth:2.5, borderDash:[7,5], pointRadius:2.5, pointHoverRadius:5, spanGaps:false, tension:0} ]},
     options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
-      scales:{ x:{grid:{display:false}, ticks:{maxTicksLimit:8, autoSkip:true}}, y:{beginAtZero:true, ticks:{callback:function(v){return fmt(v,1);}}, grid:{color:css("--rule")}, border:{display:false}} },
+      scales:{ x:{grid:{display:false}, ticks:{maxTicksLimit:8, autoSkip:true}}, y:{beginAtZero:true, ticks:{callback:function(v){return fmt(v);}}, grid:{color:css("--rule")}, border:{display:false}} },
       plugins:{ legend:{display:false}, tooltip:{ callbacks:{
-        title:function(it){ return "Quarter ended "+q[it[0].dataIndex].period_end; },
+        title:function(it){ return "Quarter ended "+dateLong(q[it[0].dataIndex].period_end); },
         label:function(it){ return it.raw===null ? null : it.dataset.label+": $"+fmt(it.raw)+"B"; },
         footer:function(it){ var x = q[it[0].dataIndex]; return x.net_debt !== undefined ? "Net debt $"+fmtM(x.net_debt)+"M" : ""; } } } } } });
   document.getElementById("legend-debt").innerHTML =
@@ -738,9 +819,9 @@ function company(t){
   charts.buy = new Chart(document.getElementById("chart-buy"), { type:"bar", plugins:[revealPlugin],
     data:{labels:labels, datasets:[{label:"Buybacks", data:bb, backgroundColor:css("--bar-ink"), borderRadius:3, maxBarThickness:22}]},
     options:{ responsive:true, maintainAspectRatio:false,
-      scales:{ x:{grid:{display:false}, ticks:{maxTicksLimit:8, autoSkip:true}}, y:{beginAtZero:true, ticks:{callback:function(v){ return fmt(v, bbMax < 10 ? 2 : 0); }}, grid:{color:css("--rule")}, border:{display:false}} },
+      scales:{ x:{grid:{display:false}, ticks:{maxTicksLimit:8, autoSkip:true}}, y:{beginAtZero:true, ticks:{callback:function(v){ return fmt(v); }}, grid:{color:css("--rule")}, border:{display:false}} },
       plugins:{ legend:{display:false}, tooltip:{ callbacks:{
-        title:function(it){ return "Quarter ended "+q[it[0].dataIndex].period_end; },
+        title:function(it){ return "Quarter ended "+dateLong(q[it[0].dataIndex].period_end); },
         label:function(it){ return "Cash paid for buybacks: $"+fmt(it.raw)+"M"; },
         footer:function(it){ var d = q[it[0].dataIndex].sources.buybacks; return d ? d.derivation : ""; } } } } } });
   var miss = q.filter(function(x){ return x.values.buybacks === undefined; }).length;
@@ -755,7 +836,7 @@ function company(t){
     var src = (x.sources.total_equity) || (x.sources.debt_unsplit) || null;
     ["debt_unsplit","convertible_notes","secured_debt","securitization"].forEach(function(k){ if(x.sources[k]) src = x.sources[k]; });
     var v = x.values;
-    h += '<tr><td>'+x.period_end+'</td><td>'+(v.deposits!==undefined?fmtM(v.deposits):"")+'</td><td>'+(x.complete?fmtM(x.total_debt):"")+'</td><td>'+(v.cash!==undefined?fmtM(v.cash):"")+
+    h += '<tr><td>'+dateLong(x.period_end)+'</td><td>'+(v.deposits!==undefined?fmtM(v.deposits):"")+'</td><td>'+(x.complete?fmtM(x.total_debt):"")+'</td><td>'+(v.cash!==undefined?fmtM(v.cash):"")+
          '</td><td>'+(x.net_debt!==undefined?fmtM(x.net_debt):"")+'</td><td>'+(v.total_equity!==undefined?fmtM(v.total_equity):"")+'</td><td>'+(v.buybacks!==undefined?fmtM(v.buybacks):"")+
          '</td><td class="l">'+(src?'<a href="'+esc(src.link)+'" rel="noopener">'+esc(src.form)+' '+esc(src.accession)+'</a>':"")+'</td></tr>';
   });
@@ -801,8 +882,8 @@ function firmStage(t, a, c){
   var ch = c.snapshot.chart, sc = DATA.risk.scorecard.filter(function(r){ return r.company === t; })[0] || {}, mat = DATA.risk.maturity[t];
   var tot = ch.total_funding_usd / 1e9;
   var stats = [[pc(ch.mix_pct.total_equity || 0), "of its funding is equity"],
-    ["$"+(tot >= 10 ? tot.toFixed(0) : tot.toFixed(1))+"B", "funding counted here (deposits, debt and equity)"],
-    [sc.due_next === null || sc.due_next === undefined ? "\u2013" : "$"+fmt(sc.due_next, 0)+"M", "debt due through 2027, as of September 30, 2026"],
+    ["$"+fmt(tot)+"B", "funding counted here (deposits, debt and equity)"],
+    [sc.due_next === null || sc.due_next === undefined ? "\u2013" : "$"+fmt(sc.due_next)+"M", "debt due through 2027, as of September 30, 2026"],
     [pc(sc.roe)+(t === "AFRM" ? " *" : ""), t === "AFRM" ? "return on equity (mostly a one-time tax benefit)" : "return on equity, latest year"]];
   var stage = '<div class="stage"><div class="stagehead"><h3>'+coCell(t)+'<span class="tick">'+t+'</span></h3></div><p class="tldr">'+bold(esc(a.tldr))+'</p><div class="stats">'+
     stats.map(function(x){ return '<div class="stat"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join("")+'</div></div>';
@@ -811,8 +892,8 @@ function firmStage(t, a, c){
   var mix = '<div class="vpanel"><h4>What its money is made of</h4><div class="mixbar" role="img" aria-label="Funding mix">'+keys.map(function(k){ return '<i style="flex:'+ch.mix_pct[k]+' 1 0;background:'+MIXCOL[k]+'" title="'+esc(CAT[k].label)+' '+ch.mix_pct[k].toFixed(1)+'%"></i>'; }).join("")+'</div><ul class="mixkey">'+
     keys.map(function(k){ return '<li><i class="dot" style="background:'+MIXCOL[k]+'"></i><span>'+esc(CAT[k].label)+'</span><b>'+ch.mix_pct[k].toFixed(1)+'%</b></li>'; }).join("")+'</ul></div>';
   // 2. when debt comes due
-  var g = mat.groups, rows = [["Through 2027", g.through2027], ["2028\u20132029", g.y2829], ["2030 and later", g.later]], mx = Math.max.apply(null, rows.map(function(r){ return r[1]; }).concat([1]));
-  var due = '<div class="vpanel"><h4>When its debt comes due</h4>'+rows.map(function(r){ return '<div class="hb"><span>'+r[0]+'</span><div class="track"><i style="width:'+(100*r[1]/mx)+'%"></i></div><b>$'+fmt(r[1], 0)+'M</b></div>'; }).join("")+'<p class="note">Scheduled debt only, as of September 30, 2026. '+(t === "SOFI" || t === "UPST" || t === "XYZ" ? "Warehouse and securitization lines that are not scheduled by year are left out." : "")+'</p></div>';
+  var g = mat.groups, rows = [["Through 2027", g.through2027], ["2028\u20132029", g.y2829], ["2030 and later", g.later]], mx = Math.max.apply(null, rows.map(function(r){ return r[1] || 0; }).concat([1]));
+  var due = '<div class="vpanel"><h4>When its debt comes due</h4>'+rows.map(function(r){ return '<div class="hb"><span>'+r[0]+'</span><div class="track"><i style="width:'+(r[1] == null ? 0 : 100*r[1]/mx)+'%"></i></div><b>'+(r[1] == null ? "\u2013" : "$"+fmt(r[1])+"M")+'</b></div>'; }).join("")+'<p class="note">Scheduled debt only, as of September 30, 2026. '+(t === "SOFI" || t === "UPST" || t === "XYZ" ? "Warehouse and securitization lines that are not scheduled by year are left out." : "")+'</p></div>';
   // 3. profit by year
   var K = (DATA.kpis[t] || []).filter(function(r){ return r.net_income !== null && r.fy >= 2021; }), vals = K.map(function(r){ return r.net_income / 1e6; });
   var hi = Math.max.apply(null, vals.concat([1])), lo = Math.min.apply(null, vals.concat([0])), H = 110, span = hi - lo, zero = 14 + (hi / span) * H, bw = 34, gap = 14, W = K.length * (bw + gap) + gap;
@@ -830,6 +911,7 @@ function selectFirm(t){
   curFirm = t;
   Array.prototype.forEach.call(all, function(a){ a.hidden = a.id !== "firm-"+t; });
   Array.prototype.forEach.call(document.querySelectorAll("#firmnav a"), function(a){ if(a.getAttribute("href") === "#firm-"+t) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); });
+  if(UI.redrawVs) UI.redrawVs();
 }
 
 // ---- 3c. plain English ----
@@ -866,7 +948,7 @@ function hbar(id, rows, f, axisFmt){
     options:{ animation:false, indexAxis:"y", responsive:true, maintainAspectRatio:false,
       scales:{ x:{ grace:"22%", grid:{color:css("--rule")}, border:{display:false}, ticks:{callback:function(v){ return axisFmt(v); }} }, y:{ grid:{display:false}, ticks:{color:css("--ink"), font:{size:13}} } },
       plugins:{ legend:{display:false}, tooltip:{ callbacks:{ title:function(it){ var r = rows[it[0].dataIndex]; return r.name+" ("+fyLabel(r.end)+")"; }, label:function(it){ return f(it.raw); } } } } } });
-  ch.$fmt = f; return ch;
+  ch.$fmt = f; return linkCo(ch, rows.map(function(r){ return r.t; }));
 }
 function growOnView(ch){
   if(reduce) return;
@@ -876,21 +958,22 @@ function growOnView(ch){
     ch.reset(); ch.update(); }, .25);
 }
 var pctF = function(v){ return v < 0 ? "("+Math.abs(v).toFixed(1)+"%)" : v.toFixed(1)+"%"; };
-var chgF = function(v){ return (v >= 0 ? "+" : "\u2212")+Math.abs(v).toFixed(1)+"%"; };
+var chgF = function(v){ return v < 0 ? "("+Math.abs(v).toFixed(1)+"%)" : "+"+v.toFixed(1)+"%"; };
+var pctTick = function(v){ return v < 0 ? "("+Math.abs(v)+"%)" : v+"%"; };
 function compareRender(view, animate){
   var made = [];
   if(view === "a"){
     var ra = kRows("share_index", function(r){ return r.share_index - 100; });
-    made.push(hbar("k-a", ra, chgF, function(v){ return (v > 0 ? "+" : v < 0 ? "\u2212" : "")+Math.abs(v)+"%"; }));
+    made.push(hbar("k-a", ra, chgF, function(v){ return v < 0 ? "("+Math.abs(v)+"%)" : (v > 0 ? "+" : "")+v+"%"; }));
     document.getElementById("note-ka").textContent = "Average basic shares in each company's latest fiscal year, compared with its fiscal 2022 (index 100). Fiscal 2022 is the base because Robinhood (IPO) and SoFi (merger) had partial years in 2021. Basic shares are used because diluted shares change meaning between loss years and profit years. Share counts also rise when a company buys another with stock (Block's Afterpay deal, early 2022), so read this as a signal, not a precise measure of fundraising. Affirm's year ends in June.";
   } else if(view === "b"){
-    made.push(hbar("k-b1", kRows("roe_pct", function(r){ return r.roe_pct; }), pctF, function(v){ return v+"%"; }));
-    made.push(hbar("k-b2", kRows("net_margin_pct", function(r){ return r.net_margin_pct; }), pctF, function(v){ return v+"%"; }));
+    made.push(hbar("k-b1", kRows("roe_pct", function(r){ return r.roe_pct; }), pctF, pctTick));
+    made.push(hbar("k-b2", kRows("net_margin_pct", function(r){ return r.net_margin_pct; }), pctF, pctTick));
     document.getElementById("note-kb1").textContent = "Return on equity = net income \u00f7 year-end equity: profit per dollar of owners' money. Uses year-end equity, not the average over the year. Blank when equity is zero or negative.";
     document.getElementById("note-kb2").textContent = "Net margin = net income \u00f7 revenue. Revenue is defined differently by company: Block's includes bitcoin sales, which pulls its margin down, and SoFi's is net of interest expense. Compare margins loosely, ROE more closely.";
   } else {
     var rc = kRows("buyback_pct_cfo", function(r){ return r.buyback_pct_cfo; });
-    made.push(hbar("k-c", rc, pctF, function(v){ return v+"%"; }));
+    made.push(hbar("k-c", rc, pctF, pctTick));
     var have = rc.map(function(r){ return r.t; });
     var miss = Object.keys(DATA.kpis).filter(function(t){ return have.indexOf(t) < 0; }).map(function(t){ return shortName(DATA.companies[t].name); });
     document.getElementById("note-kc").textContent = "Buybacks \u00f7 operating cash flow, each company's latest year with both figures and positive operating cash flow. "+(miss.length ? "Left out: "+miss.join(", ")+" (no usable year: buybacks not reported and/or operating cash flow negative). " : "")+"A bar at 0.0% means the filing reported no buybacks that year. Lenders' operating cash flow includes the loans they make, and payments and crypto firms' can swing with customer funds, so treat this view as rough.";
@@ -901,7 +984,7 @@ function kTable(id, head, rowFn, srcKey){
   var h = '<thead><tr><th class="l">Company</th><th>Fiscal year end</th>'+head.map(function(x){ return '<th>'+esc(x)+'</th>'; }).join("")+'<th class="l">Filing</th></tr></thead><tbody>';
   Object.keys(DATA.kpis).forEach(function(t){
     DATA.kpis[t].slice().reverse().forEach(function(r){ var s = r.sources[srcKey];
-      h += '<tr><td class="l">'+esc(shortName(DATA.companies[t].name))+' ('+t+')</td><td>'+r.fiscal_year_end+'</td>'+rowFn(r).map(function(c){ return '<td>'+c+'</td>'; }).join("")+
+      h += '<tr><td class="l">'+esc(shortName(DATA.companies[t].name))+' ('+t+')</td><td>'+dateLong(r.fiscal_year_end)+'</td>'+rowFn(r).map(function(c){ return '<td>'+c+'</td>'; }).join("")+
            '<td class="l">'+(s ? '<a href="'+esc(s.link)+'" rel="noopener">'+esc(s.form)+' '+esc(s.accession)+'</a>' : "")+'</td></tr>'; });
   });
   document.getElementById(id).innerHTML = h+'</tbody>';
@@ -914,20 +997,21 @@ function compare(){
   kTable("table-kc", ["Buybacks ($M)","Operating cash flow ($M)","Buybacks \u00f7 cash flow"], function(r){ return [m(r.buybacks), m(r.operating_cash_flow), r.buyback_pct_cfo !== null ? pctF(r.buyback_pct_cfo) : (r.buybacks !== null && r.operating_cash_flow !== null ? "n/m" : "")]; }, "buybacks");
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabs button"));
   tabs.forEach(function(b){ b.addEventListener("click", function(){ show(b.getAttribute("data-v")); });
-    b.addEventListener("keydown", function(e){ var i = tabs.indexOf(b), j = e.key === "ArrowRight" ? i+1 : e.key === "ArrowLeft" ? i-1 : -1; if(j < 0 || j >= tabs.length) return; e.preventDefault(); tabs[j].focus(); show(tabs[j].getAttribute("data-v")); }); });
+    b.addEventListener("keydown", function(e){ var i = tabs.indexOf(b), n = tabs.length, j = e.key === "ArrowRight" ? (i+1)%n : e.key === "ArrowLeft" ? (i+n-1)%n : e.key === "Home" ? 0 : e.key === "End" ? n-1 : -1; if(j < 0) return; e.preventDefault(); tabs[j].focus(); show(tabs[j].getAttribute("data-v")); }); });
   function show(v){
-    curView = v;
+    curView = v; setQ("view", v === "a" ? null : v);
     tabs.forEach(function(b){ var on = b.getAttribute("data-v") === v; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; document.getElementById("panel-"+b.getAttribute("data-v")).hidden = !on; });
     ["k-a","k-b1","k-b2","k-c"].forEach(kill);
     compareRender(v, true);
   }
+  UI.view = function(v){ if(v !== curView) show(v); };
   whenVisible(document.getElementById("chart-ka"), function(){ compareRender("a", true); }, .25);
 }
 
 // ---- 3e. scorecard, risk, deals ----
 var CO = function(t){ return shortName(DATA.companies[t].name); };
 var DOT = {HOOD:"#2a8786", SOFI:"#d9822b", AFRM:"#5b6fd6", COIN:"#c2517a", UPST:"#7a9a2e", XYZ:"#8a5fb3", PYPL:"#b8962e"};
-function coCell(t){ return '<span class="co"><i class="dot" style="background:'+DOT[t]+'" aria-hidden="true"></i>'+esc(CO(t))+'</span>'; }
+function coCell(t){ return '<span class="co" data-co="'+t+'"><i class="dot" style="background:'+DOT[t]+'" aria-hidden="true"></i>'+esc(CO(t))+'</span>'; }
 function ms(math, srcs){ return '<details class="src grp"><summary>math and sources ('+srcs.length+')</summary><span>'+esc(math)+'</span>'+srcs.map(function(x){ return '<span class="q">\u201c'+esc(x.evidence)+'\u201d</span><a href="'+esc(x.link)+'" rel="noopener">'+esc(x.form || "10-K")+' '+esc(x.accession)+'</a>'; }).join("")+'</details>'; }
 function srcCell(x){ return '<details class="src"><summary>source</summary><span>“'+esc(x.evidence)+'”</span><a href="'+esc(x.link)+'" rel="noopener">'+esc(x.form || "10-K")+' '+esc(x.accession)+'</a></details>'; }
 function num(v, d){ return v === null || v === undefined ? "" : fmt(v, d === undefined ? 2 : d); }
@@ -950,13 +1034,13 @@ function board(){
     ["Tangible share of equity",function(r){return r.tangible_share;},function(r){return pc(r.tangible_share);}],
     ["Loan quality (definitions differ)",function(r){return r.loan_value;},function(r){return r.loan_value === null ? '<span class="note">none comparable</span>' : pc(r.loan_value)+'<br><span class="note">'+esc(r.loan_label)+'</span>';}]];
   function draw(){
-    if(sortState.i >= 0){ var g = cols[sortState.i][1]; R.sort(function(a,b){ var x = g(a), y = g(b); if(x === null) return 1; if(y === null) return -1; return (x > y ? 1 : x < y ? -1 : 0)*sortState.dir; }); }
+    if(sortState.i >= 0){ var g = cols[sortState.i][1]; R.sort(function(a,b){ var x = g(a), y = g(b), xn = x === null || x === undefined, yn = y === null || y === undefined; if(xn && yn) return 0; if(xn) return 1; if(yn) return -1; return (x > y ? 1 : x < y ? -1 : 0)*sortState.dir; }); }
     var t = document.getElementById("table-board");
-    t.innerHTML = '<thead><tr>'+cols.map(function(c,i){ var on = sortState.i === i; return '<th scope="col" tabindex="0" data-i="'+i+'"'+(i === 0 ? ' class="l"' : '')+(on ? ' aria-sort="'+(sortState.dir > 0 ? "ascending" : "descending")+'"' : '')+'>'+esc(c[0])+(on ? (sortState.dir > 0 ? " ▲" : " ▼") : "")+'</th>'; }).join("")+'</tr></thead><tbody>'+
+    t.innerHTML = '<thead><tr>'+cols.map(function(c,i){ var on = sortState.i === i; return '<th scope="col" data-i="'+i+'"'+(i === 0 ? ' class="l"' : '')+(on ? ' aria-sort="'+(sortState.dir > 0 ? "ascending" : "descending")+'"' : '')+'><button type="button" class="thbtn">'+esc(c[0])+(on ? (sortState.dir > 0 ? " ▲" : " ▼") : "")+'</button></th>'; }).join("")+'</tr></thead><tbody>'+
       R.map(function(r){ return '<tr>'+cols.map(function(c,i){ return '<td class="'+(i === 0 ? "l" : "")+'">'+(i === 0 ? '<a href="#firm-'+r.company+'">'+coCell(r.company)+'</a>' : c[2](r))+'</td>'; }).join("")+'</tr>'; }).join("")+'</tbody>';
-    Array.prototype.forEach.call(t.querySelectorAll("th"), function(th){ function go(){ var i = +th.getAttribute("data-i"); sortState = {i:i, dir: sortState.i === i ? -sortState.dir : (i === 0 ? 1 : -1)}; draw(); t.querySelector('th[data-i="'+i+'"]').focus(); }
-      th.addEventListener("click", go); th.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } }); });
+    Array.prototype.forEach.call(t.querySelectorAll("th"), function(th){ th.querySelector("button").addEventListener("click", function(){ var i = +th.getAttribute("data-i"); sortState = {i:i, dir: sortState.i === i ? -sortState.dir : (i === 0 ? 1 : -1)}; draw(); setQ("sort", i+"."+(sortState.dir > 0 ? "asc" : "desc")); t.querySelector('th[data-i="'+i+'"] button').focus(); }); });
   }
+  UI.sort = function(i, dir){ sortState = {i:i, dir:dir}; draw(); };
   draw();
   document.getElementById("note-board").textContent = "* Affirm's return on equity is mostly a one-time tax benefit. Debt due, liquidity and coverage are as of September 30, 2026; the other columns are the latest fiscal year. Coverage is not a safety rating: it leaves out deposits, customer obligations and operating needs. Affirm's fiscal year ends in June 2026, the others in December 2025.";
 }
@@ -972,19 +1056,21 @@ function simpleBar(id, labels, values, f, axis, height){
 var riskDrawn = false;
 function riskCharts(animate){
   var R = DATA.risk, tk = Object.keys(R.maturity);
-  var keys = ["through2027","y2829","later"], lab = ["Through 2027","2028\u20132029","2030 and later"], col = ["--o1","--o3","--o4"];
-  var order = tk.slice().sort(function(a,b){ return R.maturity[b].groups.next/R.maturity[b].total - R.maturity[a].groups.next/R.maturity[a].total; });
-  document.getElementById("legend-mat").innerHTML = lab.map(function(l,i){ return '<li><span class="sw" style="background:'+css(col[i])+'"></span>'+l+'</li>'; }).join("");
+  var keys = ["through2027","y2829","later"], lab = ["Through 2027","2028\u20132029","2030 and later"], col = ["--o1","--o2","--o3"];
+  var order = tk.slice().sort(function(a,b){ return R.maturity[b].groups.through2027/R.maturity[b].total - R.maturity[a].groups.through2027/R.maturity[a].total; });
+  document.getElementById("legend-mat").innerHTML = lab.map(function(l,i){ return '<li><button type="button" data-i="'+i+'" aria-pressed="true"><span class="sw" style="background:'+css(col[i])+'"></span>'+l+'</button></li>'; }).join("");
   kill("mat");
   var m = charts.mat = new Chart(document.getElementById("chart-mat"), {type:"bar",
-    data:{labels:order.map(function(t){ return [CO(t), "$"+fmt(R.maturity[t].total,0)+"M"]; }), datasets:keys.map(function(k,i){ return {label:lab[i], data:order.map(function(t){ return 100*R.maturity[t].groups[k]/R.maturity[t].total; }), usd:order.map(function(t){ return R.maturity[t].groups[k]; }), backgroundColor:css(col[i]), borderColor:css("--surface"), borderWidth:2, borderRadius:3, borderSkipped:false}; })},
+    data:{labels:order.map(function(t){ return [CO(t), "$"+fmt(R.maturity[t].total)+"M"]; }), datasets:keys.map(function(k,i){ return {label:lab[i], data:order.map(function(t){ return 100*R.maturity[t].groups[k]/R.maturity[t].total; }), usd:order.map(function(t){ return R.maturity[t].groups[k]; }), backgroundColor:css(col[i]), borderColor:css("--surface"), borderWidth:2, borderRadius:3, borderSkipped:false}; })},
     options:{animation:false, indexAxis:"y", responsive:true, maintainAspectRatio:false, scales:{x:{stacked:true, min:0, max:100, ticks:{callback:function(v){return v+"%";}}, grid:{color:css("--rule")}, border:{display:false}}, y:{stacked:true, grid:{display:false}, ticks:{color:css("--ink"), font:{size:13}}}},
       plugins:{legend:{display:false}, tooltip:{callbacks:{label:function(it){ return it.dataset.label+": "+pct(it.raw)+" ($"+fmt(it.dataset.usd[it.dataIndex])+"M)"; }}}}}});
+  linkCo(m, order);
+  Array.prototype.forEach.call(document.querySelectorAll("#legend-mat button"), function(b){ b.addEventListener("click", function(){ var i = +b.getAttribute("data-i"), on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on ? "true" : "false"); m.setDatasetVisibility(i, on); m.update(); }); });
   var L = tk.filter(function(t){ return R.liquidity[t].coverage !== null; }).sort(function(a,b){ return R.liquidity[b].coverage - R.liquidity[a].coverage; });
   var x = function(v){ return v.toFixed(1)+"x"; };
   var l = simpleBar("liq", L.map(CO), L.map(function(t){ return R.liquidity[t].coverage; }), x, function(v){ return v+"x"; });
   var T = R.capital.tangible.filter(function(r){ return r.share !== null; }).slice().sort(function(a,b){ return b.share - a.share; });
-  var tg = simpleBar("tang", T.map(function(r){ return CO(r.company); }), T.map(function(r){ return r.share; }), pctF, function(v){ return v+"%"; });
+  var tg = simpleBar("tang", T.map(function(r){ return CO(r.company); }), T.map(function(r){ return r.share; }), pctF, pctTick);
   tg.options.scales.x.max = 100; tg.options.scales.x.grace = 0; tg.options.layout = {padding:{right:52}}; tg.update("none");
   kill("effr");
   var M = DATA.risk.rates.monthly;
@@ -992,27 +1078,28 @@ function riskCharts(animate){
     data:{labels:M.map(function(x){ return x.month; }), datasets:[{data:M.map(function(x){ return x.rate; }), borderColor:css("--bar-ink"), borderWidth:2, pointRadius:0, tension:0, fill:false}]},
     options:{animation:false, responsive:true, maintainAspectRatio:false, scales:{x:{grid:{display:false}, ticks:{maxTicksLimit:7, color:css("--muted")}}, y:{beginAtZero:true, grid:{color:css("--rule")}, border:{display:false}, ticks:{callback:function(v){ return v+"%"; }}}},
       plugins:{legend:{display:false}, tooltip:{callbacks:{label:function(it){ return it.raw.toFixed(2)+"%"; }}}}}});
+  linkCo(l, L); linkCo(tg, T.map(function(r){ return r.company; }));
   if(animate){ growOnView(l); growOnView(tg); }
 }
 function riskTables(){
   var R = DATA.risk, tk = Object.keys(R.maturity), rows = [];
   tk.forEach(function(t){ R.maturity[t].items.forEach(function(i){ rows.push([coCell(t), esc(i.bucket), esc(i.instrument), num(i.value), srcCell(i)]); }); rows.push(['<b>'+esc(CO(t))+' total</b>', "", '<span class="note">'+esc(R.maturity[t].note)+'</span>', '<b>'+num(R.maturity[t].total)+'</b>', ""]); });
-  document.getElementById("mat-notes").innerHTML = tk.map(function(t){ return '<p class="note"><b>'+esc(CO(t))+'</b> ('+esc(R.maturity[t].as_of)+'): '+esc(R.maturity[t].note)+'</p>'; }).join("");
+  document.getElementById("mat-notes").innerHTML = tk.map(function(t){ return '<p class="note"><b>'+esc(CO(t))+'</b> ('+esc(R.maturity[t].as_of.replace(/^\d{4}-\d{2}-\d{2}/, dateLong))+'): '+esc(R.maturity[t].note)+'</p>'; }).join("");
   tbl("table-repay", ["Company","Debt","Was due","Amount ($M)","Status at September 30, 2026","Source"], R.repayments.map(function(r){ return [coCell(r.company), '<div style="white-space:normal;min-width:200px">'+esc(r.instrument)+'</div>', esc(r.due), num(r.amount), '<b>'+esc(r.status)+'</b><div class="note" style="white-space:normal;min-width:240px;text-align:left">'+esc(r.detail)+'</div>', srcCell(r)]; }));
   tbl("table-mat", ["Company","When","As filed","$M","Source"], rows);
   tbl("table-liq", ["Company","Cash and investments ($M)","Unused unsecured credit ($M)","Other capacity, not counted ($M)","Due through 2027 ($M)","Times covered"],
-    tk.map(function(t){ var q = R.liquidity[t]; return [coCell(t), num(q.liquid), q.unsecured ? num(q.unsecured) : "\u2013", q.other ? num(q.other) : "\u2013", num(q.due_next), q.coverage === null ? "\u2013" : q.coverage.toFixed(1)+"x"]; }));
+    tk.map(function(t){ var q = R.liquidity[t]; return [coCell(t), num(q.liquid), q.unsecured === null || q.unsecured === undefined ? "\u2013" : num(q.unsecured), q.other === null || q.other === undefined ? "\u2013" : num(q.other), num(q.due_next), q.coverage === null ? "\u2013" : q.coverage.toFixed(1)+"x"]; }));
   document.getElementById("liq-detail").innerHTML = tk.map(function(t){ var q = R.liquidity[t];
     var list = function(title, items){ return items.length ? '<p><b>'+title+'</b></p><ul class="plain">'+items.map(function(i){ return '<li>'+num(i.value)+' ($M): '+esc(i.label)+srcCell(i)+'</li>'; }).join("")+'</ul>' : ""; };
     return '<details><summary>'+esc(CO(t))+'</summary><p>'+esc(q.note)+'</p><p class="note">Math ($M): '+esc(q.math)+'</p>'+list("Cash and investments",q.liquid_items)+list("Unused unsecured credit",q.unsecured_items)+list("Other capacity, not counted",q.other_items)+'</details>'; }).join("");
   var H = R.cost.highlight, max = Math.max.apply(null, H.bars.map(function(b){ return b.value; }));
-  document.getElementById("cost-hl").innerHTML = '<div class="hl"><h3>'+esc(H.h)+'</h3><p>'+esc(H.text)+'</p><div class="bars">'+H.bars.map(function(b){ return '<span>'+esc(b.label)+'</span><span><i style="width:'+(100*b.value/max)+'%"></i></span><b>'+b.value.toFixed(2)+'%</b>'; }).join("")+'</div><p class="note">'+esc(H.math)+'</p>'+H.bars.map(srcCell).join("")+'</div>';
+  document.getElementById("cost-hl").innerHTML = '<div class="hl"><h3>'+esc(H.h)+'</h3><p>'+esc(H.text)+'</p><div class="bars">'+H.bars.map(function(b){ return '<span>'+esc(b.label)+'</span><span><i style="width:'+(100*b.value/max)+'%"></i></span><b>'+n2(b.value)+'%</b>'; }).join("")+'</div><p class="note">'+esc(H.math)+'</p>'+H.bars.map(srcCell).join("")+'</div>';
   var sc = document.getElementById("pick-cost"); sc.innerHTML = tk.map(function(t){ return '<option value="'+t+'">'+esc(CO(t))+'</option>'; }).join(""); sc.value = "SOFI";
-  function costs(){ tbl("table-cost", ["Funding","Measure","Period","Value","Source"], R.cost.rows.filter(function(r){ return r.company === sc.value; }).map(function(r){ return ['<div style="white-space:normal;min-width:220px">'+esc(r.instrument)+'</div>', esc(r.measure), esc(r.period), r.unit === "pct" ? r.value.toFixed(2)+"%" : "$"+fmt(r.value)+"M", srcCell(r)]; })); }
-  sc.addEventListener("change", costs); costs();
+  function costs(){ tbl("table-cost", ["Funding","Measure","Period","Value","Source"], R.cost.rows.filter(function(r){ return r.company === sc.value; }).map(function(r){ return ['<div style="white-space:normal;min-width:220px">'+esc(r.instrument)+'</div>', esc(r.measure), esc(r.period), r.unit === "pct" ? n2(r.value)+"%" : "$"+fmt(r.value)+"M", srcCell(r)]; })); }
+  sc.addEventListener("change", function(){ setQ("cost", sc.value); costs(); }); UI.cost = function(t){ if(R.maturity[t]){ sc.value = t; costs(); } }; costs();
   tbl("table-credit", ["Company","Loans","Measure","Latest","Prior year","Change","Source"], R.credit.map(function(r){
     var f = function(v){ return v === null ? "–" : r.unit === "usd" ? "$"+fmt(v)+"M" : v.toFixed(2)+"%"; };
-    var d = r.prior === null ? "–" : r.unit === "usd" ? (r.latest >= r.prior ? "+" : "")+fmt(r.latest - r.prior) : (r.latest >= r.prior ? "▲ " : "▼ ")+Math.abs(r.latest - r.prior).toFixed(2)+" pts";
+    var d = (r.prior === null || r.latest === null || r.prior === undefined || r.latest === undefined) ? "–" : r.unit === "usd" ? (r.latest >= r.prior ? "+$"+fmt(r.latest - r.prior)+"M" : "($"+fmt(r.prior - r.latest)+"M)") : (r.latest >= r.prior ? "▲ " : "▼ ")+Math.abs(r.latest - r.prior).toFixed(2)+" pts";
     return [coCell(r.company), esc(r.segment), esc(r.measure), f(r.latest), f(r.prior), d, ms(r.math, [r])]; }));
   tbl("table-tang", ["Company","Equity ($M)","Goodwill","Other intangibles","Tangible equity","Tangible share","Math"], R.capital.tangible.map(function(r){ return [coCell(r.company), num(r.equity), num(r.goodwill), num(r.intangibles), num(r.tangible), pc(r.share), '<details class="src"><summary>math</summary><span>'+esc(r.math)+(r.note ? " "+esc(r.note) : "")+'</span><a href="'+esc(r.link)+'" rel="noopener">'+esc(r.accession)+'</a></details>']; }));
   tbl("table-reg", ["Company","Entity","Measure","Latest","Previous","Required","As of","Source"], R.capital.regulatory.map(function(r){ var f = function(v){ return v === null || v === undefined ? "\u2013" : r.unit === "pct" ? v.toFixed(1)+"%" : "$"+fmt(v)+"M"; }; return [coCell(r.company), esc(r.entity), esc(r.metric), f(r.value), f(r.prior)+(r.prior_period ? ' <span class="note">'+esc(r.prior_period)+"</span>" : ""), esc(r.required), esc(r.period), srcCell(r)]; }));
@@ -1025,36 +1112,36 @@ function spreadView(){
   var S = DATA.risk.spread, R = S.rows;
   document.getElementById("spread-lead").textContent = S.headline+" The rest are explained below the table. Rates are percent per year.";
   var latest = {SOFI:"Nine months to September 2026", AFRM:"Quarter to September 2026, annualized"};
-  document.getElementById("spread-cards").innerHTML = ["SOFI","AFRM"].map(function(t){ var r = R.filter(function(x){ return x.company === t && x.period === latest[t]; })[0];
-    return '<div class="card"><p><b>'+r.spread.toFixed(2)+' points</b>'+esc(CO(t))+': loans earn '+r.yield_pct.toFixed(2)+'%, funding costs '+r.cost_pct.toFixed(2)+'%</p><p class="note">'+esc(r.period)+'. '+esc(r.method)+'.</p></div>'; }).join("");
+  document.getElementById("spread-cards").innerHTML = ["SOFI","AFRM"].map(function(t){ var rs = R.filter(function(x){ return x.company === t; }), r = rs.filter(function(x){ return x.period === latest[t]; })[0] || rs[rs.length - 1]; if(!r) return "";
+    return '<div class="card"><p><b>'+n2(r.spread)+' points</b>'+esc(CO(t))+': loans earn '+n2(r.yield_pct)+'%, funding costs '+n2(r.cost_pct)+'%</p><p class="note">'+esc(r.period)+'. '+esc(r.method)+'.</p></div>'; }).join("");
   tbl("table-spread", ["Company","Period","Loans earn","Funding costs","Spread (points)","Math and source"], R.map(function(r){
-    return [coCell(r.company), esc(r.period), r.yield_pct.toFixed(2)+"%", r.cost_pct.toFixed(2)+"%", '<b>'+r.spread.toFixed(2)+'</b>', ms(r.math, r.sources)]; }));
+    return [coCell(r.company), esc(r.period), n2(r.yield_pct)+"%", n2(r.cost_pct)+"%", '<b>'+n2(r.spread)+'</b>', ms(r.math, r.sources)]; }));
   document.getElementById("spread-na").innerHTML = S.unavailable.map(function(u){ return '<p><b>'+esc(CO(u.company))+'.</b> '+esc(u.why)+(u.evidence.length ? u.evidence.map(srcCell).join("") : "")+'</p>'; }).join("");
 }
 function ratesTable(){
   var T = DATA.risk.rates;
   tbl("table-rates", ["Company","Funding","Periods compared","Funding cost","Fed funds average","Share of the Fed move","Math and source"], T.rows.map(function(r){
-    return [coCell(r.company), esc(r.series), esc(r.from_period)+" to "+esc(r.to_period), r.cost_from.toFixed(2)+"% \u2192 "+r.cost_to.toFixed(2)+"%", r.fed_from.toFixed(2)+"% \u2192 "+r.fed_to.toFixed(2)+"%",
+    return [coCell(r.company), esc(r.series), esc(r.from_period)+" to "+esc(r.to_period), n2(r.cost_from)+"% \u2192 "+n2(r.cost_to)+"%", n2(r.fed_from)+"% \u2192 "+n2(r.fed_to)+"%",
       r.share === null ? "\u2013" : '<b>'+Math.round(100*r.share)+'%</b>', ms(r.math, r.sources)]; }));
   document.getElementById("rates-fixed").innerHTML = T.fixed.map(function(f){ return '<p><b>'+esc(CO(f.company))+'.</b> '+esc(f.text)+'</p>'; }).join("");
-  document.getElementById("note-effr").textContent = "Monthly average of the daily effective federal funds rate, through "+T.last_date+". Source: "+T.source+".";
+  document.getElementById("note-effr").textContent = "Monthly average of the daily effective federal funds rate, through "+dateLong(T.last_date)+". Source: "+T.source+".";
 }
 function home(){
   var R = DATA.risk, sc = R.scorecard, tk = Object.keys(R.maturity);
   var eq = sc.slice().sort(function(a,b){ return a.equity_share - b.equity_share; }), lo = eq[0], hi = eq[eq.length - 1];
   var tot = 0, d27 = 0; tk.forEach(function(t){ tot += R.maturity[t].total; d27 += R.maturity[t].groups.through2027; });
   var sp = sc.filter(function(r){ return r.spread !== null && r.spread !== undefined; }).sort(function(a,b){ return a.spread - b.spread; }), slo = sp[0], shi = sp[sp.length - 1];
-  var B = function(m){ return "$"+(m/1000).toFixed(1)+"B"; };
+  var B = function(m){ return "$"+fmt(m/1000)+"B"; };
   var cards = [
     ["Seven funding models", pc(lo.equity_share, 0)+" to "+pc(hi.equity_share, 0), "Owners\u2019 money as a share of funding: "+CO(lo.company)+" "+pc(lo.equity_share, 0)+", "+CO(hi.company)+" "+pc(hi.equity_share, 0)+".", "#funding", "Funding mix"],
     ["Debt has due dates", B(d27)+" by 2027", "Of "+B(tot)+" scheduled across the seven, at September 30, 2026.", "#risk", "Debt calendar"],
-    ["Funding costs differ", slo.spread.toFixed(0)+" vs "+shi.spread.toFixed(0)+" points", "Loan yield minus funding cost: "+CO(slo.company)+" "+slo.spread.toFixed(1)+", "+CO(shi.company)+" "+shi.spread.toFixed(1)+".", "#spread", "Loan spread"]];
+    ["Funding costs differ", slo.spread.toFixed(2)+" vs "+shi.spread.toFixed(2)+" points", "Loan yield minus funding cost: "+CO(slo.company)+" "+slo.spread.toFixed(1)+", "+CO(shi.company)+" "+shi.spread.toFixed(1)+".", "#spread", "Loan spread"]];
   document.getElementById("mcards").innerHTML = cards.map(function(c){ return '<a class="mcard" href="'+c[3]+'"><h3>'+esc(c[0])+'</h3><b>'+esc(c[1])+'</b><p>'+esc(c[2])+'</p><span>'+esc(c[4])+' \u2192</span></a>'; }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("#mcards b"), function(el){ whenVisible(el, function(){ countUp(el); }, .6); });
   // hero: funding mix of all seven, bars grow in turn
   var order = Object.keys(DATA.companies).sort(function(a,b){ return (DATA.companies[b].snapshot.chart.mix_pct.total_equity || 0) - (DATA.companies[a].snapshot.chart.mix_pct.total_equity || 0); });
   document.getElementById("heroviz").innerHTML = order.map(function(t, n){ var m = DATA.companies[t].snapshot.chart.mix_pct;
-    return '<a class="hrow" href="#firm-'+t+'" style="--n:'+n+'">'+coCell(t)+'<div class="hbar">'+MIX_ORDER.filter(function(k){ return m[k] > 0.005; }).map(function(k){ return '<i style="--w:'+m[k].toFixed(2)+'%;background:'+(k === "total_equity" ? "var(--bg)" : MIXCOL[k])+'" title="'+esc(CAT[k].label)+' '+m[k].toFixed(1)+'%"></i>'; }).join("")+'</div></a>'; }).join("")+
+    return '<a class="hrow" href="#firm-'+t+'" style="--n:'+n+'" aria-label="'+esc(CO(t)+": "+MIX_ORDER.filter(function(k){ return m[k] > 0.005; }).map(function(k){ return CAT[k].label+" "+m[k].toFixed(1)+"%"; }).join(", "))+'">'+coCell(t)+'<div class="hbar">'+MIX_ORDER.filter(function(k){ return m[k] > 0.005; }).map(function(k){ return '<i style="--w:'+m[k].toFixed(2)+'%;background:'+(k === "total_equity" ? "var(--bg)" : MIXCOL[k])+'" title="'+esc(CAT[k].label)+' '+m[k].toFixed(1)+'%"></i>'; }).join("")+'</div></a>'; }).join("")+
     '<ul class="hkey">'+[["total_equity","Equity"],["deposits","Deposits"],["secured_debt","Secured debt"],["securitization","Securitization"],["convertible_notes","Convertibles"],["unsecured_notes_other_debt","Senior notes"]].map(function(x){ return '<li><i style="background:'+(x[0] === "total_equity" ? "var(--bg)" : MIXCOL[x[0]])+'"></i>'+x[1]+'</li>'; }).join("")+'</ul><p class="hcap">Share of each company\u2019s funding, latest 10-K.</p>';
   var hv = document.getElementById("heroviz"); requestAnimationFrame(function(){ setTimeout(function(){ hv.classList.add("go"); }, 120); });
   // ticker of facts
@@ -1069,23 +1156,148 @@ function dealLog(){
   function when(d){ var x = new Date(d.date+"T00:00:00Z"); if(d.precision === "year") return "During "+x.getUTCFullYear(); return x.toLocaleDateString("en-US", d.precision === "month" ? {month:"long",year:"numeric",timeZone:"UTC"} : {month:"long",day:"numeric",year:"numeric",timeZone:"UTC"}); }
   function draw(){
     var L = D.filter(function(d){ return (!co.value || d.company === co.value) && (!ty.value || d.type === ty.value); });
-    document.getElementById("deallist").innerHTML = L.length ? L.map(function(d){ return '<li><div class="when">'+esc(when(d))+'<br>'+esc(d.type)+'</div><div class="who">'+esc(CO(d.company))+'<br>'+(d.currency === "EUR" ? "€" : "$")+fmt(d.amount, d.amount % 1 ? 1 : 0)+'M</div><div><p>'+esc(d.summary)+'</p>'+(d.counterparties.length ? '<p class="note">With: '+esc(d.counterparties.join(", "))+'</p>' : "")+srcCell(d)+'</div></li>'; }).join("") : '<li><div></div><div></div><p>No deals match. Clear a filter to see more.</p></li>';
+    document.getElementById("deallist").innerHTML = L.length ? L.map(function(d){ return '<li><div class="when">'+esc(when(d))+'<br>'+esc(d.type)+'</div><div class="who">'+esc(CO(d.company))+'<br>'+(d.currency === "EUR" ? "€" : "$")+fmt(d.amount)+'M</div><div><p>'+esc(d.summary)+'</p>'+(d.counterparties.length ? '<p class="note">With: '+esc(d.counterparties.join(", "))+'</p>' : "")+srcCell(d)+'</div></li>'; }).join("") : '<li><div></div><div></div><p>No deals match. Clear a filter to see more.</p></li>';
   }
-  co.addEventListener("change", draw); ty.addEventListener("change", draw); draw();
+  co.addEventListener("change", function(){ setQ("dco", co.value); draw(); }); ty.addEventListener("change", function(){ setQ("dtype", ty.value); draw(); });
+  UI.dealSet = function(c, t){ co.value = c; if(co.selectedIndex < 0) co.value = ""; ty.value = t; if(ty.selectedIndex < 0) ty.value = ""; draw(); };
+  draw();
 }
+// ---- URL state: #funding?co=SOFI so a view can be shared ----
+function parseHash(){ var h = location.hash.slice(1), i = h.indexOf("?"), q = {};
+  if(i >= 0){ h.slice(i+1).split("&").forEach(function(p){ var kv = p.split("="); if(kv[0]) q[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || ""); }); h = h.slice(0, i); }
+  return {h:h, q:q}; }
+function setQ(key, val){ try{ var p = parseHash(), q = p.q; if(val === null || val === undefined || val === "") delete q[key]; else q[key] = val;
+  var s = Object.keys(q).map(function(k){ return encodeURIComponent(k)+"="+encodeURIComponent(q[k]); }).join("&");
+  if(!p.h) return; history.replaceState(null, "", "#"+p.h+(s ? "?"+s : "")); }catch(e){} }
+function applyState(q){
+  var pk = document.getElementById("pick");
+  if(q.co && DATA.companies[q.co] && pk.value !== q.co){ pk.value = q.co; company(q.co); }
+  if(q.view && UI.view && ["a","b","c"].indexOf(q.view) >= 0) UI.view(q.view);
+  if(q.cost && UI.cost) UI.cost(q.cost);
+  if(q.sort && UI.sort){ var p = q.sort.split("."), i = +p[0]; if(i >= 0 && i < 10) UI.sort(i, p[1] === "asc" ? 1 : -1); }
+  if((q.dco !== undefined || q.dtype !== undefined) && UI.dealSet) UI.dealSet(q.dco || "", q.dtype || "");
+  if(q.vs !== undefined && UI.vs) UI.vs(q.vs);
+  if(q.yr && UI.year) UI.year(q.yr);
+}
+
+// ---- theme toggle (follows the system unless the reader picks) ----
+function theme(){
+  var b = document.getElementById("theme"), root = document.documentElement;
+  function isDark(){ var t = root.getAttribute("data-theme"); return t ? t === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); }
+  function label(){ b.textContent = isDark() ? "Light mode" : "Dark mode"; b.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode"); }
+  label();
+  b.addEventListener("click", function(){ var n = isDark() ? "light" : "dark"; root.setAttribute("data-theme", n); try{ localStorage.setItem("fons-theme", n); }catch(e){} label(); if(DATA) renderAll(); });
+  if(window.matchMedia){ var mq = matchMedia("(prefers-color-scheme: dark)"), f = function(){ label(); if(DATA) renderAll(); }; if(mq.addEventListener) mq.addEventListener("change", f); else if(mq.addListener) mq.addListener(f); }
+}
+
+// ---- tables: sort by any column, filter rows, download CSV ----
+function numKey(s){ var neg = /^\(.*\)$/.test(s.replace(/[\s$+\u25B2\u25BC]/g,"")), t = s.replace(/[\s,$%x+()\u25B2\u25BC]/g,"").replace(/\u2212/g,"-"), m = /^-?\d+(\.\d+)?/.exec(t); if(!m || t.length - m[0].length > 1) return null; var v = parseFloat(m[0]); return neg ? -Math.abs(v) : v; }
+function cellText(td){ var c = td.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll("details"), function(d){ var a = d.querySelector("a"); d.parentNode.replaceChild(document.createTextNode(a ? " "+a.href : ""), d); }); return c.textContent.replace(/\s+/g," ").trim(); }
+function todayISO(){ var d = new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+function enhance(id, canSort){
+  var t = document.getElementById(id); if(!t || t.$enh) return; t.$enh = true;
+  var wrap = t.closest(".scroll") || t, bar = document.createElement("div"); bar.className = "tbar";
+  bar.innerHTML = '<label>Filter rows<input type="search" placeholder="Type to filter" aria-label="Filter rows in this table"></label><button type="button" class="iconbtn">Download CSV</button><span class="cnt" aria-live="polite"></span>';
+  wrap.parentNode.insertBefore(bar, wrap);
+  var inp = bar.querySelector("input"), cnt = bar.querySelector(".cnt");
+  function rows(){ return Array.prototype.slice.call(t.querySelectorAll("tbody tr")); }
+  function filt(){ var q = inp.value.trim().toLowerCase(), n = 0, all = rows(); all.forEach(function(r){ var show = !q || r.textContent.toLowerCase().indexOf(q) >= 0; r.hidden = !show; if(show) n++; }); cnt.textContent = q ? n+" of "+all.length+" rows" : ""; }
+  function deco(){ if(!canSort) return; Array.prototype.forEach.call(t.querySelectorAll("thead th"), function(th){ if(!th.querySelector("button")) th.innerHTML = '<button type="button" class="thbtn">'+th.innerHTML+'</button>'; }); }
+  inp.addEventListener("input", filt);
+  bar.querySelector("button").addEventListener("click", function(){
+    var head = Array.prototype.map.call(t.querySelectorAll("thead th"), function(th){ return th.textContent.replace(/[\u25B2\u25BC]/g,"").trim(); }), lines = [head];
+    rows().forEach(function(r){ if(!r.hidden) lines.push(Array.prototype.map.call(r.children, cellText)); });
+    var csv = lines.map(function(l){ return l.map(function(c){ return '"'+c.replace(/"/g,'""')+'"'; }).join(","); }).join("\r\n");
+    var url = URL.createObjectURL(new Blob(["\ufeff"+csv], {type:"text/csv"})), a = document.createElement("a");
+    a.href = url; a.download = todayISO()+"_fons_"+id.replace("table-","")+".csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 1000); });
+  if(canSort) t.addEventListener("click", function(e){ var b = e.target.closest ? e.target.closest("th button.thbtn") : null; if(!b) return;
+    var th = b.parentNode, i = Array.prototype.indexOf.call(th.parentNode.children, th), dir = th.getAttribute("aria-sort") === "ascending" ? -1 : 1;
+    Array.prototype.forEach.call(th.parentNode.children, function(x){ x.removeAttribute("aria-sort"); }); th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+    var body = t.querySelector("tbody"), rs = rows().map(function(r,k){ var s = r.children[i] ? cellText(r.children[i]) : ""; return {r:r, s:s, n:numKey(s), k:k}; });
+    rs.sort(function(a,b){ if(a.n !== null && b.n !== null) return (a.n - b.n)*dir || a.k - b.k; if(a.n !== null) return -1; if(b.n !== null) return 1; return a.s.localeCompare(b.s)*dir || a.k - b.k; });
+    rs.forEach(function(x){ body.appendChild(x.r); }); });
+  new MutationObserver(function(){ deco(); filt(); }).observe(t, {childList:true});
+  deco(); filt();
+}
+function enhanceTables(){
+  ["table-headline","table-liq","table-cost","table-credit","table-tang","table-reg","table-spread","table-rates","table-repay"].forEach(function(id){ enhance(id, true); });
+  ["table-board","table-company","table-hist","table-ka","table-kb","table-kc","table-mat"].forEach(function(id){ enhance(id, false); });
+}
+
+// ---- funding mix year by year, with a slider ----
+var scrub = {yrs:[], i:0, timer:null, cos:[], rows:[]};
+function scrubFill(ds, i){
+  var y = scrub.yrs[i]; scrub.rows = scrub.cos.map(function(t){ return (DATA.history[t] || []).filter(function(r){ return r.fy_end.slice(0,4) === y; })[0] || null; });
+  ds.forEach(function(d){ d.data = scrub.rows.map(function(r){ return r && r.usable ? (r.mix_pct[d.key] || 0) : null; }); });
+  var gone = scrub.cos.filter(function(t,j){ return !scrub.rows[j] || !scrub.rows[j].usable; }).map(function(t){ var r = scrub.rows[scrub.cos.indexOf(t)]; return CO(t)+(r && r.why ? " ("+r.why+")" : " (no filing for this year)"); });
+  document.getElementById("note-scrub").textContent = "Fiscal year "+y+". Affirm's fiscal years end in June; the others end in December. "+(gone.length ? "Left blank: "+gone.join("; ")+"." : "Every company has a usable year.");
+  document.getElementById("scrub-out").textContent = "FY"+y;
+}
+function drawScrub(){
+  if(!scrub.yrs.length) return; kill("scrub");
+  var ds = HEAD_ORDER.map(function(k){ return {label:CAT[k].label, key:k, backgroundColor:catColor(k), borderColor:css("--surface"), borderWidth:2, borderRadius:3, borderSkipped:false, hidden:!!(HID.scrub && HID.scrub[k]), data:[]}; });
+  scrubFill(ds, scrub.i);
+  var lab = {id:"scrubLabels", afterDatasetsDraw:function(ch){ var ctx = ch.ctx; ctx.save(); ctx.font = "600 12px system-ui,sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ch.data.datasets.forEach(function(d,i){ if(!ch.isDatasetVisible(i)) return; ch.getDatasetMeta(i).data.forEach(function(bar,j){ var v = d.data[j]; if(!(v > 0) || Math.abs(bar.x - bar.base) < 38) return; ctx.fillStyle = textOn(css("--c-"+d.key)); ctx.fillText(Math.round(v)+"%", (bar.x + bar.base)/2, bar.y); }); });
+    ctx.restore(); }};
+  charts.scrub = new Chart(document.getElementById("chart-scrub"), { type:"bar", plugins:[lab],
+    data:{labels:scrub.cos.map(CO), datasets:ds},
+    options:{ animation:{duration:reduce ? 0 : 650, easing:"easeOutCubic"}, indexAxis:"y", responsive:true, maintainAspectRatio:false,
+      scales:{ x:{stacked:true, min:0, max:100, ticks:{callback:function(v){ return v+"%"; }}, grid:{color:css("--rule")}, border:{display:false}}, y:{stacked:true, grid:{display:false}, ticks:{color:css("--ink"), font:{size:13}}} },
+      plugins:{ legend:{display:false}, tooltip:{ callbacks:{
+        title:function(it){ var r = scrub.rows[it[0].dataIndex]; return CO(scrub.cos[it[0].dataIndex])+(r ? " (fiscal year ended "+dateLong(r.fy_end)+")" : ""); },
+        label:function(it){ var r = scrub.rows[it.dataIndex]; if(!r || !r.usable || !it.raw) return null; return it.dataset.label+": "+pct(it.raw)+" ($"+fmt(r.values[it.dataset.key] || 0)+"M)"; },
+        footer:function(it){ var r = scrub.rows[it[0].dataIndex]; return r && r.usable ? "Total funding $"+fmt(r.total)+"M" : "Not enough reported"; } } } } } });
+  linkCo(charts.scrub, scrub.cos);
+  legend(document.getElementById("legend-scrub"), HEAD_ORDER, "scrub");
+}
+function scrubber(){
+  if(!DATA.history) return; var tks = Object.keys(DATA.history), ys = {};
+  tks.forEach(function(t){ DATA.history[t].forEach(function(r){ ys[r.fy_end.slice(0,4)] = 1; }); });
+  scrub.yrs = Object.keys(ys).sort(); if(!scrub.yrs.length) return;
+  scrub.cos = Object.keys(DATA.companies).sort(function(a,b){ return (DATA.companies[a].snapshot.chart.mix_pct.total_equity || 0) - (DATA.companies[b].snapshot.chart.mix_pct.total_equity || 0); });
+  var sl = document.getElementById("scrub"), play = document.getElementById("scrub-play"), last = scrub.yrs.length - 1;
+  var best = last, bestN = -1;   // start on the latest year that most companies have a usable filing for
+  scrub.yrs.forEach(function(y, i){ var n = tks.filter(function(t){ return DATA.history[t].some(function(r){ return r.fy_end.slice(0,4) === y && r.usable; }); }).length; if(n >= bestN){ bestN = n; best = i; } });
+  sl.max = last; scrub.i = best; sl.value = best;
+  function set(i){ scrub.i = i; sl.value = i; var ch = charts.scrub; if(!ch){ drawScrub(); return; } scrubFill(ch.data.datasets, i); ch.update(); }
+  function stop(){ if(scrub.timer){ clearInterval(scrub.timer); scrub.timer = null; } play.textContent = "Play"; }
+  sl.addEventListener("input", function(){ stop(); set(+sl.value); setQ("yr", scrub.yrs[scrub.i]); });
+  play.addEventListener("click", function(){
+    if(scrub.timer){ stop(); return; } if(scrub.i >= last) set(0);
+    play.textContent = "Pause"; scrub.timer = setInterval(function(){ if(scrub.i >= last){ stop(); return; } set(scrub.i + 1); }, reduce ? 1400 : 1100); });
+  UI.year = function(y){ var i = scrub.yrs.indexOf(y); if(i >= 0 && i !== scrub.i){ stop(); set(i); } };
+}
+
+// ---- two companies side by side ----
+function compareFirms(){
+  var A = DATA.analysis; if(!A) return; var sel = document.getElementById("pick-vs"), tks = Object.keys(A.firms);
+  sel.innerHTML = '<option value="">None</option>'+tks.map(function(t){ return '<option value="'+t+'">'+esc(CO(t))+'</option>'; }).join("");
+  function draw(){ var box = document.getElementById("cmp"), other = sel.value, on = !!other && other !== curFirm && !!A.firms[other] && !!curFirm;
+    document.getElementById("firms").classList.toggle("vs-on", on);
+    box.innerHTML = on ? '<div class="cmp" role="group" aria-label="'+esc(CO(curFirm)+" and "+CO(other)+" side by side")+'">'+[curFirm, other].map(function(t){ return '<div>'+firmStage(t, A.firms[t], DATA.companies[t])+'</div>'; }).join("")+'</div>' : ""; }
+  sel.addEventListener("change", function(){ setQ("vs", sel.value || null); draw(); });
+  UI.vs = function(t){ sel.value = t && A.firms[t] ? t : ""; draw(); };
+  UI.redrawVs = draw;
+}
+
 // ---- page tabs ----
 function route(){
-  var h = location.hash.slice(1), pages = ["overview","scorecard","funding","risk","performance","companies","deals","method"], page = h, target = null;
-  var fm = /^firm-([A-Z]+)$/.exec(h);
-  if(fm){ page = "companies"; selectFirm(fm[1]); }
+  var P = parseHash(), h = P.h, pages = ["overview","scorecard","funding","risk","performance","companies","deals","method"], page = h, target = null;
+  var fm = /^firm-([A-Za-z]+)$/.exec(h);
+  if(fm){ page = "companies"; selectFirm(fm[1].toUpperCase()); }
   else if(pages.indexOf(h) < 0){ target = h ? document.getElementById(h) : null; var host = target && target.closest("[data-page]"); page = host ? host.getAttribute("data-page") : "overview"; if(!host) target = null; }
   var first = true;
   Array.prototype.forEach.call(document.querySelectorAll("[data-page]"), function(el){ var on = el.getAttribute("data-page") === page; el.hidden = !on; if(el.tagName === "SECTION"){ el.classList.toggle("first", on && first); if(on) first = false; } else if(on) first = false; });
   Array.prototype.forEach.call(document.querySelectorAll("#pages a"), function(a){ if(a.getAttribute("href") === "#"+page){ a.setAttribute("aria-current","page"); a.parentNode.scrollLeft = a.offsetLeft - 40; } else a.removeAttribute("aria-current"); });
   if(page === "companies" && !fm) selectFirm(null);
   if(page === "risk" && !riskDrawn){ riskDrawn = true; riskCharts(true); }
-  if(target) target.scrollIntoView(); else window.scrollTo(0,0);
+  applyState(P.q);
+  if(fm) document.getElementById("firmnav").scrollIntoView(); else if(target) target.scrollIntoView(); else window.scrollTo(0,0);
+  if(routed){ var hd = document.querySelector("[data-page]:not([hidden]) h1, [data-page]:not([hidden]) h2"); if(hd){ hd.tabIndex = -1; hd.focus({preventScroll:true}); } }
+  routed = true;
 }
+var routed = false;
 
 // ---- 4. methodology tables ----
 function methodology(){
@@ -1094,7 +1306,7 @@ function methodology(){
 
   document.getElementById("table-split").innerHTML = '<thead><tr><th>Company</th><th class="l">Quarterly series</th><th class="l">10-K snapshot</th></tr></thead><tbody>'+
     Object.keys(DATA.companies).map(function(t){ var s = DATA.companies[t];
-      return '<tr><td class="l">'+esc(names[t])+'</td><td class="l">'+esc(s.split_status)+'</td><td class="l">split by funding type (FY '+s.snapshot.fiscal_year_end+')</td></tr>'; }).join("")+'</tbody>';
+      return '<tr><td class="l">'+esc(names[t])+'</td><td class="l">'+esc(s.split_status)+'</td><td class="l">split by funding type (fiscal year ended '+dateLong(s.snapshot.fiscal_year_end)+')</td></tr>'; }).join("")+'</tbody>';
 
   var cats = ["deposits","secured_debt","securitization","convertible_notes","unsecured_notes_other_debt","debt_unsplit","total_equity","cash","buybacks"];
   document.getElementById("table-tags").innerHTML = '<thead><tr><th>Company</th>'+cats.map(function(k){ return '<th class="l">'+esc(CAT[k] ? CAT[k].label : k==="cash"?"Cash":"Buybacks")+'</th>'; }).join("")+'</tr></thead><tbody>'+
@@ -1108,28 +1320,31 @@ function methodology(){
     M.excluded.map(function(g){ return '<tr><td class="l">'+esc(g.company)+'</td><td class="l wrapt">'+esc(g.label)+'</td><td>'+fmtM(g.value_usd)+'</td><td class="l wrapt">'+esc(g.reason)+'</td></tr>'; }).join("")+'</tbody>';
 
   document.getElementById("table-filings").innerHTML = '<thead><tr><th>Company</th><th>Fiscal year end</th><th class="l">10-K accession (opens on sec.gov)</th></tr></thead><tbody>'+
-    Object.keys(DATA.companies).map(function(t){ var s = DATA.companies[t].snapshot; return '<tr><td class="l">'+esc(names[t])+'</td><td>'+s.fiscal_year_end+'</td><td class="l"><a href="'+esc(s.source_link)+'" rel="noopener">'+esc(s.accession)+'</a></td></tr>'; }).join("")+'</tbody>';
+    Object.keys(DATA.companies).map(function(t){ var s = DATA.companies[t].snapshot; return '<tr><td class="l">'+esc(names[t])+'</td><td>'+dateLong(s.fiscal_year_end)+'</td><td class="l"><a href="'+esc(s.source_link)+'" rel="noopener">'+esc(s.accession)+'</a></td></tr>'; }).join("")+'</tbody>';
 }
 
 function renderAll(){
   baseOpts();
   headline();
+  drawScrub();
   company.play = false; company(document.getElementById("pick").value); company.play = true;
   if(riskDrawn) riskCharts(false);
   if(DATA.kpis && Object.keys(charts).some(function(k){ return k.indexOf("k-") === 0; })){ ["k-a","k-b1","k-b2","k-c"].forEach(kill); compareRender(curView, false); }
 }
 
+theme();
 fetch("data/summary.json", {cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("summary.json not found"); return r.json(); }).then(function(d){
   DATA = d;
   var sel = document.getElementById("pick");
   sel.innerHTML = Object.keys(d.companies).map(function(t){ return '<option value="'+t+'">'+esc(shortName(d.companies[t].name))+' ('+t+')</option>'; }).join("");
-  sel.addEventListener("change", function(){ company(sel.value); });
+  sel.addEventListener("change", function(){ company(sel.value); setQ("co", sel.value); });
   document.getElementById("replay").addEventListener("click", function(){ playCompany(); });
-  takeaways(); plainEnglish(); compare(); analysis(); methodology(); board(); riskTables(); spreadView(); ratesTable(); home(); dealLog(); renderAll();
+  var failed = [];
+  [takeaways, plainEnglish, compare, analysis, compareFirms, methodology, board, riskTables, spreadView, ratesTable, home, dealLog, scrubber, renderAll, enhanceTables].forEach(function(fn){ try{ fn(); }catch(e){ failed.push(fn.name); if(window.console) console.error(fn.name, e); } });
+  if(failed.length) document.getElementById("pages").insertAdjacentHTML("afterend", '<div class="notice" role="alert">Some parts of this page could not be drawn ('+esc(failed.join(", "))+'). The rest still works.</div>');
   window.addEventListener("hashchange", route); route();
   whenVisible(document.getElementById("chart-mix"), function(){ revealed.company = true; playCompany(); }, .35);
-  document.getElementById("generated").textContent = "Data built "+d.generated.replace("T"," ").replace("+00:00"," UTC")+".";
-  if(window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAll);
+  document.getElementById("generated").textContent = "Data built "+dateLong(d.generated)+" at "+d.generated.slice(11,16)+" UTC.";
 }).catch(function(e){
   document.getElementById("headline").insertAdjacentHTML("beforeend", '<div class="notice">Could not load the data ('+esc(e.message)+'). Serve this folder over http, e.g. run <code>python -m http.server</code> inside the site folder.</div>');
 });
