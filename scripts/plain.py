@@ -4,6 +4,10 @@ snapshot and the yearly KPIs, with the arithmetic shown, so the text cannot drif
 NAMES = {"HOOD": "Robinhood", "SOFI": "SoFi", "AFRM": "Affirm", "COIN": "Coinbase", "UPST": "Upstart", "XYZ": "Block", "PYPL": "PayPal"}
 
 
+UPST_PIECE = {"convertible_notes": "convertible notes", "secured_debt": "secured (warehouse) debt", "securitization": "securitization debt",
+              "unsecured_notes_other_debt": "senior notes", "other_debt": "other debt", "deposits": "deposits", "total_equity": "equity"}
+
+
 def long_date(iso):
     import datetime
     d = datetime.date.fromisoformat(iso)
@@ -51,7 +55,7 @@ def make_plain(summary, kpis):
               f"{len(half)} of the 7 put in more than half themselves: {names(half)}.",
               f"The other {len(rest)} lean on other people’s money. {names(rest)} each have less than half in equity. "
               f"SoFi is a bank, so {summary['SOFI']['snapshot']['chart']['mix_pct']['deposits']:.1f}% of its funding is customer deposits. "
-              f"Upstart’s largest piece is convertible notes ({upst['mix_pct']['convertible_notes']:.1f}%)."],
+              f"Upstart’s largest piece is {UPST_PIECE[max(upst['mix_pct'], key=upst['mix_pct'].get)]} ({max(upst['mix_pct'].values()):.1f}%)."],
         math=f"Equity share = equity ÷ (deposits + debt + equity), latest 10-K. Robinhood: {money(hood['values_usd']['total_equity'])} ÷ {money(hood['total_funding_usd'])} = {eq['HOOD']:.1f}%. "
              f"Upstart: {money(upst['values_usd']['total_equity'])} ÷ {money(upst['total_funding_usd'])} = {eq['UPST']:.1f}%. ($M)"))
 
@@ -66,6 +70,8 @@ def make_plain(summary, kpis):
     # the company with the highest ROE among those not on a June fiscal year, for a like-for-like headline example
     ex = next((t for t in order if t != "AFRM"), order[0])
     afrm = lat["AFRM"]
+    # the pre-tax income and the tax-benefit quote below are typed from Affirm's FY2026 10-K
+    assert afrm["fiscal_year_end"] == "2026-06-30", "Affirm text in plain.py is typed for fiscal 2026: update it for the new 10-K"
     cards.append(dict(
         h="Profits are new for most of them, and that is what makes low debt possible.",
         big=f"{len(prof_now)} of 7 vs {len(prof22)} of 7",

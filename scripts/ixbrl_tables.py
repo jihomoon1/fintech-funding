@@ -47,8 +47,14 @@ def _num(tag):
     unit = (tag.get("unitref") or "").upper()
     if "USD" not in unit:
         return None
+    if "SHARE" in unit:                          # dollars per share is not a dollar amount
+        return None
     txt = _clean(tag.get_text())
-    if txt in ("", "-", "—", "–"):
+    if txt == "":                                # empty or nil fact: missing, never zero
+        return None
+    if txt in ("-", "—", "–"):                   # a dash is zero only when the tag's format says so
+        if "zero" not in (tag.get("format") or "").lower():
+            return None
         val = 0.0
     else:
         try:

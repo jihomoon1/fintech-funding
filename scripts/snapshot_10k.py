@@ -116,6 +116,9 @@ RULES = {
         dict(cat="other_debt", manual=575_000_000.0, table="text",
              label="Paidy Credit Agreement: 'JPY 90.0 billion (approximately $575 million as of December 31, 2025) was drawn down' (Note 12 text)",
              note="Approximate figure from filing text, not a table; equals the gap between balance-sheet long-term debt and the term-debt table"),
+        dict(cat="unsecured_notes_other_debt", manual=200_000_000.0, table="text",
+             label="Commercial Paper Notes: 'There were $ 200 million outstanding in Commercial Paper Notes as of December 31, 2025' (Note 12 text)",
+             note="From filing text, not a table. Recorded in accrued expenses and other current liabilities; the program started in November 2025"),
         dict(cat="total_equity", table=81, label=r"^Total equity$", tag="StockholdersEquity"),
     ], excluded=[
         dict(table=81, label=r"^Funds payable and amounts due to customers$", reason="Customer-held funds"),
@@ -136,8 +139,8 @@ CHECKS = {
              ["convertible_notes", "unsecured_notes_other_debt"], 7_289_018_000.0, []),
             ("Warehouse facilities current + non-current = 466,942,000 + 897,941,000",
              ["secured_debt"], 1_364_883_000.0, [])],
-    "PYPL": [("Term debt - discount + Paidy = current portion 1,396,000,000 + long-term debt 9,987,000,000",
-              ["unsecured_notes_other_debt", "debt_adjustment", "other_debt"], 11_383_000_000.0, [])],
+    "PYPL": [("Term debt - discount + Paidy + commercial paper 200,000,000 = current portion 1,396,000,000 + long-term debt 9,987,000,000 + commercial paper 200,000,000 (weak check: the Paidy figure was set to the gap, so this ties by construction)",
+              ["unsecured_notes_other_debt", "debt_adjustment", "other_debt"], 11_583_000_000.0, [])],
 }
 
 
@@ -186,9 +189,12 @@ def main():
 
     # Reconciliation checks
     print("\nRECONCILIATION CHECKS")
+    for tk_ in sorted({r["company"] for r in rows} - set(CHECKS)):
+        print(f"  NO CHECK DEFINED for {tk_}: its snapshot is not tied to a printed total")
     for tk, checks in CHECKS.items():
         for chk in checks:
             if chk[1] is None:
+                print(f"  SKIPPED {tk}: {chk[0]} (the filing prints no total to tie to)")
                 continue
             name, cats, expected, skip_labels = chk
             total = 0.0

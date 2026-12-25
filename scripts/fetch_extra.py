@@ -27,7 +27,9 @@ def main():
     (RAW / "8k").mkdir(exist_ok=True)
     index = {}
     for tk, m in latest.items():
-        src = next((RAW / "10k").glob(f"{tk}_*.html"))
+        src = RAW / "10k" / f"{tk}_{m['accession']}.html"         # the filing the pipeline actually uses, not just any cached one
+        if not src.exists():
+            src = sorted((RAW / "10k").glob(f"{tk}_*.html"))[-1]
         (RAW / "txt" / f"{tk}_10k.txt").write_text(to_text(src.read_text(errors="ignore")))
         sub = json.loads((RAW / f"{tk}_submissions.json").read_text())
         r = sub["filings"]["recent"]

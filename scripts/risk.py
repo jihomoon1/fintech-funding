@@ -63,9 +63,14 @@ def load_q3():
     return json.loads((ROOT / "data" / "risk_extract_q3.json").read_text())
 
 
-def pick(ex, tk, sec, value):
-    hits = [x for x in ex[tk][sec] if abs(x["value"] - value) < 0.0005]
-    assert hits, f"{tk} {sec} {value} not found in extract"
+def pick(ex, tk, sec, value, used=None, has=None):
+    """Find the extract item with this value. With `used` (a set), each item can be taken only once, so two
+    items with the same amount (for example Block's two 1,000 notes) resolve to two different filing lines."""
+    hits = [x for x in ex[tk][sec] if abs(x["value"] - value) < 0.0005 and (used is None or id(x) not in used)
+            and (has is None or has.lower() in f'{x.get("instrument", "")} {x.get("label", "")} {x.get("bucket", "")}'.lower())]
+    assert hits, f"{tk} {sec} {value} not found in extract (or every match was already used)"
+    if used is not None:
+        used.add(id(hits[0]))
     return hits[0]
 
 
@@ -91,8 +96,9 @@ def maturity(ex, q3):
                 items.append(dict(bucket=x["bucket"] + " (from the 10-K)", instrument=x.get("instrument", ""), value=x["value"], group=k, **ev(x)))
             asof = "10-K year-end schedule, 2026 notes removed"
         else:
+            used = set()
             for value, k in MAT_Q3[tk]:
-                x = pick(q3, tk, "debt_now", value)
+                x = pick(q3, tk, "debt_now", value, used)
                 g[k] += value
                 items.append(dict(bucket=str(x.get("bucket", "")), instrument=x.get("instrument", ""), value=value, group=k, **ev(x)))
         if tk == "PYPL":
@@ -107,6 +113,45 @@ def maturity(ex, q3):
             assert abs(total - 6002.457) < 0.01, total
         out[tk] = dict(groups=g, total=total, as_of=AS_OF if tk != "COIN" else "2026-09-30 (year split from 10-K)", items=items, note=MATURITY_NOTE[tk])
     return out
+
+
+# Net cash check at September 30, 2026: total debt as each 10-Q prints it, minus cash and cash equivalents ($M).
+# Each entry is (section, value, text the filing line must contain). Every figure is looked up in the checked extract.
+NETCASH = {
+    "HOOD": dict(debt=[("debt_now", 2700.0, "Long-term borrowings total"), ("debt_now", 839.0, "printed total")], cash=("cash_now", 5829.0, "balance sheet"), printed=3539.0),
+    "SOFI": dict(debt=[("debt_now", 3862.925, "total debt")], cash=("cash_now", 2809.582, "Cash and cash equivalents")),
+    "AFRM": dict(debt=[("debt_now", 10320.061, "printed total")], cash=("cash_now", 2072.399, "Cash and cash equivalents"), printed=10320.061),
+    "COIN": dict(debt=[("debt_now", 5900.0, "carrying amount")], cash=("cash_now", 8603.791, "Cash and cash equivalents"), short_term=True),
+    "UPST": dict(debt=[("debt_now", 2054.164, "Total payments due")], cash=("cash_now", 461.484, "Cash and cash equivalents"), printed=2054.164),
+    "XYZ": dict(debt=[("debt_now", 5775.0, "Total notes"), ("debt_now", 1543.54, "Warehouse")], cash=("cash_now", 7859.314, "Cash and cash equivalents"), printed=7318.54),
+    "PYPL": dict(debt=[("debt_now", 13353.0, "Maturity table"), ("due_2026", 200.0, None)], cash=("cash_now", 7160.0, "Cash and cash equivalents"), printed=13553.0),
+}
+
+
+def netcash_takeaway(extra_debt):
+    import datetime as _dt
+    from plain import NAMES
+    q3, rows = load_q3(), []
+    for tk, spec in NETCASH.items():
+        used, debt = set(), 0.0
+        for sec, v, has in spec["debt"]:
+            debt += pick(q3, tk, sec, v, used, has)["value"]
+        if spec.get("short_term"):
+            e = extra_debt.get(tk)
+            assert e is not None, f"{tk} short-term borrowings at {AS_OF} not found in the SEC data"
+            debt += e["val"] / 1e6
+        if "printed" in spec:
+            assert abs(debt - spec["printed"]) < 0.01, (tk, debt, spec["printed"])    # ties to the total the filing prints
+        sec, v, has = spec["cash"]
+        cash = pick(q3, tk, sec, v, None, has)["value"]
+        rows.append((tk, debt, cash, debt - cash))
+    held = sorted((r for r in rows if r[3] < 0), key=lambda r: r[3])
+    return dict(headline=f"{len(held)} of {len(rows)} hold more cash than debt: " + ", ".join(NAMES[r[0]] for r in held) + ".",
+                number=f"{len(held)} of {len(rows)}",
+                math="; ".join(f"{NAMES[t]}: {m2(d)} debt - {m2(c)} cash = {m2(n)}" for t, d, c, n in held),
+                basis=f"Latest 10-Q, {_dt.date.fromisoformat(AS_OF):%B} {_dt.date.fromisoformat(AS_OF).day}, {AS_OF[:4]}, $M. Debt is the total each filing prints, including warehouse lines (Coinbase adds its short-term borrowings and PayPal its commercial paper). "
+                      f"Cash is cash and cash equivalents only; investments are not counted. Net debt = debt - cash; negative means net cash. "
+                      f"The other {len(rows) - len(held)} were checked the same way and have net debt: " + ", ".join(f"{NAMES[t]} {m2(n)}" for t, d, c, n in sorted(rows, key=lambda r: r[3]) if n >= 0) + ".")
 
 
 def repayments(q3):
@@ -425,7 +470,7 @@ def rates(ea, spr):
             dc, df = cb - ca, fb - fa
             rows.append(dict(company=tk, series=name, from_period=a.replace("AFRM ", ""), to_period=b.replace("AFRM ", ""), cost_from=ca, cost_to=cb, fed_from=fa, fed_to=fb,
                              change_cost=dc, change_fed=df, share=(dc / df if abs(df) > 0.05 else None),
-                             math=f"Funding cost {ca:.2f}% → {cb:.2f}% = {dc:+.2f} points. Average Fed funds rate {fa:.2f}% → {fb:.2f}% = {df:+.2f} points. {dc:+.2f} ÷ {df:+.2f} = {dc / df * 100:.0f}% of the Fed’s move.",
+                             math=f"Funding cost {ca:.2f}% → {cb:.2f}% = {dc:+.2f} points. Average Fed funds rate {fa:.2f}% → {fb:.2f}% = {df:+.2f} points. " + (f"{dc:+.2f} ÷ {df:+.2f} = {dc / df * 100:.0f}% of the Fed’s move." if abs(df) > 0.05 else "The Fed’s average rate barely moved, so no share is computed."),
                              sources=d[a][1] + d[b][1]))
     monthly = {}
     for dte, x in effr.items():

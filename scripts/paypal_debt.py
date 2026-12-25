@@ -21,7 +21,7 @@ def main():
     d = fetch.RAW / "pypl"
     d.mkdir(exist_ok=True)
     later, notes = {}, {}
-    for i, form in enumerate(r["form"]):
+    for i, form in reversed(list(enumerate(r["form"]))):      # oldest filing first, so the earliest report of each figure is kept
         rd, accn = r["reportDate"][i], r["accessionNumber"][i]
         if form not in ("10-Q", "10-K") or rd < "2021-03-01":
             continue

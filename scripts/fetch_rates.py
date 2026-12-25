@@ -3,6 +3,7 @@ Sends no personal details. Output: data/effr_daily.csv (date, percent). Source: 
 import csv
 import datetime as dt
 import time
+from pathlib import Path
 
 import requests
 
@@ -26,7 +27,8 @@ def main(start=dt.date(2021, 1, 1)):
             rows[x["effectiveDate"]] = x["percentRate"]
         d = dt.date(d.year + 1, 1, 1)
         time.sleep(1)
-    with open(__file__.replace("scripts/fetch_rates.py", "data/effr_daily.csv"), "w", newline="") as fh:
+    out_path = Path(__file__).resolve().parent.parent / "data" / "effr_daily.csv"
+    with open(out_path, "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["date", "effr_percent"])
         for k in sorted(rows):

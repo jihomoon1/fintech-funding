@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-08T20:28:35+00:00",
+ "generated": "2026-12-25T22:14:22+00:00",
  "companies": {
   "HOOD": {
    "name": "Robinhood Markets, Inc.",
    "cik": 1783879,
-   "caveat": "Quarterly debt is reported for only 4 of 23 quarters, and missing is not treated as zero. The 2025 10-K shows nothing drawn on the revolving credit lines but $602 million owed by its Credit Card Funding Trust, which the quarterly tags miss. Sweep deposits sit at partner banks, off the balance sheet.",
-   "split_status": "total debt only",
+   "caveat": "Quarterly debt is left blank. The SEC data feed misses the Credit Card Funding Trust borrowing ($602 million at December 31, 2025 and $839 million at September 30, 2026), and its two debt tags would be added together if both were ever reported. The yearly 10-K views and the Risk tab use the filings' own printed figures. Sweep deposits sit at partner banks, off the balance sheet.",
+   "split_status": "not shown (see caveat)",
    "quarters": [
     {
      "period_end": "2021-03-31",
@@ -33,7 +33,7 @@
     },
     {
      "period_end": "2021-06-30",
-     "complete": true,
+     "complete": false,
      "values": {
       "convertible_notes": 5189783000,
       "total_equity": -1984764000,
@@ -61,14 +61,7 @@
        "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387921000029/0001783879-21-000029-index.htm",
        "derivation": ""
       }
-     },
-     "total_debt": 5189783000.0,
-     "total_funding": 3205019000.0,
-     "mix_pct": {
-      "convertible_notes": 161.9267467681159,
-      "total_equity": -61.92674676811588
-     },
-     "net_debt": 112031000.0
+     }
     },
     {
      "period_end": "2021-09-30",
@@ -552,7 +545,7 @@
     },
     {
      "period_end": "2025-12-31",
-     "complete": true,
+     "complete": false,
      "values": {
       "convertible_notes": 0,
       "debt_unsplit": 0,
@@ -596,15 +589,7 @@
        "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/0001783879-26-000023-index.htm",
        "derivation": "YTD12 0001783879-26-000023 (653,000,000) - YTD9 0001783879-25-000310 (553,000,000)"
       }
-     },
-     "total_debt": 0.0,
-     "total_funding": 9151000000.0,
-     "mix_pct": {
-      "convertible_notes": 0.0,
-      "debt_unsplit": 0.0,
-      "total_equity": 100.0
-     },
-     "net_debt": -4261000000.0
+     }
     },
     {
      "period_end": "2026-03-31",
@@ -640,7 +625,7 @@
     },
     {
      "period_end": "2026-06-30",
-     "complete": true,
+     "complete": false,
      "values": {
       "convertible_notes": 2170000000,
       "total_equity": 9541000000,
@@ -676,18 +661,11 @@
        "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000114/0001783879-26-000114-index.htm",
        "derivation": "YTD6 0001783879-26-000114 (664,000,000) - YTD3 0001783879-26-000062 (250,000,000)"
       }
-     },
-     "total_debt": 2170000000.0,
-     "total_funding": 11711000000.0,
-     "mix_pct": {
-      "convertible_notes": 18.52958756724447,
-      "total_equity": 81.47041243275552
-     },
-     "net_debt": -3192000000.0
+     }
     },
     {
      "period_end": "2026-09-30",
-     "complete": true,
+     "complete": false,
      "values": {
       "debt_unsplit": 2660000000,
       "total_equity": 10078000000,
@@ -723,14 +701,7 @@
        "link": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/0001783879-26-000167-index.htm",
        "derivation": "YTD9 0001783879-26-000167 (689,000,000) - YTD6 0001783879-26-000114 (664,000,000)"
       }
-     },
-     "total_debt": 2660000000.0,
-     "total_funding": 12738000000.0,
-     "mix_pct": {
-      "debt_unsplit": 20.88239912074109,
-      "total_equity": 79.11760087925892
-     },
-     "net_debt": -3169000000.0
+     }
     }
    ],
    "snapshot": {
@@ -6497,7 +6468,7 @@
   "PYPL": {
    "name": "PayPal Holdings, Inc.",
    "cik": 1633917,
-   "caveat": "Quarterly debt is long-term debt plus current debt read from each PayPal report, because the SEC data feed omits the current part. Where the balance sheet had no short-term debt line (March 2026 and September 2025 and earlier), only the current part of term debt is counted, so small other short-term borrowings may be missing. Customer balances are excluded.",
+   "caveat": "Quarterly debt is long-term debt plus current debt read from each PayPal report, because the SEC data feed omits the current part. PayPal began issuing commercial paper in November 2025. From then on, only quarters whose balance sheet has a short-term debt line are shown, because that line includes commercial paper; March 2026 has no such line and is left blank. Before November 2025 there was no commercial paper, so the current part of term debt is the whole current debt. Customer balances are excluded.",
    "split_status": "total debt only",
    "quarters": [
     {
@@ -7408,7 +7379,7 @@
        "form": "10-K",
        "tag": "LongTermDebtNoncurrent + DebtCurrent",
        "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/0001633917-26-000024-index.htm",
-       "derivation": "long-term 9,987,000,000 (accession 0001633917-26-000024) + current 1,596,000,000 (DebtCurrent, accession 0001633917-26-000088)"
+       "derivation": "long-term 9,987,000,000 (accession 0001633917-26-000024) + current 1,596,000,000 (DebtCurrent, accession 0001633917-26-000082)"
       },
       "total_equity": {
        "accession": "0001633917-26-000024",
@@ -7442,21 +7413,13 @@
     },
     {
      "period_end": "2026-03-31",
-     "complete": true,
+     "complete": false,
      "values": {
-      "debt_unsplit": 10803000000.0,
       "total_equity": 20024000000,
       "cash": 6977000000,
       "buybacks": 1500000000
      },
      "sources": {
-      "debt_unsplit": {
-       "accession": "0001633917-26-000067",
-       "form": "10-Q",
-       "tag": "LongTermDebtNoncurrent + LongTermDebtCurrent",
-       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000067/0001633917-26-000067-index.htm",
-       "derivation": "long-term 9,409,000,000 (accession 0001633917-26-000067) + current 1,394,000,000 (LongTermDebtCurrent, accession 0001633917-26-000067)"
-      },
       "total_equity": {
        "accession": "0001633917-26-000067",
        "form": "10-Q",
@@ -7478,14 +7441,7 @@
        "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000067/0001633917-26-000067-index.htm",
        "derivation": "3-month figure (YTD3) 0001633917-26-000067"
       }
-     },
-     "total_debt": 10803000000.0,
-     "total_funding": 30827000000.0,
-     "mix_pct": {
-      "debt_unsplit": 35.04395497453531,
-      "total_equity": 64.95604502546469
-     },
-     "net_debt": 3826000000.0
+     }
     },
     {
      "period_end": "2026-06-30",
@@ -7606,6 +7562,12 @@
       "notes": "Approximate figure from filing text, not a table; equals the gap between balance-sheet long-term debt and the term-debt table"
      },
      {
+      "category": "unsecured_notes_other_debt",
+      "value_usd": 200000000.0,
+      "filing_label": "Commercial Paper Notes: 'There were $ 200 million outstanding in Commercial Paper Notes as of December 31, 2025' (Note 12 text)",
+      "notes": "From filing text, not a table. Recorded in accrued expenses and other current liabilities; the program started in November 2025"
+     },
+     {
       "category": "total_equity",
       "value_usd": 20256000000.0,
       "filing_label": "Total equity",
@@ -7614,18 +7576,18 @@
     ],
     "totals": {
      "category_totals": {
-      "unsecured_notes_other_debt": 10884000000.0,
+      "unsecured_notes_other_debt": 11084000000.0,
       "debt_adjustment": -76000000.0,
       "other_debt": 575000000.0,
       "total_equity": 20256000000.0
      },
-     "total_debt": 11383000000.0,
-     "total_funding": 31639000000.0,
+     "total_debt": 11583000000.0,
+     "total_funding": 31839000000.0,
      "mix_pct": {
-      "unsecured_notes_other_debt": 34.40058156073201,
-      "debt_adjustment": -0.24020986756850723,
-      "other_debt": 1.8173772875248901,
-      "total_equity": 64.02225101931161
+      "unsecured_notes_other_debt": 34.81265115110399,
+      "debt_adjustment": -0.23870096422626338,
+      "other_debt": 1.805961242501335,
+      "total_equity": 63.620088570620936
      }
     },
     "chart": {
@@ -7634,19 +7596,19 @@
       "secured_debt": 0.0,
       "securitization": 0.0,
       "convertible_notes": 0.0,
-      "unsecured_notes_other_debt": 10884000000.0,
+      "unsecured_notes_other_debt": 11084000000.0,
       "other_debt": 575000000.0,
       "total_equity": 20256000000.0
      },
-     "total_funding_usd": 31715000000.0,
+     "total_funding_usd": 31915000000.0,
      "mix_pct": {
       "deposits": 0.0,
       "secured_debt": 0.0,
       "securitization": 0.0,
       "convertible_notes": 0.0,
-      "unsecured_notes_other_debt": 34.31814598770298,
-      "other_debt": 1.8130222292290714,
-      "total_equity": 63.86883178306795
+      "unsecured_notes_other_debt": 34.72975090083033,
+      "other_debt": 1.8016606611311297,
+      "total_equity": 63.46858843803854
      },
      "adjustment_usd": -76000000.0
     }
@@ -7681,8 +7643,8 @@
   {
    "headline": "3 of 7 hold more cash than debt: Robinhood, Coinbase, Block.",
    "number": "3 of 7",
-   "math": "Robinhood: 2,660.00 debt - 5,829.00 cash = (3,169.00); Coinbase: 5,900.00 debt - 8,603.79 cash = (2,703.79); Block: 5,723.03 debt - 7,859.31 cash = (2,136.29)",
-   "basis": "Quarterly series at 2026-09-30 (net debt = total debt - cash; negative means net cash). Debt coverage differs by company, see caveats."
+   "math": "Robinhood: 3,539.00 debt - 5,829.00 cash = (2,290.00); Coinbase: 6,648.78 debt - 8,603.79 cash = (1,955.01); Block: 7,318.54 debt - 7,859.31 cash = (540.77)",
+   "basis": "Latest 10-Q, September 30, 2026, $M. Debt is the total each filing prints, including warehouse lines (Coinbase adds its short-term borrowings and PayPal its commercial paper). Cash is cash and cash equivalents only; investments are not counted. Net debt = debt - cash; negative means net cash. The other 4 were checked the same way and have net debt: SoFi 1,053.34, Upstart 1,592.68, PayPal 6,393.00, Affirm 8,247.66."
   }
  ],
  "methodology": {
@@ -8921,7 +8883,7 @@
     ]
    },
    "PYPL": {
-    "tldr": "PayPal is 63.9% equity and 34.3% notes, with a $5.0 billion revolver that was undrawn at year-end and a commercial paper program.",
+    "tldr": "PayPal is 63.5% equity and 34.7% notes, with a $5.0 billion revolver that was undrawn at year-end and a commercial paper program.",
     "facts": [
      {
       "topic": "funding_sources",
@@ -8994,7 +8956,7 @@
      "The filing lists share repurchases and reducing the cost of capital among possible uses of debt proceeds. Borrowing at investment-grade rates to buy back stock is a way to lower the overall cost of capital, though the filing says \"may\", not that it did.",
      "Customer balances are a separate pool. PayPal must hold liquid assets equal to at least all customer balances, so that cash is not available as funding. For its European credit, a regulator has allowed management to use up to half of customer balances held in its Luxembourg bank."
     ],
-    "risk_capacity": "PayPal has the most room to take risk in this group because it is large, rated, and has 34.3% of its funding in notes that are not tied to specific loans. A $5.0 billion undrawn revolver backs everything. The risk is that this model depends on staying investment grade: a downgrade raises borrowing costs and could close the market it relies on. Growth in its loan portfolio also raises the amount of liquidity it needs.",
+    "risk_capacity": "PayPal has the most room to take risk in this group because it is large, rated, and has 34.7% of its funding in notes that are not tied to specific loans. A $5.0 billion undrawn revolver backs everything. The risk is that this model depends on staying investment grade: a downgrade raises borrowing costs and could close the market it relies on. Growth in its loan portfolio also raises the amount of liquidity it needs.",
     "risks": [
      {
       "h": "Loan growth raises liquidity needs",
@@ -11331,11 +11293,11 @@
       "form": "10-Q"
      },
      {
-      "bucket": "2031",
-      "instrument": "3.50% 2031 Senior Notes",
+      "bucket": "2033",
+      "instrument": "6.000% 2033 Senior Notes",
       "value": 1000.0,
       "group": "later",
-      "evidence": "2031 Senior Notes 1,000,000 ( 6,579 ) 993,421",
+      "evidence": "2033 Senior Notes 1,000,000 ( 11,440 ) 988,560",
       "link": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/xyz-20260930.htm",
       "accession": "0001628280-26-069524",
       "form": "10-Q"
@@ -15718,7 +15680,7 @@
    {
     "company": "PYPL",
     "fy_end": "2025-12-31",
-    "equity_share": 63.86883178306795,
+    "equity_share": 63.46858843803854,
     "roe": 25.834320695102686,
     "share_change": -16.897746967071058,
     "due_next": 2533.0,
@@ -18472,17 +18434,17 @@
     "fy_end": "2025-12-31",
     "usable": true,
     "values": {
-     "unsecured_notes_other_debt": 10884.0,
+     "unsecured_notes_other_debt": 11084.0,
      "other_debt": 575.0,
      "debt_adjustment": -76.0,
      "total_equity": 20256.0
     },
-    "debt": 11383.0,
-    "total": 31639.0,
+    "debt": 11583.0,
+    "total": 31839.0,
     "mix_pct": {
-     "unsecured_notes_other_debt": 34.40058156073201,
-     "other_debt": 1.8173772875248901,
-     "total_equity": 64.02225101931161
+     "unsecured_notes_other_debt": 34.81265115110399,
+     "other_debt": 1.805961242501335,
+     "total_equity": 63.620088570620936
     },
     "tie": {
      "kind": "partial",
@@ -18497,6 +18459,14 @@
        "accession": "0001633917-26-000024",
        "form": "10-K",
        "note": "Principal of fixed/floating-rate notes, first column = Dec 31 of that year; current portion (in accrued expenses) included, as in snapshot"
+      },
+      {
+       "label": "Commercial Paper Notes outstanding",
+       "evidence": "There were $ 200 million outstanding in Commercial Paper Notes as of December 31, 2025",
+       "link": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm",
+       "accession": "0001633917-26-000024",
+       "form": "10-K",
+       "note": "Commercial paper program began November 2025; recorded in accrued expenses and other current liabilities, so not in the balance-sheet debt lines"
       }
      ],
      "other_debt": [
