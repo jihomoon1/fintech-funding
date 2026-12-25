@@ -47,6 +47,13 @@ def main(EX=EX, SECTIONS=SECTIONS):
                     if ok and k in CAPITAL_FIELDS and isinstance(v, (int, float)):
                         shown = f"{v:,.0f}" if v == int(v) else f"{v:,}"
                         ok = re.search(r"(?<![\d.,])" + re.escape(shown) + r"(?!\d|[.,]\d)", ev) is not None
+                # sign: "( 76 )" or "-76" must be stored negative. A positive figure may be stored negative only when the
+                # line is a deduction by its own label ("Less: ...", "Unamortized discount").
+                if ok and isinstance(it.get("value"), (int, float)) and it["value"] != 0:
+                    neg_written = "(" in aw or aw.startswith(("-", "\u2212", "\u2013"))
+                    deduction = re.search(r"(?i)^less\b|unamortized|issuance cost|discount", str(it.get("label", "")))
+                    if (neg_written and it["value"] > 0) or (not neg_written and it["value"] < 0 and not deduction):
+                        ok = False
                 if ok:
                     it["source_file"] = path.name
                     keep.append(it)

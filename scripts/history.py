@@ -19,6 +19,8 @@ TOL = 1.0    # USD millions allowed between the pieces and the printed balance-s
 def tie_test(tk, g, vals):
     printed = sum(i["value"] for c in ("tie_debt_current", "tie_debt_noncurrent", "tie_total_debt") for i in g.get(c, []))
     has = any(c in g for c in ("tie_debt_current", "tie_debt_noncurrent", "tie_total_debt"))
+    if tk == "HOOD" and g.get("tie_no_debt"):
+        return dict(kind="stated_zero", note="The 10-K states there were no outstanding borrowings under its credit facilities, so debt is zero.")
     if tk in ("HOOD", "AFRM"):
         return dict(kind="none", note="No debt total is printed; the figures are the balance sheet lines themselves.")
     if tk == "PYPL":
@@ -61,6 +63,8 @@ def build():
             mix = {c: 100.0 * vals[c] / total for c in CATS + ["total_equity"] if c in vals}
             src = {c: [dict(label=i["label"], evidence=i["evidence"], link=i["link"], accession=i["accession"], form=i["form"], note=i.get("note", "")) for i in g[c]]
                    for c in vals if c in g}
+            if g.get("tie_no_debt"):
+                src["no_debt_statement"] = [dict(label=i["label"], evidence=i["evidence"], link=i["link"], accession=i["accession"], form=i["form"], note=i.get("note", "")) for i in g["tie_no_debt"]]
             rows.append(dict(fy_end=fy, usable=True, values=vals, debt=round(debt, 3), total=round(total, 3), mix_pct=mix, tie=tie, sources=src))
         out[tk] = rows
     return out

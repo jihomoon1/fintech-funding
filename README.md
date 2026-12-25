@@ -30,6 +30,7 @@ The output is a static website in `site/`. **Live site:** https://fintech-fundin
 ## Limitations
 
 - Seven companies, and most snapshots are for fiscal years ending December 2025. Affirm's fiscal year ends in June.
+- Filing checks: every figure is matched word for word to the filing, including its sign (a figure printed in parentheses must be stored negative), and Coinbase's three net-capital numbers are each checked. Robinhood's debt is zero for FY2021-2023 because each 10-K states there were no outstanding borrowings. `risk.py` stops the build if a newer 10-Q is downloaded than the one its text was written for (override with `FONS_ALLOW_STALE_RISK=1`).
 - Quarterly debt is one total for most companies, and some totals are incomplete (Block's is notes only; Coinbase's leaves out short-term borrowings). Robinhood's quarterly debt is left blank, because the SEC feed misses its Credit Card Funding Trust borrowing. PayPal's quarterly debt includes commercial paper only where the balance sheet has a short-term debt line (it began issuing in November 2025, so March 2026 is left blank). The net-cash takeaway uses the debt totals printed in each 10-Q instead.
 - "Senior notes" are grouped under unsecured notes, but filing labels say "senior" without always saying "unsecured".
 - Buybacks as a share of market cap are not shown. That needs share prices from a source that is free and reliable.
